@@ -1,0 +1,31 @@
+{
+  "fecha_hora": "2026-12-16 13:09:10",
+  "motivo": "PRUEBA_MANUAL",
+  "vix_ref": 23.51,
+  "candidatos": [
+    {
+      "activo": "SOL-USD",
+      "lado": "COMPRA",
+      "precio": 53.93,
+      "rsi": 31.94,
+      "macd_hist": -0.14125,
+      "macd_prev": -0.1774
+    },
+    {
+      "activo": "BTC-USD",
+      "lado": "COMPRA",
+      "precio": 43467.2891,
+      "rsi": 34.54,
+      "macd_hist": -38.45677,
+      "macd_prev": -86.10567
+    },
+    {
+      "activo": "ETH-USD",
+      "lado": "COMPRA",
+      "precio": 1343.3199,
+      "rsi": 29.64,
+      "macd_hist": -3.69232,
+      "macd_prev": -5.61927
+    }
+  ]
+}

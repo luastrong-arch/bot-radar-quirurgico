@@ -1,0 +1,34 @@
+{
+  "abiertas": [
+    {
+      "activo": "SOL-USD",
+      "lado": "COMPRA",
+      "carril": "ESTRUCTURAL",
+      "precio_entrada": 53.93,
+      "tamano_norm": 1.0,
+      "duracion_min": 0,
+      "pnl_flotante": 0.0
+    },
+    {
+      "activo": "BTC-USD",
+      "lado": "COMPRA",
+      "carril": "ESTRUCTURAL",
+      "precio_entrada": 43467.2891,
+      "tamano_norm": 1.0,
+      "duracion_min": 0,
+      "pnl_flotante": 0.0
+    },
+    {
+      "activo": "ETH-USD",
+      "lado": "COMPRA",
+      "carril": "RAPIDO",
+      "precio_entrada": 1343.3199,
+      "tamano_norm": 1.0,
+      "duracion_min": 0,
+      "pnl_flotante": 0.0
+    }
+  ],
+  "factores_activo": {},
+  "umbral_rsi_compra": 38.0,
+  "umbral_rsi_venta": 62.0
+}

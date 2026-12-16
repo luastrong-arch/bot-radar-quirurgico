@@ -1,0 +1,30 @@
+{
+  "fecha_hora": "2026-12-16 13:09:11",
+  "motivo": "PRUEBA_MANUAL",
+  "plan": [
+    {
+      "activo": "SOL-USD",
+      "lado": "COMPRA",
+      "carril": "ESTRUCTURAL",
+      "tamano_norm": 1.0,
+      "precio_ref": 53.93,
+      "luz_verde": true
+    },
+    {
+      "activo": "BTC-USD",
+      "lado": "COMPRA",
+      "carril": "ESTRUCTURAL",
+      "tamano_norm": 1.0,
+      "precio_ref": 43467.2891,
+      "luz_verde": true
+    },
+    {
+      "activo": "ETH-USD",
+      "lado": "COMPRA",
+      "carril": "RAPIDO",
+      "tamano_norm": 1.0,
+      "precio_ref": 1343.3199,
+      "luz_verde": true
+    }
+  ]
+}
