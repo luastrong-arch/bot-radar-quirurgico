@@ -6,8 +6,8 @@
       "carril": "ESTRUCTURAL",
       "precio_entrada": 53.93,
       "tamano_norm": 1.0,
-      "duracion_min": 10,
-      "pnl_flotante": -2.6
+      "duracion_min": 20,
+      "pnl_flotante": -0.19
     },
     {
       "activo": "BTC-USD",
@@ -15,8 +15,8 @@
       "carril": "ESTRUCTURAL",
       "precio_entrada": 43467.2891,
       "tamano_norm": 1.0,
-      "duracion_min": 10,
-      "pnl_flotante": -0.29
+      "duracion_min": 20,
+      "pnl_flotante": 7.53
     },
     {
       "activo": "ETH-USD",
@@ -24,8 +24,8 @@
       "carril": "RAPIDO",
       "precio_entrada": 1343.3199,
       "tamano_norm": 1.0,
-      "duracion_min": 10,
-      "pnl_flotante": -1.87
+      "duracion_min": 20,
+      "pnl_flotante": 7.53
     }
   ],
   "factores_activo": {},

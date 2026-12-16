@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-16 13:17:26",
+  "fecha_hora": "2026-12-16 14:57:18",
   "motivo": "PRUEBA_MANUAL",
   "plan": [
     {
@@ -7,23 +7,31 @@
       "lado": "COMPRA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 53.78,
-      "luz_verde": true
-    },
-    {
-      "activo": "BTC-USD",
-      "lado": "COMPRA",
-      "carril": "ESTRUCTURAL",
-      "tamano_norm": 1.0,
-      "precio_ref": 43450.1797,
+      "precio_ref": 53.92,
       "luz_verde": true
     },
     {
       "activo": "ETH-USD",
       "lado": "COMPRA",
+      "carril": "ESTRUCTURAL",
+      "tamano_norm": 1.0,
+      "precio_ref": 1353.4301,
+      "luz_verde": true
+    },
+    {
+      "activo": "IONQ",
+      "lado": "VENTA",
+      "carril": "ESTRUCTURAL",
+      "tamano_norm": 1.0,
+      "precio_ref": 30.02,
+      "luz_verde": true
+    },
+    {
+      "activo": "SMH",
+      "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 1340.8101,
+      "precio_ref": 434.975,
       "luz_verde": true
     }
   ]

@@ -1,0 +1,26 @@
+{
+  "fecha_hora": "2026-12-16 14:57:19",
+  "modo": "SIMULADO",
+  "resumen_global": {
+    "trades_cerrados": 0,
+    "ganadores": 0,
+    "perdedores": 0,
+    "win_rate_pct": 0.0,
+    "pnl_total_mxn": 0.0,
+    "pnl_promedio_mxn": 0.0,
+    "mejor_trade_mxn": 0.0,
+    "peor_trade_mxn": 0.0,
+    "posiciones_abiertas": 3,
+    "pnl_flotante_abiertas_mxn": 14.87
+  },
+  "por_activo": {},
+  "por_carril": {},
+  "por_hora": {},
+  "recomendaciones": [
+    {
+      "area": "GENERAL",
+      "accion": "MANTENER",
+      "motivo": "Aún no hay operaciones cerradas en diario_ia_trades.csv. Mantén los parámetros actuales y deja acumular cierres."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+=== REPORTE ANALISTA DE RESULTADOS (SIMULADO) ===
+Fecha/Hora MX: 2026-12-16 14:57:19
+Trades cerrados: 0 | Win rate: 0.0%
+PnL neto total: 0.0 MXN | Promedio: 0.0 MXN
+Posiciones abiertas: 3 | Flotante total: 14.87 MXN
+
+--- Por activo ---
+- Sin cierres aún.
+
+--- Recomendaciones ---
+[MANTENER] GENERAL: Aún no hay operaciones cerradas en diario_ia_trades.csv. Mantén los parámetros actuales y deja acumular cierres.
