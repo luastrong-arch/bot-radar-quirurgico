@@ -29,8 +29,10 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      - name: Ejecutar reloj, cerebro y quirurgico
-        run: python reloj.py --forzar
+      - name: Ejecutar reloj, cerebro, quirurgico y analista
+        run: |
+          python reloj.py --forzar
+          python analista.py
 
       - name: Guardar diario y archivos JSON actualizados
         run: |
