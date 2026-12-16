@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-16 15:39:32",
+  "fecha_hora": "2026-12-16 15:59:41",
   "modo": "SIMULADO",
   "resumen_global": {
     "trades_cerrados": 0,
@@ -11,7 +11,7 @@
     "mejor_trade_mxn": 0.0,
     "peor_trade_mxn": 0.0,
     "posiciones_abiertas": 3,
-    "pnl_flotante_abiertas_mxn": 20.38
+    "pnl_flotante_abiertas_mxn": 14.09
   },
   "por_activo": {},
   "por_carril": {},

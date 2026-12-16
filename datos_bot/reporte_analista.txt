@@ -1,8 +1,8 @@
 === REPORTE ANALISTA DE RESULTADOS (SIMULADO) ===
-Fecha/Hora MX: 2026-12-16 15:39:32
+Fecha/Hora MX: 2026-12-16 15:59:41
 Trades cerrados: 0 | Win rate: 0.0%
 PnL neto total: 0.0 MXN | Promedio: 0.0 MXN
-Posiciones abiertas: 3 | Flotante total: 20.38 MXN
+Posiciones abiertas: 3 | Flotante total: 14.09 MXN
 
 --- Por activo ---
 - Sin cierres aún.

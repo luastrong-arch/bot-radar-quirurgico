@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-16 15:39:31",
+  "fecha_hora": "2026-12-16 15:59:40",
   "motivo": "PRUEBA_MANUAL",
   "plan": [
     {
@@ -7,7 +7,7 @@
       "lado": "COMPRA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 54.1,
+      "precio_ref": 53.96,
       "luz_verde": true
     },
     {
@@ -15,7 +15,7 @@
       "lado": "COMPRA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 1351.0,
+      "precio_ref": 1348.13,
       "luz_verde": true
     },
     {
