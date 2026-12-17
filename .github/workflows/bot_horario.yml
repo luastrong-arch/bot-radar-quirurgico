@@ -52,6 +52,12 @@ jobs:
         if: inputs.correr_backtest == true
         run: python backtest_rapido.py
 
+      - name: Probar conexion Alpaca Paper Trading (solo lectura)
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
+        run: python prueba_alpaca.py
+
       - name: Guardar diario y archivos JSON actualizados
         run: |
           git config user.name "bot-automatizado"
