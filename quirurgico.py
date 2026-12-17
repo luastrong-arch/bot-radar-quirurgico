@@ -24,8 +24,11 @@ COLUMNAS = [
     "lado",
     "duracion_min",
     "tamano_norm",
+    "precio_entrada",
+    "precio_salida",
     "pnl_neto_mxn",
     "motivo_salida",
+    "resumen_cierre",
 ]
 
 BASE_MXN = 1000.0
@@ -47,7 +50,11 @@ def cargar_diario():
 def cargar_estado():
   if os.path.exists(RUTA_ESTADO):
     with open(RUTA_ESTADO, "r", encoding="utf-8") as f:
-      return json.load(f)
+      data = json.load(f)
+      if isinstance(data, dict):
+        data.setdefault("abiertas", [])
+        data.setdefault("factores_activo", {})
+        return data
   return {"abiertas": [], "factores_activo": {}}
 
 
@@ -56,6 +63,8 @@ def precio_actual(ticker):
     df = yf.download(
         ticker, period="5d", interval="1h", progress=False, auto_adjust=True
     )
+    if df is None or df.empty or "Close" not in df:
+      return None
     cierre = df["Close"]
     if hasattr(cierre, "columns"):
       cierre = cierre.iloc[:, 0]
@@ -83,46 +92,65 @@ if __name__ == "__main__":
   # 1) Revisar SL y TP automáticos en posiciones abiertas
   restantes = []
   for pos in estado.get("abiertas", []):
-    pos["duracion_min"] = pos.get("duracion_min", 0) + 10
     p_act = precio_actual(pos["activo"])
-    if p_act is not None and pos.get("precio_entrada"):
-      var_rel = (p_act - pos["precio_entrada"]) / pos["precio_entrada"]
-      if pos["lado"] == "VENTA":
+    p_ent = pos.get("precio_entrada")
+    tam_pos = float(pos.get("tamano_norm", 1.0))
+
+    if p_act is not None and p_ent:
+      pos["duracion_min"] = int(pos.get("duracion_min", 0)) + 10
+      pos["precio_actual"] = round(float(p_act), 4)
+      pos["vix_ref"] = vix_ref
+      pos["actualizado_en"] = ahora_str
+
+      var_rel = (float(p_act) - float(p_ent)) / float(p_ent)
+      if str(pos.get("lado", "")).upper() == "VENTA":
         var_rel = -var_rel
-      pnl = round(BASE_MXN * pos.get("tamano_norm", 1.0) * var_rel, 2)
+      pnl = round(BASE_MXN * tam_pos * var_rel, 2)
       pos["pnl_flotante"] = pnl
 
       if pnl >= TAKE_PROFIT_MXN or pnl <= STOP_LOSS_MXN:
         salida = (
             "TAKE_PROFIT_AUTO" if pnl >= TAKE_PROFIT_MXN else "STOP_LOSS_AUTO"
         )
+        resumen = (
+            f"{pos['activo']} {pos.get('lado', '')} ({pos.get('carril', '')}): "
+            f"entrada {p_ent} -> salida {round(float(p_act), 4)} | "
+            f"PnL {pnl:+.2f} MXN | disparo {motivo}"
+        )
         nueva = {
             "fecha_hora": ahora_str,
             "tipo": "SIMULADO",
             "activo": pos["activo"],
-            "carril": pos["carril"],
-            "regimen": "TENDENCIA",
+            "carril": pos.get("carril", "ESTRUCTURAL"),
+            "regimen": pos.get("regimen", "TENDENCIA"),
             "vix_ref": vix_ref,
-            "lado": pos["lado"],
+            "lado": pos.get("lado", ""),
             "duracion_min": pos["duracion_min"],
-            "tamano_norm": pos.get("tamano_norm", 1.0),
+            "tamano_norm": tam_pos,
+            "precio_entrada": p_ent,
+            "precio_salida": round(float(p_act), 4),
             "pnl_neto_mxn": pnl,
             "motivo_salida": f"{salida}_{motivo}",
+            "resumen_cierre": resumen,
         }
         df_diario = pd.concat(
             [df_diario, pd.DataFrame([nueva])], ignore_index=True
         )
         continue
+
     restantes.append(pos)
 
   estado["abiertas"] = restantes
+  estado["ultima_actualizacion"] = ahora_str
+  estado["vix_ref"] = vix_ref
 
   # 2) Armar plan quirúrgico y abrir hasta MAX_ABIERTAS
   plan = []
   factores = estado.get("factores_activo", {})
   for c in radar.get("candidatos", []):
     act = c["activo"]
-    carril = "RAPIDO" if (c["rsi"] <= 30 or c["rsi"] >= 70) else "ESTRUCTURAL"
+    rsi_val = float(c.get("rsi", 50.0))
+    carril = "RAPIDO" if (rsi_val <= 30 or rsi_val >= 70) else "ESTRUCTURAL"
     tam = round(1.0 * float(factores.get(act, 1.0)), 2)
     plan.append({
         "activo": act,
@@ -141,9 +169,13 @@ if __name__ == "__main__":
           "lado": c["lado"],
           "carril": carril,
           "precio_entrada": c["precio"],
+          "precio_actual": c["precio"],
           "tamano_norm": tam,
           "duracion_min": 0,
           "pnl_flotante": 0.0,
+          "vix_ref": vix_ref,
+          "abierta_en": ahora_str,
+          "actualizado_en": ahora_str,
       })
 
   with open(RUTA_QUIRURGICO, "w", encoding="utf-8") as f:
