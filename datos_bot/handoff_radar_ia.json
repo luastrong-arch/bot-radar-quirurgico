@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-16 23:30:10",
+  "fecha_hora": "2026-12-17 01:54:14",
   "motivo": "PRUEBA_MANUAL",
   "vix_ref": 23.77,
   "umbrales_rsi": {
@@ -11,10 +11,10 @@
     {
       "activo": "SOL-USD",
       "lado": "VENTA",
-      "precio": 55.59,
-      "rsi": 74.26,
-      "macd_hist": 0.22922,
-      "macd_prev": 0.2174,
+      "precio": 56.12,
+      "rsi": 90.31,
+      "macd_hist": 0.25884,
+      "macd_prev": 0.24596,
       "tendencia_macd": "SUBIENDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_ALTO_62.0"
@@ -22,10 +22,10 @@
     {
       "activo": "BTC-USD",
       "lado": "VENTA",
-      "precio": 45051.1602,
-      "rsi": 83.04,
-      "macd_hist": 226.40493,
-      "macd_prev": 233.81118,
+      "precio": 45197.6992,
+      "rsi": 88.06,
+      "macd_hist": 199.5397,
+      "macd_prev": 210.60467,
       "tendencia_macd": "BAJANDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_ALTO_62.0"
@@ -33,11 +33,11 @@
     {
       "activo": "ETH-USD",
       "lado": "VENTA",
-      "precio": 1401.8101,
-      "rsi": 92.7,
-      "macd_hist": 7.95298,
-      "macd_prev": 7.8033,
-      "tendencia_macd": "SUBIENDO",
+      "precio": 1405.6899,
+      "rsi": 94.8,
+      "macd_hist": 7.4196,
+      "macd_prev": 7.78983,
+      "tendencia_macd": "BAJANDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_ALTO_62.0"
     },
@@ -56,9 +56,9 @@
       "activo": "SMH",
       "lado": "VENTA",
       "precio": 431.76,
-      "rsi": 66.65,
-      "macd_hist": 2.15891,
-      "macd_prev": 2.12668,
+      "rsi": 66.67,
+      "macd_hist": 2.15921,
+      "macd_prev": 2.12704,
       "tendencia_macd": "SUBIENDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_ALTO_62.0"

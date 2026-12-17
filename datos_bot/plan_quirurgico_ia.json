@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-16 23:30:14",
+  "fecha_hora": "2026-12-17 01:54:15",
   "motivo": "PRUEBA_MANUAL",
   "plan": [
     {
@@ -7,7 +7,7 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 55.59,
+      "precio_ref": 56.12,
       "luz_verde": true
     },
     {
@@ -15,7 +15,7 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 45051.1602,
+      "precio_ref": 45197.6992,
       "luz_verde": true
     },
     {
@@ -23,7 +23,7 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 1401.8101,
+      "precio_ref": 1405.6899,
       "luz_verde": true
     },
     {
