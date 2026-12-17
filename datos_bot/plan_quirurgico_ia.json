@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-17 17:22:19",
+  "fecha_hora": "2026-12-17 17:39:03",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
@@ -9,15 +9,6 @@
     "motivo": null
   },
   "plan": [
-    {
-      "activo": "ETH-USD",
-      "lado": "VENTA",
-      "carril": "ESTRUCTURAL",
-      "tamano_norm": 1.0,
-      "precio_ref": 1457.3,
-      "luz_verde": true,
-      "bloqueo": null
-    },
     {
       "activo": "IONQ",
       "lado": "VENTA",

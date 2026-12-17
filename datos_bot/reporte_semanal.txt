@@ -1,22 +1,21 @@
 === REPORTE SEMANAL DEL BOT (SIMULADO) ===
-Generado (MX): 2026-12-17 17:22:21
-Ventana analizada: desde 2026-12-10 17:22:21
+Generado (MX): 2026-12-17 17:39:04
+Ventana analizada: desde 2026-12-10 17:39:04
 
 --- 1. RADAR Y SEÑALES ---
 Estado bot: ACTIVO (PRUEBA_MANUAL) | Modo: SIMULADO [PRUEBA_MANUAL]
-Ultima evaluacion radar: 2026-12-17 17:22:18
+Ultima evaluacion radar: 2026-12-17 17:39:00
 VIX ref: 20.38 | Motivo: PRUEBA_MANUAL
-Resumen: 4 candidato(s) de 6 evaluados | VIX 20.38
-  * ETH-USD | VENTA | Precio: 1457.3 | RSI: 67.23 | MACD: -0.41069 | Hora: 2026-12-17 17:22:18
-  * IONQ | VENTA | Precio: 33.08 | RSI: 78.27 | MACD: 0.37359 | Hora: 2026-12-17 17:22:18
-  * UNG | COMPRA | Precio: 10.27 | RSI: 30.23 | MACD: -0.06998 | Hora: 2026-12-17 17:22:18
-  * SMH | VENTA | Precio: 468.1 | RSI: 85.27 | MACD: 4.26355 | Hora: 2026-12-17 17:22:18
+Resumen: 3 candidato(s) de 6 evaluados | VIX 20.38
+  * IONQ | VENTA | Precio: 33.08 | RSI: 78.27 | MACD: 0.37359 | Hora: 2026-12-17 17:39:00
+  * UNG | COMPRA | Precio: 10.27 | RSI: 30.23 | MACD: -0.06998 | Hora: 2026-12-17 17:39:00
+  * SMH | VENTA | Precio: 468.1 | RSI: 85.27 | MACD: 4.26355 | Hora: 2026-12-17 17:39:00
 
 --- 2. POSICIONES ABIERTAS (ENTRADA VS RADAR/ACTUAL) ---
-  * SOL-USD (VENTA / RAPIDO) | Entrada: 56.8200 | Radar/Act: 56.7200 (-0.18%) | Flotante: +1.76 MXN
-  * ETH-USD (VENTA / RAPIDO) | Entrada: 1446.8400 | Radar/Act: 1457.3000 (+0.72%) | Flotante: -7.23 MXN
-  * BTC-USD (VENTA / RAPIDO) | Entrada: 46021.4492 | Radar/Act: 45332.2891 (-1.50%) | Flotante: +14.97 MXN
-  Total flotante abierto: +9.50 MXN
+  * SOL-USD (VENTA / RAPIDO) | Entrada: 56.8200 | Radar/Act: 55.9300 (-1.57%) | Flotante: +15.66 MXN
+  * ETH-USD (VENTA / RAPIDO) | Entrada: 1446.8400 | Radar/Act: 1433.2000 (-0.94%) | Flotante: +9.43 MXN
+  * BTC-USD (VENTA / RAPIDO) | Entrada: 46021.4492 | Radar/Act: 44667.2305 (-2.94%) | Flotante: +29.43 MXN
+  Total flotante abierto: +54.52 MXN
 
 --- 3. TRADES CERRADOS (ULTIMOS 7 DIAS Y GENERAL) ---
 Historico total (todo): 3 cierres | PnL: +187.89 MXN | Win Rate: 100.0% | Peor: +53.59 MXN
