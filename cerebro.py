@@ -164,6 +164,7 @@ if __name__ == "__main__":
         candidatos.append({
             "activo": ticker,
             "lado": "COMPRA",
+            "fecha_hora": ahora_str,
             "precio": round(precio, 4),
             "rsi": round(rsi, 2),
             "macd_hist": round(h_act, 5),
@@ -176,6 +177,7 @@ if __name__ == "__main__":
         candidatos.append({
             "activo": ticker,
             "lado": "VENTA",
+            "fecha_hora": ahora_str,
             "precio": round(precio, 4),
             "rsi": round(rsi, 2),
             "macd_hist": round(h_act, 5),
