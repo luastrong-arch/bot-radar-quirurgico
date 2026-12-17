@@ -18,7 +18,11 @@ RUTA_REPORTE_TXT = os.path.join(CARPETA_DATOS, "reporte_analista.txt")
 def cargar_estado():
   if os.path.exists(RUTA_ESTADO):
     with open(RUTA_ESTADO, "r", encoding="utf-8") as f:
-      return json.load(f)
+      data = json.load(f)
+      if isinstance(data, dict):
+        data.setdefault("abiertas", [])
+        data.setdefault("factores_activo", {})
+        return data
   return {"abiertas": [], "factores_activo": {}}
 
 
@@ -30,11 +34,28 @@ def cargar_diario():
     return pd.DataFrame()
   df["pnl_neto_mxn"] = pd.to_numeric(df["pnl_neto_mxn"], errors="coerce")
   df = df.dropna(subset=["pnl_neto_mxn"]).copy()
+
   if "fecha_hora" in df.columns:
-    horas = pd.to_datetime(df["fecha_hora"], errors="coerce")
-    df["hora"] = horas.dt.strftime("%H:00").fillna("SIN_HORA")
+    fechas = pd.to_datetime(df["fecha_hora"], errors="coerce")
+    df["hora"] = fechas.dt.strftime("%H:00").fillna("SIN_HORA")
+    df["mes"] = fechas.dt.strftime("%Y-%m").fillna("SIN_MES")
+    dias = fechas.dt.day
+    semanas = np.ceil(dias / 7.0).clip(1, 5).astype("Int64")
+    df["semana"] = np.where(
+        fechas.notna(),
+        fechas.dt.strftime("%Y-%m") + "-S" + semanas.astype(str),
+        "SIN_SEMANA",
+    )
   else:
     df["hora"] = "SIN_HORA"
+    df["mes"] = "SIN_MES"
+    df["semana"] = "SIN_SEMANA"
+
+  if "motivo_salida" not in df.columns:
+    df["motivo_salida"] = "SIN_MOTIVO"
+  else:
+    df["motivo_salida"] = df["motivo_salida"].fillna("SIN_MOTIVO").astype(str)
+
   return df
 
 
@@ -57,7 +78,21 @@ def resumir_grupo(df, columna):
   return resumen
 
 
-def generar_recomendaciones(df, estado, por_activo, por_carril):
+def mejor_y_peor(resumen_dict):
+  if not resumen_dict:
+    return None, None
+  orden = sorted(
+      resumen_dict.items(),
+      key=lambda item: item[1]["pnl_total_mxn"],
+  )
+  peor = (orden[0][0], orden[0][1])
+  mejor = (orden[-1][0], orden[-1][1])
+  return mejor, peor
+
+
+def generar_recomendaciones(
+    df, estado, por_activo, por_carril, por_hora, por_motivo
+):
   recomendaciones = []
   abiertas = estado.get("abiertas", [])
 
@@ -74,14 +109,18 @@ def generar_recomendaciones(df, estado, por_activo, por_carril):
 
   pnl_total = float(df["pnl_neto_mxn"].sum())
   win_rate_global = float((df["pnl_neto_mxn"] > 0).mean() * 100)
+  mejor_act, peor_act = mejor_y_peor(por_activo)
+  mejor_car, _ = mejor_y_peor(por_carril)
+  mejor_hr, _ = mejor_y_peor(por_hora)
 
   if len(df) < 10:
     recomendaciones.append({
         "area": "MUESTRA",
         "accion": "MANTENER",
         "motivo": (
-            f"Solo hay {len(df)} cierre(s) registrados. Espera al menos 10-15"
-            " cierres antes de mover umbrales de RSI o topes de SL/TP."
+            f"Hay {len(df)} cierre(s) registrados. Espera al menos 10-15 cierres"
+            " antes de cambiar umbrales o topes; aplica solo 1 ajuste manual a"
+            " la vez."
         ),
     })
   elif pnl_total < -150 and win_rate_global < 40:
@@ -91,7 +130,7 @@ def generar_recomendaciones(df, estado, por_activo, por_carril):
         "motivo": (
             f"PnL acumulado en {pnl_total:.2f} MXN con win rate de"
             f" {win_rate_global:.1f}%. Revisa si STOP_LOSS_MXN (-35) es muy"
-            " ajustado o si conviene exigir RSI más extremo."
+            " ajustado o si conviene exigir mayor confirmación."
         ),
     })
   else:
@@ -100,8 +139,21 @@ def generar_recomendaciones(df, estado, por_activo, por_carril):
         "accion": "MANTENER",
         "motivo": (
             f"PnL acumulado de {pnl_total:.2f} MXN y win rate de"
-            f" {win_rate_global:.1f}%. Mantén los topes actuales de SL/TP"
-            " mientras sigue la simulación."
+            f" {win_rate_global:.1f}%. Mantén los topes actuales y revisa"
+            " cambios de uno en uno."
+        ),
+    })
+
+  if mejor_act and mejor_act[1]["pnl_total_mxn"] > 0:
+    extra_car = f" y carril {mejor_car[0]}" if mejor_car else ""
+    extra_hr = f" en horario {mejor_hr[0]}" if mejor_hr else ""
+    recomendaciones.append({
+        "area": "SEGMENTO_FUERTE",
+        "accion": "REFORZAR",
+        "motivo": (
+            f"Mejor rendimiento en {mejor_act[0]}"
+            f" ({mejor_act[1]['pnl_total_mxn']:+.2f} MXN){extra_car}{extra_hr}."
+            " Úsalo como referencia en tu revisión semanal/mensual."
         ),
     })
 
@@ -112,8 +164,8 @@ def generar_recomendaciones(df, estado, por_activo, por_carril):
           "accion": "AJUSTAR",
           "motivo": (
               f"{act} promedia {datos['pnl_promedio_mxn']:.2f} MXN en"
-              f" {datos['trades']} trades. Considera reducir su peso o esperar"
-              " confirmación extra."
+              f" {datos['trades']} trades. Considera ajustar 1 parámetro o"
+              " pausarlo en la siguiente revisión."
           ),
       })
 
@@ -128,6 +180,32 @@ def generar_recomendaciones(df, estado, por_activo, por_carril):
           ),
       })
 
+  if peor_act and peor_act[1]["pnl_total_mxn"] < 0 and not any(
+      r["area"] == f"ACTIVO_{peor_act[0]}" for r in recomendaciones
+  ):
+    recomendaciones.append({
+        "area": f"OBSERVAR_{peor_act[0]}",
+        "accion": "VIGILAR",
+        "motivo": (
+            f"{peor_act[0]} lleva {peor_act[1]['pnl_total_mxn']:+.2f} MXN en"
+            f" {peor_act[1]['trades']} cierre(s). Vigílalo antes de hacer"
+            " cambios manuales."
+        ),
+    })
+
+  if por_motivo:
+    mejor_mot, peor_mot = mejor_y_peor(por_motivo)
+    if peor_mot and peor_mot[1]["pnl_total_mxn"] < 0:
+      recomendaciones.append({
+          "area": "MOTIVO_SALIDA",
+          "accion": "VIGILAR",
+          "motivo": (
+              f"Salida con mayor impacto negativo: {peor_mot[0]}"
+              f" ({peor_mot[1]['pnl_total_mxn']:+.2f} MXN en"
+              f" {peor_mot[1]['trades']} cierre(s))."
+          ),
+      })
+
   if abiertas:
     flotante_total = round(
         sum(float(p.get("pnl_flotante", 0.0)) for p in abiertas), 2
@@ -137,7 +215,7 @@ def generar_recomendaciones(df, estado, por_activo, por_carril):
         "accion": "MONITOREAR",
         "motivo": (
             f"Hay {len(abiertas)} posición(es) abierta(s) con PnL flotante"
-            f" combinado de {flotante_total:.2f} MXN."
+            f" combinado de {flotante_total:+.2f} MXN."
         ),
     })
 
@@ -150,21 +228,50 @@ def construir_texto(reporte):
       "=== REPORTE ANALISTA DE RESULTADOS (SIMULADO) ===",
       f"Fecha/Hora MX: {reporte['fecha_hora']}",
       f"Trades cerrados: {g['trades_cerrados']} | Win rate: {g['win_rate_pct']}%",
-      f"PnL neto total: {g['pnl_total_mxn']} MXN | Promedio: {g['pnl_promedio_mxn']} MXN",
-      f"Posiciones abiertas: {g['posiciones_abiertas']} | Flotante total: {g['pnl_flotante_abiertas_mxn']} MXN",
+      (
+          f"PnL neto total: {g['pnl_total_mxn']:+.2f} MXN | Promedio:"
+          f" {g['pnl_promedio_mxn']:+.2f} MXN"
+      ),
+      (
+          f"Posiciones abiertas: {g['posiciones_abiertas']} | Flotante total:"
+          f" {g['pnl_flotante_abiertas_mxn']:+.2f} MXN"
+      ),
       "",
-      "--- Por activo ---",
+      "--- Por mes ---",
   ]
+  if reporte.get("por_mes"):
+    for k, v in reporte["por_mes"].items():
+      lineas.append(
+          f"- {k}: {v['trades']} trades | Total {v['pnl_total_mxn']:+.2f} MXN"
+          f" | Prom {v['pnl_promedio_mxn']:+.2f} MXN | WR {v['win_rate_pct']}%"
+      )
+  else:
+    lineas.append("- Sin cierres mensuales aún.")
+
+  lineas.append("")
+  lineas.append("--- Por semana ---")
+  if reporte.get("por_semana"):
+    for k, v in reporte["por_semana"].items():
+      lineas.append(
+          f"- {k}: {v['trades']} trades | Total {v['pnl_total_mxn']:+.2f} MXN"
+          f" | Prom {v['pnl_promedio_mxn']:+.2f} MXN | WR {v['win_rate_pct']}%"
+      )
+  else:
+    lineas.append("- Sin cierres semanales aún.")
+
+  lineas.append("")
+  lineas.append("--- Por activo ---")
   if reporte["por_activo"]:
     for k, v in reporte["por_activo"].items():
       lineas.append(
-          f"- {k}: {v['trades']} trades | Total {v['pnl_total_mxn']} MXN | Prom {v['pnl_promedio_mxn']} MXN | WR {v['win_rate_pct']}%"
+          f"- {k}: {v['trades']} trades | Total {v['pnl_total_mxn']:+.2f} MXN"
+          f" | Prom {v['pnl_promedio_mxn']:+.2f} MXN | WR {v['win_rate_pct']}%"
       )
   else:
     lineas.append("- Sin cierres aún.")
 
   lineas.append("")
-  lineas.append("--- Recomendaciones ---")
+  lineas.append("--- Recomendaciones (ajuste manual guiado) ---")
   for r in reporte["recomendaciones"]:
     lineas.append(f"[{r['accion']}] {r['area']}: {r['motivo']}")
 
@@ -197,6 +304,9 @@ if __name__ == "__main__":
     por_activo = {}
     por_carril = {}
     por_hora = {}
+    por_mes = {}
+    por_semana = {}
+    por_motivo = {}
   else:
     ganadores = int((df["pnl_neto_mxn"] > 0).sum())
     perdedores = int((df["pnl_neto_mxn"] <= 0).sum())
@@ -216,16 +326,24 @@ if __name__ == "__main__":
     por_activo = resumir_grupo(df, "activo")
     por_carril = resumir_grupo(df, "carril")
     por_hora = resumir_grupo(df, "hora")
+    por_mes = resumir_grupo(df, "mes")
+    por_semana = resumir_grupo(df, "semana")
+    por_motivo = resumir_grupo(df, "motivo_salida")
 
-  recomendaciones = generar_recomendaciones(df, estado, por_activo, por_carril)
+  recomendaciones = generar_recomendaciones(
+      df, estado, por_activo, por_carril, por_hora, por_motivo
+  )
 
   reporte = {
       "fecha_hora": ahora_str,
       "modo": "SIMULADO",
       "resumen_global": resumen_global,
+      "por_mes": por_mes,
+      "por_semana": por_semana,
       "por_activo": por_activo,
       "por_carril": por_carril,
       "por_hora": por_hora,
+      "por_motivo_salida": por_motivo,
       "recomendaciones": recomendaciones,
   }
 
