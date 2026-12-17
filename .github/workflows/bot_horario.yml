@@ -15,12 +15,6 @@ on:
     - cron: "0 0 * * *"
     - cron: "0 5 * * *"
   workflow_dispatch:
-    inputs:
-      correr_backtest:
-        description: "Ejecutar backtest_rapido.py y guardar datos_backtest/"
-        required: false
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -45,24 +39,11 @@ jobs:
           python reloj.py --forzar
           python analista.py
 
-      - name: Generar reporte semanal
-        run: python resumen_semanal.py
-
-      - name: Ejecutar backtest rapido si se solicito
-        if: inputs.correr_backtest == true
-        run: python backtest_rapido.py
-
-      - name: Probar conexion Alpaca Paper Trading (solo lectura)
+      - name: Ejecutar orden en Alpaca Paper Trading
         env:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
-        run: python prueba_alpaca.py
-
-      - name: Probar orden aislada en Alpaca Paper Trading
-        env:
-          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
-          ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
-          ENVIAR_ORDEN_DEMO: "false"
+          ENVIAR_ORDEN_DEMO: "true"
         run: python orden_prueba_alpaca.py
 
       - name: Guardar diario y archivos JSON actualizados
