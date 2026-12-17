@@ -36,6 +36,10 @@ TAKE_PROFIT_MXN = 50.0
 STOP_LOSS_MXN = -35.0
 MAX_ABIERTAS = 3
 
+# Candados de seguridad en SIMULADO
+PERDIDA_MAX_DIARIA_MXN = -105.0
+COOLDOWN_MIN_TRAS_PERDIDA = 120
+
 
 def cargar_diario():
   if os.path.exists(RUTA_DIARIO):
@@ -48,14 +52,51 @@ def cargar_diario():
 
 
 def cargar_estado():
+  base = {
+      "abiertas": [],
+      "factores_activo": {},
+      "cooldowns": {},
+      "kill_switch": {"activo": False, "fecha": None, "motivo": None},
+  }
   if os.path.exists(RUTA_ESTADO):
-    with open(RUTA_ESTADO, "r", encoding="utf-8") as f:
-      data = json.load(f)
+    try:
+      with open(RUTA_ESTADO, "r", encoding="utf-8") as f:
+        data = json.load(f)
       if isinstance(data, dict):
-        data.setdefault("abiertas", [])
-        data.setdefault("factores_activo", {})
-        return data
-  return {"abiertas": [], "factores_activo": {}}
+        base.update(data)
+        base.setdefault("abiertas", [])
+        base.setdefault("factores_activo", {})
+        base.setdefault("cooldowns", {})
+        base.setdefault(
+            "kill_switch", {"activo": False, "fecha": None, "motivo": None}
+        )
+    except Exception:
+      pass
+  return base
+
+
+def pnl_cerrado_hoy(df_diario, fecha_hoy_str):
+  if df_diario.empty or "pnl_neto_mxn" not in df_diario.columns:
+    return 0.0
+  df_tmp = df_diario.copy()
+  df_tmp["pnl_num"] = pd.to_numeric(df_tmp["pnl_neto_mxn"], errors="coerce")
+  df_tmp = df_tmp.dropna(subset=["pnl_num"])
+  if "fecha_hora" in df_tmp.columns:
+    df_tmp = df_tmp[
+        df_tmp["fecha_hora"].astype(str).str.startswith(fecha_hoy_str)
+    ]
+  return round(float(df_tmp["pnl_num"].sum()), 2)
+
+
+def en_cooldown(cooldowns, activo, ahora_dt):
+  exp_str = cooldowns.get(activo)
+  if not exp_str:
+    return False
+  try:
+    exp_dt = ZONA_MX.localize(datetime.strptime(exp_str, "%Y-%m-%d %H:%M:%S"))
+    return ahora_dt < exp_dt
+  except Exception:
+    return False
 
 
 def precio_actual(ticker):
@@ -77,14 +118,30 @@ def precio_actual(ticker):
 
 
 if __name__ == "__main__":
-  ahora_str = datetime.now(ZONA_MX).strftime("%Y-%m-%d %H:%M:%S")
+  ahora_dt = datetime.now(ZONA_MX)
+  ahora_str = ahora_dt.strftime("%Y-%m-%d %H:%M:%S")
+  hoy_str = ahora_dt.strftime("%Y-%m-%d")
+
   estado = cargar_estado()
   df_diario = cargar_diario()
+  cooldowns = dict(estado.get("cooldowns", {}))
+
+  # Limpiar cooldowns vencidos
+  for act_cd, exp_str in list(cooldowns.items()):
+    try:
+      exp_dt = ZONA_MX.localize(datetime.strptime(exp_str, "%Y-%m-%d %H:%M:%S"))
+      if ahora_dt >= exp_dt:
+        del cooldowns[act_cd]
+    except Exception:
+      del cooldowns[act_cd]
 
   radar = {"candidatos": [], "vix_ref": 18.0, "motivo": "DIRECTO"}
   if os.path.exists(RUTA_RADAR):
-    with open(RUTA_RADAR, "r", encoding="utf-8") as f:
-      radar = json.load(f)
+    try:
+      with open(RUTA_RADAR, "r", encoding="utf-8") as f:
+        radar = json.load(f)
+    except Exception:
+      pass
 
   vix_ref = radar.get("vix_ref", 18.0)
   motivo = radar.get("motivo", "DIRECTO")
@@ -112,6 +169,10 @@ if __name__ == "__main__":
         salida = (
             "TAKE_PROFIT_AUTO" if pnl >= TAKE_PROFIT_MXN else "STOP_LOSS_AUTO"
         )
+        if pnl < 0:
+          fin_cd = ahora_dt + pd.Timedelta(minutes=COOLDOWN_MIN_TRAS_PERDIDA)
+          cooldowns[pos["activo"]] = fin_cd.strftime("%Y-%m-%d %H:%M:%S")
+
         resumen = (
             f"{pos['activo']} {pos.get('lado', '')} ({pos.get('carril', '')}): "
             f"entrada {p_ent} -> salida {round(float(p_act), 4)} | "
@@ -141,10 +202,27 @@ if __name__ == "__main__":
     restantes.append(pos)
 
   estado["abiertas"] = restantes
+  estado["cooldowns"] = cooldowns
   estado["ultima_actualizacion"] = ahora_str
   estado["vix_ref"] = vix_ref
 
-  # 2) Armar plan quirúrgico y abrir hasta MAX_ABIERTAS
+  # 2) Evaluar Kill Switch por pérdida diaria acumulada
+  pnl_hoy = pnl_cerrado_hoy(df_diario, hoy_str)
+  kill_activo = pnl_hoy <= PERDIDA_MAX_DIARIA_MXN
+  estado["kill_switch"] = {
+      "activo": kill_activo,
+      "fecha": hoy_str,
+      "pnl_hoy_mxn": pnl_hoy,
+      "limite_diario_mxn": PERDIDA_MAX_DIARIA_MXN,
+      "motivo": (
+          f"Pérdida diaria {pnl_hoy:+.2f} MXN alcanzó el tope"
+          f" {PERDIDA_MAX_DIARIA_MXN:.2f} MXN"
+          if kill_activo
+          else None
+      ),
+  }
+
+  # 3) Armar plan quirúrgico y abrir hasta MAX_ABIERTAS (respetando cooldown y kill switch)
   plan = []
   factores = estado.get("factores_activo", {})
   for c in radar.get("candidatos", []):
@@ -152,17 +230,29 @@ if __name__ == "__main__":
     rsi_val = float(c.get("rsi", 50.0))
     carril = "RAPIDO" if (rsi_val <= 30 or rsi_val >= 70) else "ESTRUCTURAL"
     tam = round(1.0 * float(factores.get(act, 1.0)), 2)
+
+    bloqueado_cd = en_cooldown(cooldowns, act, ahora_dt)
+    luz_verde = (not kill_activo) and (not bloqueado_cd)
+    motivo_bloqueo = (
+        "KILL_SWITCH_DIARIO"
+        if kill_activo
+        else ("COOLDOWN_PERDIDA" if bloqueado_cd else None)
+    )
+
     plan.append({
         "activo": act,
         "lado": c["lado"],
         "carril": carril,
         "tamano_norm": tam,
         "precio_ref": c["precio"],
-        "luz_verde": True,
+        "luz_verde": luz_verde,
+        "bloqueo": motivo_bloqueo,
     })
 
-    if len(estado["abiertas"]) < MAX_ABIERTAS and not any(
-        p["activo"] == act for p in estado["abiertas"]
+    if (
+        luz_verde
+        and len(estado["abiertas"]) < MAX_ABIERTAS
+        and not any(p["activo"] == act for p in estado["abiertas"])
     ):
       estado["abiertas"].append({
           "activo": act,
@@ -180,7 +270,12 @@ if __name__ == "__main__":
 
   with open(RUTA_QUIRURGICO, "w", encoding="utf-8") as f:
     json.dump(
-        {"fecha_hora": ahora_str, "motivo": motivo, "plan": plan},
+        {
+            "fecha_hora": ahora_str,
+            "motivo": motivo,
+            "kill_switch": estado["kill_switch"],
+            "plan": plan,
+        },
         f,
         indent=2,
         ensure_ascii=False,
@@ -191,5 +286,5 @@ if __name__ == "__main__":
     json.dump(estado, f, indent=2, ensure_ascii=False)
   print(
       f"[Quirúrgico] Plan: {len(plan)} | Abiertas: {len(estado['abiertas'])} |"
-      f" Filas en diario: {len(df_diario)}"
+      f" KillSwitch: {kill_activo} | Filas en diario: {len(df_diario)}"
   )
