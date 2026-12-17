@@ -2,13 +2,18 @@ name: Bot Radar Quirurgico
 
 on:
   schedule:
-    # Ventanas aproximadas convertidas a UTC (CST = UTC-6)
-    - cron: "30 13 * * *" # 07:30 MX
-    - cron: "0 17 * * *" # 11:00 MX
-    - cron: "30 21 * * *" # 15:30 MX
-    - cron: "0 0 * * *" # 18:00 MX
-    - cron: "0 5 * * *" # 23:00 MX
-    - cron: "0 7 * * *" # 01:00 MX
+    # Aperturas y ventanas en UTC (CST Mexico = UTC-6)
+    # Londres (02:00-02:15 MX -> 08:00-08:15 UTC, lun-vie)
+    - cron: "0,5,10,15 8 * * 1-5"
+    # Tokio (06:00-06:15 MX -> 12:00-12:15 UTC, lun-vie)
+    - cron: "0,5,10,15 12 * * 1-5"
+    # Pre-apertura NY (07:30-07:45 MX -> 13:30-13:45 UTC, lun-vie)
+    - cron: "30,35,40,45 13 * * 1-5"
+    # Apertura NY (08:30-08:45 MX -> 14:30-14:45 UTC, lun-vie)
+    - cron: "30,35,40,45 14 * * 1-5"
+    # Revisiones diarias (18:00 y 23:00 MX -> 00:00 y 05:00 UTC)
+    - cron: "0 0 * * *"
+    - cron: "0 5 * * *"
   workflow_dispatch:
     inputs:
       correr_backtest:
