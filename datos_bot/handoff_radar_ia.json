@@ -1,15 +1,45 @@
 {
-  "fecha_hora": "2026-12-16 18:49:40",
+  "fecha_hora": "2026-12-16 23:30:10",
   "motivo": "PRUEBA_MANUAL",
   "vix_ref": 23.77,
+  "umbrales_rsi": {
+    "compra": 38.0,
+    "venta": 62.0
+  },
+  "resumen_radar": "5 candidato(s) de 6 evaluados | VIX 23.77",
   "candidatos": [
     {
       "activo": "SOL-USD",
-      "lado": "COMPRA",
-      "precio": 54.42,
-      "rsi": 37.32,
-      "macd_hist": -0.04883,
-      "macd_prev": -0.11355
+      "lado": "VENTA",
+      "precio": 55.59,
+      "rsi": 74.26,
+      "macd_hist": 0.22922,
+      "macd_prev": 0.2174,
+      "tendencia_macd": "SUBIENDO",
+      "factor_activo": 1.0,
+      "motivo_senal": "RSI_ALTO_62.0"
+    },
+    {
+      "activo": "BTC-USD",
+      "lado": "VENTA",
+      "precio": 45051.1602,
+      "rsi": 83.04,
+      "macd_hist": 226.40493,
+      "macd_prev": 233.81118,
+      "tendencia_macd": "BAJANDO",
+      "factor_activo": 1.0,
+      "motivo_senal": "RSI_ALTO_62.0"
+    },
+    {
+      "activo": "ETH-USD",
+      "lado": "VENTA",
+      "precio": 1401.8101,
+      "rsi": 92.7,
+      "macd_hist": 7.95298,
+      "macd_prev": 7.8033,
+      "tendencia_macd": "SUBIENDO",
+      "factor_activo": 1.0,
+      "motivo_senal": "RSI_ALTO_62.0"
     },
     {
       "activo": "IONQ",
@@ -17,15 +47,21 @@
       "precio": 29.97,
       "rsi": 69.47,
       "macd_hist": 0.09776,
-      "macd_prev": 0.08105
+      "macd_prev": 0.08105,
+      "tendencia_macd": "SUBIENDO",
+      "factor_activo": 1.0,
+      "motivo_senal": "RSI_ALTO_62.0"
     },
     {
       "activo": "SMH",
       "lado": "VENTA",
       "precio": 431.76,
-      "rsi": 66.67,
-      "macd_hist": 2.15921,
-      "macd_prev": 2.12704
+      "rsi": 66.65,
+      "macd_hist": 2.15891,
+      "macd_prev": 2.12668,
+      "tendencia_macd": "SUBIENDO",
+      "factor_activo": 1.0,
+      "motivo_senal": "RSI_ALTO_62.0"
     }
   ]
 }

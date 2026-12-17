@@ -1,5 +1,7 @@
 {
   "activar": true,
-  "fecha_hora": "2026-12-16 18:49:39",
+  "fecha_hora": "2026-12-16 23:30:10",
+  "tipo_disparo": "MANUAL",
+  "ventana_horaria": null,
   "motivo": "PRUEBA_MANUAL"
 }
