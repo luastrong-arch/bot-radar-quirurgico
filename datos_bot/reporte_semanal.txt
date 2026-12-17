@@ -1,0 +1,31 @@
+=== REPORTE SEMANAL DEL BOT (SIMULADO) ===
+Generado (MX): 2026-12-17 15:53:31
+Ventana analizada: desde 2026-12-10 15:53:31
+
+--- 1. RADAR Y SEÑALES ---
+Estado bot: N/D | Modo: SIMULADO
+Ultima evaluacion radar: 2026-12-17 15:53:28
+VIX ref: 20.38 | Motivo: PRUEBA_MANUAL
+Resumen: 5 candidato(s) de 6 evaluados | VIX 20.38
+  * SOL-USD | VENTA | Precio: 57.86 | RSI: 68.29 | MACD: 0.09199 | Hora: 2026-12-17 15:53:28
+  * ETH-USD | VENTA | Precio: 1490.75 | RSI: 83.02 | MACD: 4.79371 | Hora: 2026-12-17 15:53:28
+  * IONQ | VENTA | Precio: 33.08 | RSI: 78.27 | MACD: 0.37359 | Hora: 2026-12-17 15:53:28
+  * UNG | COMPRA | Precio: 10.27 | RSI: 30.23 | MACD: -0.06998 | Hora: 2026-12-17 15:53:28
+  * SMH | VENTA | Precio: 468.1 | RSI: 85.27 | MACD: 4.26358 | Hora: 2026-12-17 15:53:28
+
+--- 2. POSICIONES ABIERTAS ---
+  * SOL-USD (VENTA / RAPIDO) | Entrada: 56.82 | Flotante: -18.30 MXN
+  * ETH-USD (VENTA / RAPIDO) | Entrada: 1446.84 | Flotante: -30.35 MXN
+  * BTC-USD (VENTA / RAPIDO) | Entrada: 46021.4492 | Flotante: +2.18 MXN
+  Total flotante abierto: -46.47 MXN
+
+--- 3. TRADES CERRADOS (ULTIMOS 7 DIAS Y GENERAL) ---
+Historico total: 3 cierres | PnL: +187.89 MXN | Win Rate: 100.0%
+Ultimos 7 dias: 3 cierres | PnL: +187.89 MXN | Win Rate: 100.0%
+  * BTC-USD: 1 cierre(s) | +57.24 MXN
+  * ETH-USD: 1 cierre(s) | +77.06 MXN
+  * SOL-USD: 1 cierre(s) | +53.59 MXN
+Ultimos 10 cierres registrados:
+  - 2026-12-17 08:15:50 | SOL-USD | +53.59 MXN | TAKE_PROFIT_AUTO_PRUEBA_MANUAL
+  - 2026-12-17 08:15:50 | ETH-USD | +77.06 MXN | TAKE_PROFIT_AUTO_PRUEBA_MANUAL
+  - 2026-12-17 08:55:11 | BTC-USD | +57.24 MXN | TAKE_PROFIT_AUTO_PRUEBA_MANUAL

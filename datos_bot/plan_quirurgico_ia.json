@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-17 14:05:09",
+  "fecha_hora": "2026-12-17 15:53:30",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
@@ -14,7 +14,7 @@
       "lado": "VENTA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 57.69,
+      "precio_ref": 57.86,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -23,7 +23,7 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 1488.64,
+      "precio_ref": 1490.75,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -32,16 +32,16 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 32.529,
+      "precio_ref": 33.08,
       "luz_verde": true,
       "bloqueo": null
     },
     {
       "activo": "UNG",
       "lado": "COMPRA",
-      "carril": "RAPIDO",
+      "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 10.2427,
+      "precio_ref": 10.27,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -50,7 +50,7 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 464.73,
+      "precio_ref": 468.1,
       "luz_verde": true,
       "bloqueo": null
     }
