@@ -58,6 +58,13 @@ jobs:
           ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
         run: python prueba_alpaca.py
 
+      - name: Probar orden aislada en Alpaca Paper Trading
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
+          ENVIAR_ORDEN_DEMO: "false"
+        run: python orden_prueba_alpaca.py
+
       - name: Guardar diario y archivos JSON actualizados
         run: |
           git config user.name "bot-automatizado"
