@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-17 13:59:34",
+  "fecha_hora": "2026-12-17 14:05:09",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
@@ -12,9 +12,9 @@
     {
       "activo": "SOL-USD",
       "lado": "VENTA",
-      "carril": "RAPIDO",
+      "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 57.66,
+      "precio_ref": 57.69,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -23,7 +23,7 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 1487.6899,
+      "precio_ref": 1488.64,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -32,7 +32,7 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 32.5179,
+      "precio_ref": 32.529,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -41,7 +41,7 @@
       "lado": "COMPRA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 10.2361,
+      "precio_ref": 10.2427,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -50,7 +50,7 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 464.92,
+      "precio_ref": 464.73,
       "luz_verde": true,
       "bloqueo": null
     }
