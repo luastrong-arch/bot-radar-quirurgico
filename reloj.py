@@ -103,4 +103,11 @@ if __name__ == "__main__":
       liq = revisar_liquidez()
       if ventana:
         motivo_final = (
-            f"VENTANA_HORARIA+{ '+
+            f"VENTANA_HORARIA+{'+'.join(liq)}" if liq else "VENTANA_HORARIA"
+        )
+        lanzar_cadena(motivo_final, tipo_disparo="AUTOMATICO", ventana=ventana)
+      elif liq:
+        lanzar_cadena("+".join(liq), tipo_disparo="LIQUIDEZ", ventana=None)
+      time.sleep(INTERVALO_ESPERA_SEG)
+  except KeyboardInterrupt:
+    sys.exit(0)
