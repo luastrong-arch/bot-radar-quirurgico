@@ -13,13 +13,14 @@ os.makedirs(CARPETA_DATOS, exist_ok=True)
 
 RUTA_DISPARO = os.path.join(CARPETA_DATOS, "disparo_actual.json")
 
+# Ventanas en hora de México (CST = UTC-6) alineadas con bot_horario.yml
 VENTANAS_HORARIAS = [
-    (7, 30, 9, 0),
-    (11, 0, 12, 0),
-    (15, 30, 16, 0),
-    (18, 0, 20, 0),
-    (23, 0, 23, 59),
-    (1, 0, 3, 0),
+    (2, 0, 2, 15),    # Londres (02:00-02:15 MX)
+    (6, 0, 6, 15),    # Tokio (06:00-06:15 MX)
+    (7, 30, 7, 45),   # Pre-apertura NY (07:30-07:45 MX)
+    (8, 30, 8, 45),   # Apertura NY (08:30-08:45 MX)
+    (18, 0, 18, 15),  # Revisión vespertina (18:00-18:15 MX)
+    (23, 0, 23, 15),  # Cierre / revisión nocturna (23:00-23:15 MX)
 ]
 
 UMBRAL_BTC_PCT = 1.8
@@ -102,16 +103,4 @@ if __name__ == "__main__":
       liq = revisar_liquidez()
       if ventana:
         motivo_final = (
-            f"VENTANA_HORARIA+{ '+'.join(liq) }" if liq else "VENTANA_HORARIA"
-        )
-        lanzar_cadena(motivo_final, tipo_disparo="VENTANA", ventana=ventana)
-      elif liq:
-        lanzar_cadena("+".join(liq), tipo_disparo="LIQUIDEZ")
-      else:
-        print(
-            f"[{ahora.strftime('%Y-%m-%d %H:%M:%S')}] Reloj en espera (sin"
-            " ventana ni salto de liquidez)."
-        )
-      time.sleep(INTERVALO_ESPERA_SEG)
-  except KeyboardInterrupt:
-    print("\n[Reloj] Detenido manualmente.")
+            f"VENTANA_HORARIA+{ '+
