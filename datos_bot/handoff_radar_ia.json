@@ -1,31 +1,31 @@
 {
-  "fecha_hora": "2026-12-17 01:54:14",
+  "fecha_hora": "2026-12-17 08:15:48",
   "motivo": "PRUEBA_MANUAL",
-  "vix_ref": 23.77,
+  "vix_ref": 22.09,
   "umbrales_rsi": {
     "compra": 38.0,
     "venta": 62.0
   },
-  "resumen_radar": "5 candidato(s) de 6 evaluados | VIX 23.77",
+  "resumen_radar": "5 candidato(s) de 6 evaluados | VIX 22.09",
   "candidatos": [
     {
       "activo": "SOL-USD",
       "lado": "VENTA",
-      "precio": 56.12,
-      "rsi": 90.31,
-      "macd_hist": 0.25884,
-      "macd_prev": 0.24596,
-      "tendencia_macd": "SUBIENDO",
+      "precio": 56.82,
+      "rsi": 90.67,
+      "macd_hist": 0.1944,
+      "macd_prev": 0.23185,
+      "tendencia_macd": "BAJANDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_ALTO_62.0"
     },
     {
       "activo": "BTC-USD",
       "lado": "VENTA",
-      "precio": 45197.6992,
-      "rsi": 88.06,
-      "macd_hist": 199.5397,
-      "macd_prev": 210.60467,
+      "precio": 45337.6914,
+      "rsi": 66.5,
+      "macd_hist": 91.25426,
+      "macd_prev": 121.47383,
       "tendencia_macd": "BAJANDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_ALTO_62.0"
@@ -33,10 +33,10 @@
     {
       "activo": "ETH-USD",
       "lado": "VENTA",
-      "precio": 1405.6899,
-      "rsi": 94.8,
-      "macd_hist": 7.4196,
-      "macd_prev": 7.78983,
+      "precio": 1446.84,
+      "rsi": 93.32,
+      "macd_hist": 6.90058,
+      "macd_prev": 7.19069,
       "tendencia_macd": "BAJANDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_ALTO_62.0"
@@ -56,9 +56,9 @@
       "activo": "SMH",
       "lado": "VENTA",
       "precio": 431.76,
-      "rsi": 66.67,
-      "macd_hist": 2.15921,
-      "macd_prev": 2.12704,
+      "rsi": 66.65,
+      "macd_hist": 2.15891,
+      "macd_prev": 2.12668,
       "tendencia_macd": "SUBIENDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_ALTO_62.0"

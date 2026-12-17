@@ -1,1 +1,3 @@
 fecha_hora,tipo,activo,carril,regimen,vix_ref,lado,duracion_min,tamano_norm,precio_entrada,precio_salida,pnl_neto_mxn,motivo_salida,resumen_cierre
+2026-12-17 08:15:50,SIMULADO,SOL-USD,ESTRUCTURAL,TENDENCIA,22.09,COMPRA,80,1.0,53.93,56.82,53.59,TAKE_PROFIT_AUTO_PRUEBA_MANUAL,SOL-USD COMPRA (ESTRUCTURAL): entrada 53.93 -> salida 56.82 | PnL +53.59 MXN | disparo PRUEBA_MANUAL
+2026-12-17 08:15:50,SIMULADO,ETH-USD,RAPIDO,TENDENCIA,22.09,COMPRA,80,1.0,1343.3199,1446.84,77.06,TAKE_PROFIT_AUTO_PRUEBA_MANUAL,ETH-USD COMPRA (RAPIDO): entrada 1343.3199 -> salida 1446.84 | PnL +77.06 MXN | disparo PRUEBA_MANUAL

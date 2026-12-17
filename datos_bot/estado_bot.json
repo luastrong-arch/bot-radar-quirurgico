@@ -1,46 +1,56 @@
 {
   "abiertas": [
     {
-      "activo": "SOL-USD",
-      "lado": "COMPRA",
-      "carril": "ESTRUCTURAL",
-      "precio_entrada": 53.93,
-      "tamano_norm": 1.0,
-      "duracion_min": 70,
-      "pnl_flotante": 40.61,
-      "precio_actual": 56.12,
-      "vix_ref": 23.77,
-      "actualizado_en": "2026-12-17 01:54:15"
-    },
-    {
       "activo": "BTC-USD",
       "lado": "COMPRA",
       "carril": "ESTRUCTURAL",
       "precio_entrada": 43467.2891,
       "tamano_norm": 1.0,
-      "duracion_min": 70,
-      "pnl_flotante": 39.81,
-      "precio_actual": 45197.6992,
-      "vix_ref": 23.77,
-      "actualizado_en": "2026-12-17 01:54:15"
+      "duracion_min": 80,
+      "pnl_flotante": 43.11,
+      "precio_actual": 45341.3008,
+      "vix_ref": 22.09,
+      "actualizado_en": "2026-12-17 08:15:50"
+    },
+    {
+      "activo": "SOL-USD",
+      "lado": "VENTA",
+      "carril": "RAPIDO",
+      "precio_entrada": 56.82,
+      "precio_actual": 56.82,
+      "tamano_norm": 1.0,
+      "duracion_min": 0,
+      "pnl_flotante": 0.0,
+      "vix_ref": 22.09,
+      "abierta_en": "2026-12-17 08:15:50",
+      "actualizado_en": "2026-12-17 08:15:50"
     },
     {
       "activo": "ETH-USD",
-      "lado": "COMPRA",
+      "lado": "VENTA",
       "carril": "RAPIDO",
-      "precio_entrada": 1343.3199,
+      "precio_entrada": 1446.84,
+      "precio_actual": 1446.84,
       "tamano_norm": 1.0,
-      "duracion_min": 70,
-      "pnl_flotante": 46.43,
-      "precio_actual": 1405.6899,
-      "vix_ref": 23.77,
-      "actualizado_en": "2026-12-17 01:54:15"
+      "duracion_min": 0,
+      "pnl_flotante": 0.0,
+      "vix_ref": 22.09,
+      "abierta_en": "2026-12-17 08:15:50",
+      "actualizado_en": "2026-12-17 08:15:50"
     }
   ],
   "factores_activo": {},
+  "cooldowns": {},
+  "kill_switch": {
+    "activo": false,
+    "fecha": "2026-12-17",
+    "pnl_hoy_mxn": 130.65,
+    "limite_diario_mxn": -105.0,
+    "motivo": null
+  },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-17 01:54:14",
-  "ultima_actualizacion": "2026-12-17 01:54:15",
-  "vix_ref": 23.77
+  "ultima_evaluacion_radar": "2026-12-17 08:15:48",
+  "ultima_actualizacion": "2026-12-17 08:15:50",
+  "vix_ref": 22.09
 }

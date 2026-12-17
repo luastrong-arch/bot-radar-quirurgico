@@ -1,30 +1,40 @@
 {
-  "fecha_hora": "2026-12-17 01:54:15",
+  "fecha_hora": "2026-12-17 08:15:50",
   "motivo": "PRUEBA_MANUAL",
+  "kill_switch": {
+    "activo": false,
+    "fecha": "2026-12-17",
+    "pnl_hoy_mxn": 130.65,
+    "limite_diario_mxn": -105.0,
+    "motivo": null
+  },
   "plan": [
     {
       "activo": "SOL-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 56.12,
-      "luz_verde": true
+      "precio_ref": 56.82,
+      "luz_verde": true,
+      "bloqueo": null
     },
     {
       "activo": "BTC-USD",
       "lado": "VENTA",
-      "carril": "RAPIDO",
+      "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 45197.6992,
-      "luz_verde": true
+      "precio_ref": 45337.6914,
+      "luz_verde": true,
+      "bloqueo": null
     },
     {
       "activo": "ETH-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 1405.6899,
-      "luz_verde": true
+      "precio_ref": 1446.84,
+      "luz_verde": true,
+      "bloqueo": null
     },
     {
       "activo": "IONQ",
@@ -32,7 +42,8 @@
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
       "precio_ref": 29.97,
-      "luz_verde": true
+      "luz_verde": true,
+      "bloqueo": null
     },
     {
       "activo": "SMH",
@@ -40,7 +51,8 @@
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
       "precio_ref": 431.76,
-      "luz_verde": true
+      "luz_verde": true,
+      "bloqueo": null
     }
   ]
 }
