@@ -1,0 +1,11 @@
+{
+  "generado_en": "2026-12-17 08:55:13",
+  "modo": "BACKTEST_SIMULADO",
+  "periodo": "3mo",
+  "intervalo": "1h",
+  "trades_cerrados": 96,
+  "win_rate_pct": 43.8,
+  "pnl_total_mxn": 116.62,
+  "pnl_promedio_mxn": 1.21,
+  "max_drawdown_mxn": -509.84
+}

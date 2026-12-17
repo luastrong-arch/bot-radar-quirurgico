@@ -1,10 +1,10 @@
 {
-  "fecha_hora": "2026-12-17 08:15:50",
+  "fecha_hora": "2026-12-17 08:55:11",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
     "fecha": "2026-12-17",
-    "pnl_hoy_mxn": 130.65,
+    "pnl_hoy_mxn": 187.89,
     "limite_diario_mxn": -105.0,
     "motivo": null
   },
@@ -14,16 +14,16 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 56.82,
+      "precio_ref": 57.79,
       "luz_verde": true,
       "bloqueo": null
     },
     {
       "activo": "BTC-USD",
       "lado": "VENTA",
-      "carril": "ESTRUCTURAL",
+      "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 45337.6914,
+      "precio_ref": 46021.4492,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -32,25 +32,34 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 1446.84,
+      "precio_ref": 1483.0699,
       "luz_verde": true,
       "bloqueo": null
     },
     {
       "activo": "IONQ",
       "lado": "VENTA",
-      "carril": "ESTRUCTURAL",
+      "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 29.97,
+      "precio_ref": 32.3501,
+      "luz_verde": true,
+      "bloqueo": null
+    },
+    {
+      "activo": "UNG",
+      "lado": "COMPRA",
+      "carril": "RAPIDO",
+      "tamano_norm": 1.0,
+      "precio_ref": 10.215,
       "luz_verde": true,
       "bloqueo": null
     },
     {
       "activo": "SMH",
       "lado": "VENTA",
-      "carril": "ESTRUCTURAL",
+      "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 431.76,
+      "precio_ref": 455.85,
       "luz_verde": true,
       "bloqueo": null
     }

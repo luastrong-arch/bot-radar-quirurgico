@@ -1,56 +1,60 @@
 {
   "abiertas": [
     {
-      "activo": "BTC-USD",
-      "lado": "COMPRA",
-      "carril": "ESTRUCTURAL",
-      "precio_entrada": 43467.2891,
-      "tamano_norm": 1.0,
-      "duracion_min": 80,
-      "pnl_flotante": 43.11,
-      "precio_actual": 45341.3008,
-      "vix_ref": 22.09,
-      "actualizado_en": "2026-12-17 08:15:50"
-    },
-    {
       "activo": "SOL-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 56.82,
-      "precio_actual": 56.82,
+      "precio_actual": 57.79,
       "tamano_norm": 1.0,
-      "duracion_min": 0,
-      "pnl_flotante": 0.0,
-      "vix_ref": 22.09,
+      "duracion_min": 10,
+      "pnl_flotante": -17.07,
+      "vix_ref": 21.69,
       "abierta_en": "2026-12-17 08:15:50",
-      "actualizado_en": "2026-12-17 08:15:50"
+      "actualizado_en": "2026-12-17 08:55:11"
     },
     {
       "activo": "ETH-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 1446.84,
-      "precio_actual": 1446.84,
+      "precio_actual": 1483.0699,
+      "tamano_norm": 1.0,
+      "duracion_min": 10,
+      "pnl_flotante": -25.04,
+      "vix_ref": 21.69,
+      "abierta_en": "2026-12-17 08:15:50",
+      "actualizado_en": "2026-12-17 08:55:11"
+    },
+    {
+      "activo": "BTC-USD",
+      "lado": "VENTA",
+      "carril": "RAPIDO",
+      "precio_entrada": 46021.4492,
+      "precio_actual": 46021.4492,
       "tamano_norm": 1.0,
       "duracion_min": 0,
       "pnl_flotante": 0.0,
-      "vix_ref": 22.09,
-      "abierta_en": "2026-12-17 08:15:50",
-      "actualizado_en": "2026-12-17 08:15:50"
+      "vix_ref": 21.69,
+      "abierta_en": "2026-12-17 08:55:11",
+      "actualizado_en": "2026-12-17 08:55:11"
     }
   ],
-  "factores_activo": {},
+  "factores_activo": {
+    "ETH-USD": 1.0,
+    "SOL-USD": 1.0
+  },
   "cooldowns": {},
   "kill_switch": {
     "activo": false,
     "fecha": "2026-12-17",
-    "pnl_hoy_mxn": 130.65,
+    "pnl_hoy_mxn": 187.89,
     "limite_diario_mxn": -105.0,
     "motivo": null
   },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-17 08:15:48",
-  "ultima_actualizacion": "2026-12-17 08:15:50",
-  "vix_ref": 22.09
+  "ultima_evaluacion_radar": "2026-12-17 08:55:09",
+  "ultima_actualizacion": "2026-12-17 08:55:11",
+  "vix_ref": 21.69
 }
