@@ -45,6 +45,9 @@ jobs:
           python reloj.py --forzar
           python analista.py
 
+      - name: Generar reporte semanal
+        run: python resumen_semanal.py
+
       - name: Ejecutar backtest rapido si se solicito
         if: inputs.correr_backtest == true
         run: python backtest_rapido.py
