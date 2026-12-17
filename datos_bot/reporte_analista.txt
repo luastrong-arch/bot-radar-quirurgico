@@ -1,8 +1,8 @@
 === REPORTE ANALISTA DE RESULTADOS (SIMULADO) ===
-Fecha/Hora MX: 2026-12-17 17:48:48
+Fecha/Hora MX: 2026-12-17 17:56:21
 Trades cerrados: 3 | Win rate: 100.0%
 PnL neto total: +187.89 MXN | Promedio: +62.63 MXN
-Posiciones abiertas: 3 | Flotante total: +54.12 MXN
+Posiciones abiertas: 3 | Flotante total: +51.83 MXN
 
 --- Por mes ---
 - 2026-12: 3 trades | Total +187.89 MXN | Prom +62.63 MXN | WR 100.0%
@@ -18,4 +18,4 @@ Posiciones abiertas: 3 | Flotante total: +54.12 MXN
 --- Recomendaciones (ajuste manual guiado) ---
 [MANTENER] MUESTRA: Hay 3 cierre(s) registrados. Espera al menos 10-15 cierres antes de cambiar umbrales o topes; aplica solo 1 ajuste manual a la vez.
 [REFORZAR] SEGMENTO_FUERTE: Mejor rendimiento en ETH-USD (+77.06 MXN) y carril ESTRUCTURAL en horario 08:00. Úsalo como referencia en tu revisión semanal/mensual.
-[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de +54.12 MXN.
+[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de +51.83 MXN.
