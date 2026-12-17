@@ -16,6 +16,9 @@ RUTA_DIARIO = os.path.join(CARPETA_DATOS, "diario_ia_trades.csv")
 RUTA_RADAR = os.path.join(CARPETA_DATOS, "handoff_radar_ia.json")
 
 ACTIVOS = ["SOL-USD", "BTC-USD", "ETH-USD", "IONQ", "UNG", "SMH"]
+UMBRAL_RSI_COMPRA_DEF = 38.0
+UMBRAL_RSI_VENTA_DEF = 62.0
+MIN_TRADES_FACTOR = 3
 
 
 def calcular_rsi(serie, periodo=14):
@@ -35,66 +38,108 @@ def calcular_macd(serie, rapida=12, lenta=26, senal=9):
 
 
 def cargar_estado():
-  if os.path.exists(RUTA_ESTADO):
-    with open(RUTA_ESTADO, "r", encoding="utf-8") as f:
-      return json.load(f)
-  return {
+  base = {
       "abiertas": [],
       "factores_activo": {},
-      "umbral_rsi_compra": 38.0,
-      "umbral_rsi_venta": 62.0,
+      "umbral_rsi_compra": UMBRAL_RSI_COMPRA_DEF,
+      "umbral_rsi_venta": UMBRAL_RSI_VENTA_DEF,
   }
+  if os.path.exists(RUTA_ESTADO):
+    try:
+      with open(RUTA_ESTADO, "r", encoding="utf-8") as f:
+        data = json.load(f)
+      if isinstance(data, dict):
+        base.update(data)
+        base.setdefault("abiertas", [])
+        base.setdefault("factores_activo", {})
+        if base.get("umbral_rsi_compra") is None:
+          base["umbral_rsi_compra"] = UMBRAL_RSI_COMPRA_DEF
+        if base.get("umbral_rsi_venta") is None:
+          base["umbral_rsi_venta"] = UMBRAL_RSI_VENTA_DEF
+    except Exception:
+      pass
+  return base
 
 
 def actualizar_factores(estado):
   if not os.path.exists(RUTA_DIARIO):
     return
-  df = pd.read_csv(RUTA_DIARIO)
+  try:
+    df = pd.read_csv(RUTA_DIARIO)
+  except Exception:
+    return
   if df.empty or "activo" not in df.columns or "pnl_neto_mxn" not in df.columns:
     return
-  promedios = df.groupby("activo")["pnl_neto_mxn"].mean().to_dict()
-  factores = estado.get("factores_activo", {})
-  for act, prom in promedios.items():
+  df_valid = df.copy()
+  df_valid["pnl_neto_mxn"] = pd.to_numeric(
+      df_valid["pnl_neto_mxn"], errors="coerce"
+  )
+  df_valid = df_valid.dropna(subset=["pnl_neto_mxn"])
+  if df_valid.empty:
+    return
+
+  factores = dict(estado.get("factores_activo", {}))
+  for act, grupo in df_valid.groupby("activo"):
+    n_trades = int(len(grupo))
+    prom = float(grupo["pnl_neto_mxn"].mean())
+    if n_trades < MIN_TRADES_FACTOR:
+      factores.setdefault(str(act), 1.0)
+      continue
     if prom < -50:
-      factores[act] = 0.5
+      factores[str(act)] = 0.5
     elif prom > 50:
-      factores[act] = 1.2
+      factores[str(act)] = 1.2
     else:
-      factores[act] = 1.0
+      factores[str(act)] = 1.0
   estado["factores_activo"] = factores
 
 
 if __name__ == "__main__":
+  ahora_str = datetime.now(ZONA_MX).strftime("%Y-%m-%d %H:%M:%S")
   motivo = "DIRECTO"
   if os.path.exists(RUTA_DISPARO):
-    with open(RUTA_DISPARO, "r", encoding="utf-8") as f:
-      d = json.load(f)
-    if not d.get("activar", True):
-      raise SystemExit(0)
-    motivo = d.get("motivo", "DIRECTO")
+    try:
+      with open(RUTA_DISPARO, "r", encoding="utf-8") as f:
+        d = json.load(f)
+      if isinstance(d, dict):
+        if not d.get("activar", True):
+          raise SystemExit(0)
+        motivo = d.get("motivo", "DIRECTO")
+    except SystemExit:
+      raise
+    except Exception:
+      pass
 
   estado = cargar_estado()
   actualizar_factores(estado)
+  umbral_compra = float(estado.get("umbral_rsi_compra", UMBRAL_RSI_COMPRA_DEF))
+  umbral_venta = float(estado.get("umbral_rsi_venta", UMBRAL_RSI_VENTA_DEF))
+  factores = estado.get("factores_activo", {})
 
   vix_val = 18.0
   try:
     vix_df = yf.download(
         "^VIX", period="5d", interval="1d", progress=False, auto_adjust=True
     )
-    c_vix = vix_df["Close"]
-    if hasattr(c_vix, "columns"):
-      c_vix = c_vix.iloc[:, 0]
-    if not c_vix.dropna().empty:
-      vix_val = round(float(c_vix.dropna().iloc[-1]), 2)
+    if vix_df is not None and not vix_df.empty and "Close" in vix_df:
+      c_vix = vix_df["Close"]
+      if hasattr(c_vix, "columns"):
+        c_vix = c_vix.iloc[:, 0]
+      c_vix = c_vix.dropna()
+      if not c_vix.empty:
+        vix_val = round(float(c_vix.iloc[-1]), 2)
   except Exception:
     pass
 
   candidatos = []
+  evaluados = 0
   for ticker in ACTIVOS:
     try:
       data = yf.download(
           ticker, period="1mo", interval="1h", progress=False, auto_adjust=True
       )
+      if data is None or data.empty or "Close" not in data:
+        continue
       cierre = data["Close"]
       if hasattr(cierre, "columns"):
         cierre = cierre.iloc[:, 0]
@@ -102,6 +147,7 @@ if __name__ == "__main__":
       if len(cierre) < 35:
         continue
 
+      evaluados += 1
       rsi = float(calcular_rsi(cierre, 14).iloc[-1])
       hist = calcular_macd(cierre)
       h_act = float(hist.iloc[-1])
@@ -111,7 +157,10 @@ if __name__ == "__main__":
       if any(np.isnan(x) for x in [rsi, h_act, h_prev, precio]):
         continue
 
-      if rsi <= estado["umbral_rsi_compra"]:
+      tendencia_macd = "SUBIENDO" if h_act >= h_prev else "BAJANDO"
+      factor_act = float(factores.get(ticker, 1.0))
+
+      if rsi <= umbral_compra:
         candidatos.append({
             "activo": ticker,
             "lado": "COMPRA",
@@ -119,8 +168,11 @@ if __name__ == "__main__":
             "rsi": round(rsi, 2),
             "macd_hist": round(h_act, 5),
             "macd_prev": round(h_prev, 5),
+            "tendencia_macd": tendencia_macd,
+            "factor_activo": factor_act,
+            "motivo_senal": f"RSI_BAJO_{umbral_compra:.1f}",
         })
-      elif rsi >= estado["umbral_rsi_venta"]:
+      elif rsi >= umbral_venta:
         candidatos.append({
             "activo": ticker,
             "lado": "VENTA",
@@ -128,19 +180,34 @@ if __name__ == "__main__":
             "rsi": round(rsi, 2),
             "macd_hist": round(h_act, 5),
             "macd_prev": round(h_prev, 5),
+            "tendencia_macd": tendencia_macd,
+            "factor_activo": factor_act,
+            "motivo_senal": f"RSI_ALTO_{umbral_venta:.1f}",
         })
     except Exception:
       pass
 
+  estado["ultima_evaluacion_radar"] = ahora_str
   with open(RUTA_ESTADO, "w", encoding="utf-8") as f:
     json.dump(estado, f, indent=2, ensure_ascii=False)
 
   handoff = {
-      "fecha_hora": datetime.now(ZONA_MX).strftime("%Y-%m-%d %H:%M:%S"),
+      "fecha_hora": ahora_str,
       "motivo": motivo,
       "vix_ref": vix_val,
+      "umbrales_rsi": {
+          "compra": umbral_compra,
+          "venta": umbral_venta,
+      },
+      "resumen_radar": (
+          f"{len(candidatos)} candidato(s) de {evaluados} evaluados | VIX"
+          f" {vix_val}"
+      ),
       "candidatos": candidatos,
   }
   with open(RUTA_RADAR, "w", encoding="utf-8") as f:
     json.dump(handoff, f, indent=2, ensure_ascii=False)
-  print(f"[Cerebro] Candidatos listos: {len(candidatos)} | VIX: {vix_val}")
+  print(
+      f"[Cerebro] Candidatos listos: {len(candidatos)}/{evaluados} | VIX:"
+      f" {vix_val}"
+  )
