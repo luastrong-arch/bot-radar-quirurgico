@@ -1,23 +1,15 @@
 {
-  "fecha_hora": "2026-12-16 15:59:39",
+  "fecha_hora": "2026-12-16 18:49:40",
   "motivo": "PRUEBA_MANUAL",
   "vix_ref": 23.77,
   "candidatos": [
     {
       "activo": "SOL-USD",
       "lado": "COMPRA",
-      "precio": 53.96,
-      "rsi": 30.96,
-      "macd_hist": -0.08064,
-      "macd_prev": -0.11809
-    },
-    {
-      "activo": "ETH-USD",
-      "lado": "COMPRA",
-      "precio": 1348.13,
-      "rsi": 34.42,
-      "macd_hist": -0.16383,
-      "macd_prev": -1.28957
+      "precio": 54.42,
+      "rsi": 37.32,
+      "macd_hist": -0.04883,
+      "macd_prev": -0.11355
     },
     {
       "activo": "IONQ",
@@ -31,9 +23,9 @@
       "activo": "SMH",
       "lado": "VENTA",
       "precio": 431.76,
-      "rsi": 66.65,
-      "macd_hist": 2.15891,
-      "macd_prev": 2.12668
+      "rsi": 66.67,
+      "macd_hist": 2.15921,
+      "macd_prev": 2.12704
     }
   ]
 }
