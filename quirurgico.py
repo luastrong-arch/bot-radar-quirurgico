@@ -75,6 +75,18 @@ def cargar_estado():
   return base
 
 
+def parsear_hora_mx(texto_fecha):
+  if not texto_fecha:
+    return None
+  try:
+    dt = datetime.strptime(str(texto_fecha), "%Y-%m-%d %H:%M:%S")
+    if dt.tzinfo is None:
+      return ZONA_MX.localize(dt)
+    return dt.astimezone(ZONA_MX)
+  except Exception:
+    return None
+
+
 def pnl_cerrado_hoy(df_diario, fecha_hoy_str):
   if df_diario.empty or "pnl_neto_mxn" not in df_diario.columns:
     return 0.0
@@ -89,14 +101,10 @@ def pnl_cerrado_hoy(df_diario, fecha_hoy_str):
 
 
 def en_cooldown(cooldowns, activo, ahora_dt):
-  exp_str = cooldowns.get(activo)
-  if not exp_str:
+  exp_dt = parsear_hora_mx(cooldowns.get(activo))
+  if not exp_dt:
     return False
-  try:
-    exp_dt = ZONA_MX.localize(datetime.strptime(exp_str, "%Y-%m-%d %H:%M:%S"))
-    return ahora_dt < exp_dt
-  except Exception:
-    return False
+  return ahora_dt < exp_dt
 
 
 def precio_actual(ticker):
@@ -111,7 +119,8 @@ def precio_actual(ticker):
       cierre = cierre.iloc[:, 0]
     cierre = cierre.dropna()
     if not cierre.empty:
-      return float(cierre.iloc[-1])
+      val = float(cierre.iloc[-1])
+      return val if val > 0 else None
   except Exception:
     pass
   return None
@@ -128,11 +137,8 @@ if __name__ == "__main__":
 
   # Limpiar cooldowns vencidos
   for act_cd, exp_str in list(cooldowns.items()):
-    try:
-      exp_dt = ZONA_MX.localize(datetime.strptime(exp_str, "%Y-%m-%d %H:%M:%S"))
-      if ahora_dt >= exp_dt:
-        del cooldowns[act_cd]
-    except Exception:
+    exp_dt = parsear_hora_mx(exp_str)
+    if exp_dt is None or ahora_dt >= exp_dt:
       del cooldowns[act_cd]
 
   radar = {"candidatos": [], "vix_ref": 18.0, "motivo": "DIRECTO"}
@@ -153,8 +159,16 @@ if __name__ == "__main__":
     p_ent = pos.get("precio_entrada")
     tam_pos = float(pos.get("tamano_norm", 1.0))
 
-    if p_act is not None and p_ent:
-      pos["duracion_min"] = int(pos.get("duracion_min", 0)) + 10
+    if p_act is not None and p_ent and float(p_ent) > 0:
+      ref_prev = parsear_hora_mx(
+          pos.get("actualizado_en") or pos.get("abierta_en")
+      )
+      delta_min = (
+          max(0, int((ahora_dt - ref_prev).total_seconds() // 60))
+          if ref_prev
+          else 5
+      )
+      pos["duracion_min"] = int(pos.get("duracion_min", 0)) + delta_min
       pos["precio_actual"] = round(float(p_act), 4)
       pos["vix_ref"] = vix_ref
       pos["actualizado_en"] = ahora_str
@@ -227,16 +241,22 @@ if __name__ == "__main__":
   factores = estado.get("factores_activo", {})
   for c in radar.get("candidatos", []):
     act = c["activo"]
+    precio_ref = c.get("precio")
     rsi_val = float(c.get("rsi", 50.0))
     carril = "RAPIDO" if (rsi_val <= 30 or rsi_val >= 70) else "ESTRUCTURAL"
     tam = round(1.0 * float(factores.get(act, 1.0)), 2)
 
     bloqueado_cd = en_cooldown(cooldowns, act, ahora_dt)
-    luz_verde = (not kill_activo) and (not bloqueado_cd)
+    precio_valido = precio_ref is not None and float(precio_ref) > 0
+    luz_verde = (not kill_activo) and (not bloqueado_cd) and precio_valido
     motivo_bloqueo = (
         "KILL_SWITCH_DIARIO"
         if kill_activo
-        else ("COOLDOWN_PERDIDA" if bloqueado_cd else None)
+        else (
+            "COOLDOWN_PERDIDA"
+            if bloqueado_cd
+            else ("PRECIO_INVALIDO" if not precio_valido else None)
+        )
     )
 
     plan.append({
@@ -244,7 +264,7 @@ if __name__ == "__main__":
         "lado": c["lado"],
         "carril": carril,
         "tamano_norm": tam,
-        "precio_ref": c["precio"],
+        "precio_ref": precio_ref,
         "luz_verde": luz_verde,
         "bloqueo": motivo_bloqueo,
     })
@@ -258,8 +278,8 @@ if __name__ == "__main__":
           "activo": act,
           "lado": c["lado"],
           "carril": carril,
-          "precio_entrada": c["precio"],
-          "precio_actual": c["precio"],
+          "precio_entrada": float(precio_ref),
+          "precio_actual": float(precio_ref),
           "tamano_norm": tam,
           "duracion_min": 0,
           "pnl_flotante": 0.0,
