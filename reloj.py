@@ -79,7 +79,18 @@ def lanzar_cadena(motivo, tipo_disparo="AUTOMATICO", ventana=None):
       subprocess.run([sys.executable, ruta_script], check=False)
 
 
+def lanzar_backtest():
+  base_dir = os.path.dirname(os.path.abspath(__file__))
+  ruta_bt = os.path.join(base_dir, "backtest_rapido.py")
+  if os.path.exists(ruta_bt):
+    subprocess.run([sys.executable, ruta_bt], check=False)
+
+
 if __name__ == "__main__":
+  if "--backtest" in sys.argv:
+    lanzar_backtest()
+    sys.exit(0)
+
   if "--forzar" in sys.argv:
     lanzar_cadena("PRUEBA_MANUAL", tipo_disparo="MANUAL")
     sys.exit(0)
