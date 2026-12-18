@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-17 17:56:20",
+  "fecha_hora": "2026-12-17 23:09:50",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
@@ -9,6 +9,24 @@
     "motivo": null
   },
   "plan": [
+    {
+      "activo": "SOL-USD",
+      "lado": "COMPRA",
+      "carril": "ESTRUCTURAL",
+      "tamano_norm": 1.0,
+      "precio_ref": 55.43,
+      "luz_verde": true,
+      "bloqueo": null
+    },
+    {
+      "activo": "ETH-USD",
+      "lado": "COMPRA",
+      "carril": "ESTRUCTURAL",
+      "tamano_norm": 1.0,
+      "precio_ref": 1424.38,
+      "luz_verde": true,
+      "bloqueo": null
+    },
     {
       "activo": "IONQ",
       "lado": "VENTA",
