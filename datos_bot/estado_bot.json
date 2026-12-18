@@ -5,39 +5,39 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 56.82,
-      "precio_actual": 55.63,
+      "precio_actual": 55.32,
       "tamano_norm": 1.0,
-      "duracion_min": 898,
-      "pnl_flotante": 20.94,
-      "vix_ref": 20.38,
+      "duracion_min": 1069,
+      "pnl_flotante": 26.4,
+      "vix_ref": 21.12,
       "abierta_en": "2026-12-17 08:15:50",
-      "actualizado_en": "2026-12-17 23:48:58"
+      "actualizado_en": "2026-12-18 02:40:53"
     },
     {
       "activo": "ETH-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 1446.84,
-      "precio_actual": 1430.26,
+      "precio_actual": 1429.5,
       "tamano_norm": 1.0,
-      "duracion_min": 898,
-      "pnl_flotante": 11.46,
-      "vix_ref": 20.38,
+      "duracion_min": 1069,
+      "pnl_flotante": 11.98,
+      "vix_ref": 21.12,
       "abierta_en": "2026-12-17 08:15:50",
-      "actualizado_en": "2026-12-17 23:48:58"
+      "actualizado_en": "2026-12-18 02:40:53"
     },
     {
       "activo": "BTC-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 46021.4492,
-      "precio_actual": 44785.2695,
+      "precio_actual": 44589.8516,
       "tamano_norm": 1.0,
-      "duracion_min": 888,
-      "pnl_flotante": 26.86,
-      "vix_ref": 20.38,
+      "duracion_min": 1059,
+      "pnl_flotante": 31.11,
+      "vix_ref": 21.12,
       "abierta_en": "2026-12-17 08:55:11",
-      "actualizado_en": "2026-12-17 23:48:58"
+      "actualizado_en": "2026-12-18 02:40:53"
     }
   ],
   "factores_activo": {
@@ -48,14 +48,14 @@
   "cooldowns": {},
   "kill_switch": {
     "activo": false,
-    "fecha": "2026-12-17",
-    "pnl_hoy_mxn": 187.89,
+    "fecha": "2026-12-18",
+    "pnl_hoy_mxn": 0.0,
     "limite_diario_mxn": -105.0,
     "motivo": null
   },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-17 23:48:55",
-  "ultima_actualizacion": "2026-12-17 23:48:58",
-  "vix_ref": 20.38
+  "ultima_evaluacion_radar": "2026-12-18 02:40:51",
+  "ultima_actualizacion": "2026-12-18 02:40:53",
+  "vix_ref": 21.12
 }
