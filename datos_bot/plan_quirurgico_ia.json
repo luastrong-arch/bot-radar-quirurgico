@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-17 23:28:04",
+  "fecha_hora": "2026-12-17 23:38:06",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
@@ -14,16 +14,7 @@
       "lado": "COMPRA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 55.35,
-      "luz_verde": true,
-      "bloqueo": null
-    },
-    {
-      "activo": "ETH-USD",
-      "lado": "COMPRA",
-      "carril": "ESTRUCTURAL",
-      "tamano_norm": 1.0,
-      "precio_ref": 1423.38,
+      "precio_ref": 55.57,
       "luz_verde": true,
       "bloqueo": null
     },

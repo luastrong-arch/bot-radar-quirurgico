@@ -1,5 +1,7 @@
 {
-  "ultima_fecha_hora": "2026-12-17 23:28:02",
+  "ultima_fecha_hora": "2026-12-17 23:38:02",
   "simbolo": "SOL/USD",
-  "side": "buy"
+  "side": "buy",
+  "tp_pct": 6.0,
+  "sl_pct": 3.0
 }
