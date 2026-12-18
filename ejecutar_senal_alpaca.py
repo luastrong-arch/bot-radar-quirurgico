@@ -131,9 +131,26 @@ def calcular_tp_sl_dinamico(side: str, precio_ref: float, indicadores: dict):
     vol = indicadores.get("vol")
     fibo = indicadores.get("fibo")
 
-    tp_pct = 6.0
+    # Ajustes rapidos: cambia estos valores base y topes a tu gusto
+    tp_base = 6.0
+    tp_min, tp_max = 2.0, 20.0
+    sl_base = 3.0
+    sl_min, sl_max = 2.0, 8.0
+    ratio_minimo_rr = 1.5
+
+    vol_pct = None
     if vol is not None:
         vol_pct = vol * 100.0 if 0 < vol < 1.0 else vol
+
+    # Stop Loss primero (proteccion ante ruido)
+    sl_pct = sl_base
+    if vol_pct is not None:
+        sl_pct = vol_pct * 1.35
+    sl_pct = round(clamp(sl_pct, sl_min, sl_max), 2)
+
+    # Take Profit dinamico (2% a 20%)
+    tp_pct = tp_base
+    if vol_pct is not None:
         tp_pct += clamp((vol_pct - 2.0) * 0.8, -2.0, 5.0)
     if macd is not None:
         tp_pct += 2.0 if (side == "buy" and macd > 0) or (side == "sell" and macd < 0) else -1.5
@@ -150,13 +167,8 @@ def calcular_tp_sl_dinamico(side: str, precio_ref: float, indicadores: dict):
         elif 2.0 <= fibo <= 20.0:
             tp_pct = (tp_pct + fibo) / 2.0
 
-    tp_pct = round(clamp(tp_pct, 2.0, 20.0), 2)
-
-    sl_pct = 3.0
-    if vol is not None:
-        vol_pct = vol * 100.0 if 0 < vol < 1.0 else vol
-        sl_pct = clamp(vol_pct * 1.2, 1.5, 8.0)
-    sl_pct = round(sl_pct, 2)
+    tp_pct = max(tp_pct, round(sl_pct * ratio_minimo_rr, 2))
+    tp_pct = round(clamp(tp_pct, tp_min, tp_max), 2)
 
     if side == "buy":
         tp_precio = round(precio_ref * (1.0 + tp_pct / 100.0), 6)
