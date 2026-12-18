@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-17 23:38:06",
+  "fecha_hora": "2026-12-17 23:48:58",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
@@ -10,11 +10,11 @@
   },
   "plan": [
     {
-      "activo": "SOL-USD",
+      "activo": "ETH-USD",
       "lado": "COMPRA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 55.57,
+      "precio_ref": 1430.26,
       "luz_verde": true,
       "bloqueo": null
     },
