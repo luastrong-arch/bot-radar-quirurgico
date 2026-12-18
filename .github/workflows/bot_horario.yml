@@ -39,12 +39,13 @@ jobs:
           python reloj.py --forzar
           python analista.py
 
-      - name: Ejecutar orden en Alpaca Paper Trading
+      - name: Ejecutar senal en Alpaca Paper Trading
         env:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
-          ENVIAR_ORDEN_DEMO: "true"
-        run: python orden_prueba_alpaca.py
+          OPERAR_SENALES_DEMO: "true"
+          MONTO_PRUEBA_USD: "10"
+        run: python ejecutar_senal_alpaca.py
 
       - name: Guardar diario y archivos JSON actualizados
         run: |
