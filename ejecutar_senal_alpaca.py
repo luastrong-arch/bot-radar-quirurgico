@@ -60,6 +60,15 @@ def extraer_senal(data):
     return None
 
 
+def normalizar_simbolo_alpaca(simbolo: str) -> str:
+    limpio = simbolo.strip().upper()
+    if "-" in limpio and "/" not in limpio:
+        base, quote = limpio.split("-", 1)
+        if quote in ("USD", "USDT", "USDC", "EUR", "BTC"):
+            return f"{base}/{quote}"
+    return limpio
+
+
 def main():
     operar_demo = os.getenv("OPERAR_SENALES_DEMO", "false").strip().lower() == "true"
     monto_usd = os.getenv("MONTO_PRUEBA_USD", "10").strip()
@@ -106,7 +115,7 @@ def main():
         print("[SenalAlpaca] Faltan ALPACA_API_KEY o ALPACA_API_SECRET.")
         raise SystemExit(1)
 
-    simbolo_alpaca = simbolo.replace("/", "").upper()
+    simbolo_alpaca = normalizar_simbolo_alpaca(simbolo)
 
     payload = {
         "symbol": simbolo_alpaca,
