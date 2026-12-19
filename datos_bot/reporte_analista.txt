@@ -1,8 +1,8 @@
 === REPORTE ANALISTA DE RESULTADOS (SIMULADO) ===
-Fecha/Hora MX: 2026-12-18 22:31:37
+Fecha/Hora MX: 2026-12-19 04:23:17
 Trades cerrados: 5 | Win rate: 60.0%
 PnL neto total: +57.97 MXN | Promedio: +11.59 MXN
-Posiciones abiertas: 1 | Flotante total: -21.07 MXN
+Posiciones abiertas: 3 | Flotante total: -18.70 MXN
 
 --- Por mes ---
 - 2026-12: 5 trades | Total +57.97 MXN | Prom +11.59 MXN | WR 60.0%
@@ -19,4 +19,4 @@ Posiciones abiertas: 1 | Flotante total: -21.07 MXN
 [MANTENER] MUESTRA: Hay 5 cierre(s) registrados. Espera al menos 10-15 cierres antes de cambiar umbrales o topes; aplica solo 1 ajuste manual a la vez.
 [REFORZAR] SEGMENTO_FUERTE: Mejor rendimiento en BTC-USD (+57.24 MXN) y carril ESTRUCTURAL en horario 08:00. Úsalo como referencia en tu revisión semanal/mensual.
 [VIGILAR] MOTIVO_SALIDA: Salida con mayor impacto negativo: STOP_LOSS_AUTO_PRUEBA_MANUAL (-129.92 MXN en 2 cierre(s)).
-[MONITOREAR] POSICIONES_ABIERTAS: Hay 1 posición(es) abierta(s) con PnL flotante combinado de -21.07 MXN.
+[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de -18.70 MXN.

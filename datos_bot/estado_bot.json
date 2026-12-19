@@ -5,13 +5,39 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 46021.4492,
-      "precio_actual": 46991.25,
+      "precio_actual": 46881.9883,
       "tamano_norm": 1.0,
-      "duracion_min": 2248,
-      "pnl_flotante": -21.07,
+      "duracion_min": 2599,
+      "pnl_flotante": -18.7,
       "vix_ref": 17.39,
       "abierta_en": "2026-12-17 08:55:11",
-      "actualizado_en": "2026-12-18 22:31:36"
+      "actualizado_en": "2026-12-19 04:23:16"
+    },
+    {
+      "activo": "SOL-USD",
+      "lado": "VENTA",
+      "carril": "RAPIDO",
+      "precio_entrada": 59.87,
+      "precio_actual": 59.87,
+      "tamano_norm": 1.0,
+      "duracion_min": 0,
+      "pnl_flotante": 0.0,
+      "vix_ref": 17.39,
+      "abierta_en": "2026-12-19 04:23:16",
+      "actualizado_en": "2026-12-19 04:23:16"
+    },
+    {
+      "activo": "ETH-USD",
+      "lado": "VENTA",
+      "carril": "RAPIDO",
+      "precio_entrada": 1561.0699,
+      "precio_actual": 1561.0699,
+      "tamano_norm": 1.0,
+      "duracion_min": 0,
+      "pnl_flotante": 0.0,
+      "vix_ref": 17.39,
+      "abierta_en": "2026-12-19 04:23:16",
+      "actualizado_en": "2026-12-19 04:23:16"
     }
   ],
   "factores_activo": {
@@ -19,20 +45,17 @@
     "SOL-USD": 1.0,
     "BTC-USD": 1.0
   },
-  "cooldowns": {
-    "SOL-USD": "2026-12-19 00:31:36",
-    "ETH-USD": "2026-12-19 00:31:36"
-  },
+  "cooldowns": {},
   "kill_switch": {
-    "activo": true,
-    "fecha": "2026-12-18",
-    "pnl_hoy_mxn": -129.92,
+    "activo": false,
+    "fecha": "2026-12-19",
+    "pnl_hoy_mxn": 0.0,
     "limite_diario_mxn": -105.0,
-    "motivo": "Pérdida diaria -129.92 MXN alcanzó el tope -105.00 MXN"
+    "motivo": null
   },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-18 22:31:33",
-  "ultima_actualizacion": "2026-12-18 22:31:36",
+  "ultima_evaluacion_radar": "2026-12-19 04:23:15",
+  "ultima_actualizacion": "2026-12-19 04:23:16",
   "vix_ref": 17.39
 }
