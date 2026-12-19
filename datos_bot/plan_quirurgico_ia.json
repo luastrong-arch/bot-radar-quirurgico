@@ -1,67 +1,67 @@
 {
-  "fecha_hora": "2026-12-18 08:15:43",
+  "fecha_hora": "2026-12-18 22:31:36",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
-    "activo": false,
+    "activo": true,
     "fecha": "2026-12-18",
-    "pnl_hoy_mxn": 0.0,
+    "pnl_hoy_mxn": -129.92,
     "limite_diario_mxn": -105.0,
-    "motivo": null
+    "motivo": "Pérdida diaria -129.92 MXN alcanzó el tope -105.00 MXN"
   },
   "plan": [
     {
       "activo": "SOL-USD",
-      "lado": "COMPRA",
+      "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 54.74,
-      "luz_verde": true,
-      "bloqueo": null
+      "precio_ref": 59.87,
+      "luz_verde": false,
+      "bloqueo": "KILL_SWITCH_DIARIO"
     },
     {
       "activo": "BTC-USD",
-      "lado": "COMPRA",
+      "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 43995.9805,
-      "luz_verde": true,
-      "bloqueo": null
+      "precio_ref": 46993.3398,
+      "luz_verde": false,
+      "bloqueo": "KILL_SWITCH_DIARIO"
     },
     {
       "activo": "ETH-USD",
-      "lado": "COMPRA",
-      "carril": "ESTRUCTURAL",
+      "lado": "VENTA",
+      "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 1426.29,
-      "luz_verde": true,
-      "bloqueo": null
+      "precio_ref": 1557.41,
+      "luz_verde": false,
+      "bloqueo": "KILL_SWITCH_DIARIO"
     },
     {
       "activo": "IONQ",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 33.08,
-      "luz_verde": true,
-      "bloqueo": null
+      "precio_ref": 36.715,
+      "luz_verde": false,
+      "bloqueo": "KILL_SWITCH_DIARIO"
     },
     {
       "activo": "UNG",
       "lado": "COMPRA",
-      "carril": "ESTRUCTURAL",
+      "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 10.27,
-      "luz_verde": true,
-      "bloqueo": null
+      "precio_ref": 10.16,
+      "luz_verde": false,
+      "bloqueo": "KILL_SWITCH_DIARIO"
     },
     {
       "activo": "SMH",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 468.1,
-      "luz_verde": true,
-      "bloqueo": null
+      "precio_ref": 470.3,
+      "luz_verde": false,
+      "bloqueo": "KILL_SWITCH_DIARIO"
     }
   ]
 }

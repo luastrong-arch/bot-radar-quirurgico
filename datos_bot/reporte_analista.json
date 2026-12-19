@@ -1,32 +1,32 @@
 {
-  "fecha_hora": "2026-12-18 08:15:44",
+  "fecha_hora": "2026-12-18 22:31:37",
   "modo": "SIMULADO",
   "resumen_global": {
-    "trades_cerrados": 3,
+    "trades_cerrados": 5,
     "ganadores": 3,
-    "perdedores": 0,
-    "win_rate_pct": 100.0,
-    "pnl_total_mxn": 187.89,
-    "pnl_promedio_mxn": 62.63,
+    "perdedores": 2,
+    "win_rate_pct": 60.0,
+    "pnl_total_mxn": 57.97,
+    "pnl_promedio_mxn": 11.59,
     "mejor_trade_mxn": 77.06,
-    "peor_trade_mxn": 53.59,
-    "posiciones_abiertas": 3,
-    "pnl_flotante_abiertas_mxn": 94.64
+    "peor_trade_mxn": -76.42,
+    "posiciones_abiertas": 1,
+    "pnl_flotante_abiertas_mxn": -21.07
   },
   "por_mes": {
     "2026-12": {
-      "trades": 3,
-      "pnl_total_mxn": 187.89,
-      "pnl_promedio_mxn": 62.63,
-      "win_rate_pct": 100.0
+      "trades": 5,
+      "pnl_total_mxn": 57.97,
+      "pnl_promedio_mxn": 11.59,
+      "win_rate_pct": 60.0
     }
   },
   "por_semana": {
     "2026-12-S3": {
-      "trades": 3,
-      "pnl_total_mxn": 187.89,
-      "pnl_promedio_mxn": 62.63,
-      "win_rate_pct": 100.0
+      "trades": 5,
+      "pnl_total_mxn": 57.97,
+      "pnl_promedio_mxn": 11.59,
+      "win_rate_pct": 60.0
     }
   },
   "por_activo": {
@@ -37,16 +37,16 @@
       "win_rate_pct": 100.0
     },
     "ETH-USD": {
-      "trades": 1,
-      "pnl_total_mxn": 77.06,
-      "pnl_promedio_mxn": 77.06,
-      "win_rate_pct": 100.0
+      "trades": 2,
+      "pnl_total_mxn": 0.64,
+      "pnl_promedio_mxn": 0.32,
+      "win_rate_pct": 50.0
     },
     "SOL-USD": {
-      "trades": 1,
-      "pnl_total_mxn": 53.59,
-      "pnl_promedio_mxn": 53.59,
-      "win_rate_pct": 100.0
+      "trades": 2,
+      "pnl_total_mxn": 0.09,
+      "pnl_promedio_mxn": 0.05,
+      "win_rate_pct": 50.0
     }
   },
   "por_carril": {
@@ -57,10 +57,10 @@
       "win_rate_pct": 100.0
     },
     "RAPIDO": {
-      "trades": 1,
-      "pnl_total_mxn": 77.06,
-      "pnl_promedio_mxn": 77.06,
-      "win_rate_pct": 100.0
+      "trades": 3,
+      "pnl_total_mxn": -52.86,
+      "pnl_promedio_mxn": -17.62,
+      "win_rate_pct": 33.3
     }
   },
   "por_hora": {
@@ -69,9 +69,21 @@
       "pnl_total_mxn": 187.89,
       "pnl_promedio_mxn": 62.63,
       "win_rate_pct": 100.0
+    },
+    "22:00": {
+      "trades": 2,
+      "pnl_total_mxn": -129.92,
+      "pnl_promedio_mxn": -64.96,
+      "win_rate_pct": 0.0
     }
   },
   "por_motivo_salida": {
+    "STOP_LOSS_AUTO_PRUEBA_MANUAL": {
+      "trades": 2,
+      "pnl_total_mxn": -129.92,
+      "pnl_promedio_mxn": -64.96,
+      "win_rate_pct": 0.0
+    },
     "TAKE_PROFIT_AUTO_PRUEBA_MANUAL": {
       "trades": 3,
       "pnl_total_mxn": 187.89,
@@ -83,17 +95,22 @@
     {
       "area": "MUESTRA",
       "accion": "MANTENER",
-      "motivo": "Hay 3 cierre(s) registrados. Espera al menos 10-15 cierres antes de cambiar umbrales o topes; aplica solo 1 ajuste manual a la vez."
+      "motivo": "Hay 5 cierre(s) registrados. Espera al menos 10-15 cierres antes de cambiar umbrales o topes; aplica solo 1 ajuste manual a la vez."
     },
     {
       "area": "SEGMENTO_FUERTE",
       "accion": "REFORZAR",
-      "motivo": "Mejor rendimiento en ETH-USD (+77.06 MXN) y carril ESTRUCTURAL en horario 08:00. Úsalo como referencia en tu revisión semanal/mensual."
+      "motivo": "Mejor rendimiento en BTC-USD (+57.24 MXN) y carril ESTRUCTURAL en horario 08:00. Úsalo como referencia en tu revisión semanal/mensual."
+    },
+    {
+      "area": "MOTIVO_SALIDA",
+      "accion": "VIGILAR",
+      "motivo": "Salida con mayor impacto negativo: STOP_LOSS_AUTO_PRUEBA_MANUAL (-129.92 MXN en 2 cierre(s))."
     },
     {
       "area": "POSICIONES_ABIERTAS",
       "accion": "MONITOREAR",
-      "motivo": "Hay 3 posición(es) abierta(s) con PnL flotante combinado de +94.64 MXN."
+      "motivo": "Hay 1 posición(es) abierta(s) con PnL flotante combinado de -21.07 MXN."
     }
   ]
 }

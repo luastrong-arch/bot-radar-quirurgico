@@ -1,43 +1,17 @@
 {
   "abiertas": [
     {
-      "activo": "SOL-USD",
-      "lado": "VENTA",
-      "carril": "RAPIDO",
-      "precio_entrada": 56.82,
-      "precio_actual": 54.75,
-      "tamano_norm": 1.0,
-      "duracion_min": 1403,
-      "pnl_flotante": 36.43,
-      "vix_ref": 20.47,
-      "abierta_en": "2026-12-17 08:15:50",
-      "actualizado_en": "2026-12-18 08:15:43"
-    },
-    {
-      "activo": "ETH-USD",
-      "lado": "VENTA",
-      "carril": "RAPIDO",
-      "precio_entrada": 1446.84,
-      "precio_actual": 1426.29,
-      "tamano_norm": 1.0,
-      "duracion_min": 1403,
-      "pnl_flotante": 14.2,
-      "vix_ref": 20.47,
-      "abierta_en": "2026-12-17 08:15:50",
-      "actualizado_en": "2026-12-18 08:15:43"
-    },
-    {
       "activo": "BTC-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 46021.4492,
-      "precio_actual": 43995.9805,
+      "precio_actual": 46991.25,
       "tamano_norm": 1.0,
-      "duracion_min": 1393,
-      "pnl_flotante": 44.01,
-      "vix_ref": 20.47,
+      "duracion_min": 2248,
+      "pnl_flotante": -21.07,
+      "vix_ref": 17.39,
       "abierta_en": "2026-12-17 08:55:11",
-      "actualizado_en": "2026-12-18 08:15:43"
+      "actualizado_en": "2026-12-18 22:31:36"
     }
   ],
   "factores_activo": {
@@ -45,17 +19,20 @@
     "SOL-USD": 1.0,
     "BTC-USD": 1.0
   },
-  "cooldowns": {},
+  "cooldowns": {
+    "SOL-USD": "2026-12-19 00:31:36",
+    "ETH-USD": "2026-12-19 00:31:36"
+  },
   "kill_switch": {
-    "activo": false,
+    "activo": true,
     "fecha": "2026-12-18",
-    "pnl_hoy_mxn": 0.0,
+    "pnl_hoy_mxn": -129.92,
     "limite_diario_mxn": -105.0,
-    "motivo": null
+    "motivo": "Pérdida diaria -129.92 MXN alcanzó el tope -105.00 MXN"
   },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-18 08:15:41",
-  "ultima_actualizacion": "2026-12-18 08:15:43",
-  "vix_ref": 20.47
+  "ultima_evaluacion_radar": "2026-12-18 22:31:33",
+  "ultima_actualizacion": "2026-12-18 22:31:36",
+  "vix_ref": 17.39
 }
