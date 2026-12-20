@@ -5,39 +5,39 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 46021.4492,
-      "precio_actual": 46365.7109,
+      "precio_actual": 46337.7109,
       "tamano_norm": 1.0,
-      "duracion_min": 3674,
-      "pnl_flotante": -7.48,
+      "duracion_min": 4044,
+      "pnl_flotante": -6.87,
       "vix_ref": 17.39,
       "abierta_en": "2026-12-17 08:55:11",
-      "actualizado_en": "2026-12-19 22:19:03"
+      "actualizado_en": "2026-12-20 04:29:18"
     },
     {
       "activo": "SOL-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 59.87,
-      "precio_actual": 59.28,
+      "precio_actual": 59.66,
       "tamano_norm": 1.0,
-      "duracion_min": 1075,
-      "pnl_flotante": 9.85,
+      "duracion_min": 1445,
+      "pnl_flotante": 3.51,
       "vix_ref": 17.39,
       "abierta_en": "2026-12-19 04:23:16",
-      "actualizado_en": "2026-12-19 22:19:03"
+      "actualizado_en": "2026-12-20 04:29:18"
     },
     {
       "activo": "ETH-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 1561.0699,
-      "precio_actual": 1543.33,
+      "precio_actual": 1549.36,
       "tamano_norm": 1.0,
-      "duracion_min": 1075,
-      "pnl_flotante": 11.36,
+      "duracion_min": 1445,
+      "pnl_flotante": 7.5,
       "vix_ref": 17.39,
       "abierta_en": "2026-12-19 04:23:16",
-      "actualizado_en": "2026-12-19 22:19:03"
+      "actualizado_en": "2026-12-20 04:29:18"
     }
   ],
   "factores_activo": {
@@ -48,14 +48,14 @@
   "cooldowns": {},
   "kill_switch": {
     "activo": false,
-    "fecha": "2026-12-19",
+    "fecha": "2026-12-20",
     "pnl_hoy_mxn": 0.0,
     "limite_diario_mxn": -105.0,
     "motivo": null
   },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-19 22:19:02",
-  "ultima_actualizacion": "2026-12-19 22:19:03",
+  "ultima_evaluacion_radar": "2026-12-20 04:29:15",
+  "ultima_actualizacion": "2026-12-20 04:29:18",
   "vix_ref": 17.39
 }

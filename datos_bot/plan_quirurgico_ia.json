@@ -1,29 +1,20 @@
 {
-  "fecha_hora": "2026-12-19 22:19:03",
+  "fecha_hora": "2026-12-20 04:29:18",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
-    "fecha": "2026-12-19",
+    "fecha": "2026-12-20",
     "pnl_hoy_mxn": 0.0,
     "limite_diario_mxn": -105.0,
     "motivo": null
   },
   "plan": [
     {
-      "activo": "SOL-USD",
-      "lado": "COMPRA",
-      "carril": "RAPIDO",
-      "tamano_norm": 1.0,
-      "precio_ref": 59.28,
-      "luz_verde": true,
-      "bloqueo": null
-    },
-    {
       "activo": "BTC-USD",
       "lado": "COMPRA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 46365.7109,
+      "precio_ref": 46337.7109,
       "luz_verde": true,
       "bloqueo": null
     },
