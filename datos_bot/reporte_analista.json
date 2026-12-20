@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-19 04:23:17",
+  "fecha_hora": "2026-12-19 22:19:04",
   "modo": "SIMULADO",
   "resumen_global": {
     "trades_cerrados": 5,
@@ -11,7 +11,7 @@
     "mejor_trade_mxn": 77.06,
     "peor_trade_mxn": -76.42,
     "posiciones_abiertas": 3,
-    "pnl_flotante_abiertas_mxn": -18.7
+    "pnl_flotante_abiertas_mxn": 13.73
   },
   "por_mes": {
     "2026-12": {
@@ -110,7 +110,7 @@
     {
       "area": "POSICIONES_ABIERTAS",
       "accion": "MONITOREAR",
-      "motivo": "Hay 3 posición(es) abierta(s) con PnL flotante combinado de -18.70 MXN."
+      "motivo": "Hay 3 posición(es) abierta(s) con PnL flotante combinado de +13.73 MXN."
     }
   ]
 }
