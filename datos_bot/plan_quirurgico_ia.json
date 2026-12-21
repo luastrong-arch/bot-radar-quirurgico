@@ -1,9 +1,9 @@
 {
-  "fecha_hora": "2026-12-20 04:29:18",
+  "fecha_hora": "2026-12-21 06:26:34",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
-    "fecha": "2026-12-20",
+    "fecha": "2026-12-21",
     "pnl_hoy_mxn": 0.0,
     "limite_diario_mxn": -105.0,
     "motivo": null
@@ -12,9 +12,9 @@
     {
       "activo": "BTC-USD",
       "lado": "COMPRA",
-      "carril": "RAPIDO",
+      "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 46337.7109,
+      "precio_ref": 45014.9492,
       "luz_verde": true,
       "bloqueo": null
     },
