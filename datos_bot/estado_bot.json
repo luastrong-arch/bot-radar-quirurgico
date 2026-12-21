@@ -5,39 +5,39 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 46021.4492,
-      "precio_actual": 44606.3906,
+      "precio_actual": 44818.8594,
       "tamano_norm": 1.0,
-      "duracion_min": 6101,
-      "pnl_flotante": 30.75,
-      "vix_ref": 17.01,
+      "duracion_min": 6159,
+      "pnl_flotante": 26.13,
+      "vix_ref": 17.0,
       "abierta_en": "2026-12-17 08:55:11",
-      "actualizado_en": "2026-12-21 14:48:14"
+      "actualizado_en": "2026-12-21 15:46:46"
     },
     {
       "activo": "SOL-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 59.87,
-      "precio_actual": 56.92,
+      "precio_actual": 57.45,
       "tamano_norm": 1.0,
-      "duracion_min": 3502,
-      "pnl_flotante": 49.27,
-      "vix_ref": 17.01,
+      "duracion_min": 3560,
+      "pnl_flotante": 40.42,
+      "vix_ref": 17.0,
       "abierta_en": "2026-12-19 04:23:16",
-      "actualizado_en": "2026-12-21 14:48:14"
+      "actualizado_en": "2026-12-21 15:46:46"
     },
     {
       "activo": "IONQ",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 36.51,
-      "precio_actual": 36.24,
+      "precio_actual": 36.2001,
       "tamano_norm": 1.0,
-      "duracion_min": 197,
-      "pnl_flotante": 7.4,
-      "vix_ref": 17.01,
+      "duracion_min": 255,
+      "pnl_flotante": 8.49,
+      "vix_ref": 17.0,
       "abierta_en": "2026-12-21 11:30:24",
-      "actualizado_en": "2026-12-21 14:48:14"
+      "actualizado_en": "2026-12-21 15:46:46"
     }
   ],
   "factores_activo": {
@@ -55,7 +55,7 @@
   },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-21 14:48:11",
-  "ultima_actualizacion": "2026-12-21 14:48:14",
-  "vix_ref": 17.01
+  "ultima_evaluacion_radar": "2026-12-21 15:46:44",
+  "ultima_actualizacion": "2026-12-21 15:46:46",
+  "vix_ref": 17.0
 }
