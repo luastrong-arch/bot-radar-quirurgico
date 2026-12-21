@@ -1,21 +1,33 @@
 {
-  "fecha_hora": "2026-12-21 06:26:32",
+  "fecha_hora": "2026-12-21 11:30:22",
   "motivo": "PRUEBA_MANUAL",
-  "vix_ref": 17.55,
+  "vix_ref": 17.92,
   "umbrales_rsi": {
     "compra": 38.0,
     "venta": 62.0
   },
-  "resumen_radar": "4 candidato(s) de 6 evaluados | VIX 17.55",
+  "resumen_radar": "3 candidato(s) de 6 evaluados | VIX 17.92",
   "candidatos": [
+    {
+      "activo": "SOL-USD",
+      "lado": "COMPRA",
+      "fecha_hora": "2026-12-21 11:30:22",
+      "precio": 57.33,
+      "rsi": 25.53,
+      "macd_hist": -0.08554,
+      "macd_prev": -0.08723,
+      "tendencia_macd": "SUBIENDO",
+      "factor_activo": 1.0,
+      "motivo_senal": "RSI_BAJO_38.0"
+    },
     {
       "activo": "BTC-USD",
       "lado": "COMPRA",
-      "fecha_hora": "2026-12-21 06:26:32",
-      "precio": 45014.9492,
-      "rsi": 34.42,
-      "macd_hist": -82.57986,
-      "macd_prev": -83.552,
+      "fecha_hora": "2026-12-21 11:30:22",
+      "precio": 45016.1094,
+      "rsi": 37.25,
+      "macd_hist": -14.71753,
+      "macd_prev": -20.8597,
       "tendencia_macd": "SUBIENDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_BAJO_38.0"
@@ -23,35 +35,11 @@
     {
       "activo": "IONQ",
       "lado": "VENTA",
-      "fecha_hora": "2026-12-21 06:26:32",
-      "precio": 36.715,
-      "rsi": 90.51,
-      "macd_hist": 0.43806,
-      "macd_prev": 0.48527,
-      "tendencia_macd": "BAJANDO",
-      "factor_activo": 1.0,
-      "motivo_senal": "RSI_ALTO_62.0"
-    },
-    {
-      "activo": "UNG",
-      "lado": "COMPRA",
-      "fecha_hora": "2026-12-21 06:26:32",
-      "precio": 10.16,
-      "rsi": 19.09,
-      "macd_hist": -0.01186,
-      "macd_prev": -0.02106,
-      "tendencia_macd": "SUBIENDO",
-      "factor_activo": 1.0,
-      "motivo_senal": "RSI_BAJO_38.0"
-    },
-    {
-      "activo": "SMH",
-      "lado": "VENTA",
-      "fecha_hora": "2026-12-21 06:26:32",
-      "precio": 470.3,
-      "rsi": 80.05,
-      "macd_hist": 0.70395,
-      "macd_prev": 1.00189,
+      "fecha_hora": "2026-12-21 11:30:22",
+      "precio": 36.51,
+      "rsi": 85.66,
+      "macd_hist": 0.12648,
+      "macd_prev": 0.19725,
       "tendencia_macd": "BAJANDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_ALTO_62.0"
