@@ -1,0 +1,27 @@
+name: Lab Cuantitativo Offline
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  correr-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python lab_cuantitativo.py
+      - run: |
+          git config user.name "bot-automatizado"
+          git config user.email "bot@users.noreply.github.com"
+          git add datos_backtest/
+          if ! git diff --staged --quiet; then
+            git commit -m "Actualizacion lab cuantitativo"
+            git pull --rebase --autostash origin main
+            git push
+          fi
