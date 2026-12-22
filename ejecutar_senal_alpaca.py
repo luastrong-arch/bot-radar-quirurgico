@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -8,10 +9,12 @@ import urllib.request
 BASE_DIR = Path(__file__).resolve().parent
 DATOS_DIR = BASE_DIR / "datos_bot"
 DISPARO_PATH = DATOS_DIR / "disparo_actual.json"
+SENAL_CUANT_PATH = DATOS_DIR / "senal_cuantitativa.json"
 ESTADO_ENVIO_PATH = DATOS_DIR / "ultimo_disparo_alpaca.json"
 POSICIONES_PATH = DATOS_DIR / "posiciones_alpaca.json"
 
 CANDIDATOS_SENAL = [
+    SENAL_CUANT_PATH,
     DATOS_DIR / "plan_quirurgico_ia.json",
     DATOS_DIR / "handoff_radar_ia.json",
     DATOS_DIR / "reporte_analista.json",
@@ -62,6 +65,15 @@ def normalizar_simbolo_alpaca(simbolo: str) -> str:
     return limpio
 
 
+def es_simbolo_cripto(simbolo_alpaca: str) -> bool:
+    s = simbolo_alpaca.upper()
+    return "/" in s or s.endswith(("USD", "USDT", "USDC")) and len(s) > 5
+
+
+def es_fin_de_semana_utc() -> bool:
+    return datetime.now(timezone.utc).weekday() >= 5
+
+
 def a_float(valor):
     if valor is None or isinstance(valor, bool):
         return None
@@ -93,6 +105,49 @@ def extraer_senal(data):
             if res:
                 return res
     return None
+
+
+def cargar_senal_cuantitativa(confianza_min: float, ultima_fecha_hora: str):
+    data = leer_json(SENAL_CUANT_PATH)
+    if not isinstance(data, dict):
+        return None, None
+    if not bool(data.get("activar", False)):
+        return None, "senal_cuantitativa.json inactiva"
+
+    fecha_hora = str(data.get("fecha_hora", "")).strip()
+    if fecha_hora and fecha_hora == ultima_fecha_hora:
+        return None, f"senal_cuantitativa.json duplicada ({fecha_hora})"
+
+    confianza = a_float(data.get("confianza"))
+    if confianza is not None and confianza < confianza_min:
+        return None, f"confianza {confianza} < umbral {confianza_min}"
+
+    extraida = extraer_senal(data)
+    if not extraida:
+        return None, "senal_cuantitativa.json sin simbolo/lado valido"
+
+    simbolo, side = extraida
+    simbolo_alpaca = normalizar_simbolo_alpaca(simbolo)
+    mercado = str(data.get("mercado", "")).strip().lower()
+    if mercado != "crypto" and not es_simbolo_cripto(simbolo_alpaca) and es_fin_de_semana_utc():
+        return None, f"bloqueo fin de semana para {simbolo_alpaca}"
+
+    riesgo = data.get("riesgo_sugerido") if isinstance(data.get("riesgo_sugerido"), dict) else {}
+    indicadores = buscar_indicadores(data)
+    for clave_origen, clave_dest in (("tp_pct", "tp_pct_sugerido"), ("sl_pct", "sl_pct_sugerido")):
+        val = a_float(riesgo.get(clave_origen))
+        if val is not None:
+            indicadores[clave_dest] = val
+
+    monto_sugerido = a_float(riesgo.get("monto_usd_max"))
+    return {
+        "simbolo": simbolo,
+        "side": side,
+        "fecha_hora": fecha_hora,
+        "archivo": SENAL_CUANT_PATH.name,
+        "indicadores": indicadores,
+        "monto_sugerido": monto_sugerido,
+    }, None
 
 
 def buscar_indicadores(data, hallazgos=None):
@@ -131,7 +186,6 @@ def calcular_tp_sl_dinamico(side: str, precio_ref: float, indicadores: dict):
     vol = indicadores.get("vol")
     fibo = indicadores.get("fibo")
 
-    # Ajustes rapidos: cambia estos valores base y topes a tu gusto
     tp_base = 6.0
     tp_min, tp_max = 2.0, 20.0
     sl_base = 3.0
@@ -142,13 +196,11 @@ def calcular_tp_sl_dinamico(side: str, precio_ref: float, indicadores: dict):
     if vol is not None:
         vol_pct = vol * 100.0 if 0 < vol < 1.0 else vol
 
-    # Stop Loss primero (proteccion ante ruido)
     sl_pct = sl_base
     if vol_pct is not None:
         sl_pct = vol_pct * 1.35
     sl_pct = round(clamp(sl_pct, sl_min, sl_max), 2)
 
-    # Take Profit dinamico (2% a 20%)
     tp_pct = tp_base
     if vol_pct is not None:
         tp_pct += clamp((vol_pct - 2.0) * 0.8, -2.0, 5.0)
@@ -245,7 +297,8 @@ def revisar_y_cerrar_posiciones(api_key: str, api_secret: str, operar_demo: bool
 
 def main():
     operar_demo = os.getenv("OPERAR_SENALES_DEMO", "false").strip().lower() == "true"
-    monto_usd = os.getenv("MONTO_PRUEBA_USD", "10").strip()
+    monto_usd_env = os.getenv("MONTO_PRUEBA_USD", "10").strip()
+    confianza_min = a_float(os.getenv("CONFIANZA_MIN_CUANTITATIVA", "0.55")) or 0.55
     api_key = os.getenv("ALPACA_API_KEY", "").strip()
     api_secret = os.getenv("ALPACA_API_SECRET", "").strip()
 
@@ -255,34 +308,51 @@ def main():
 
     revisar_y_cerrar_posiciones(api_key, api_secret, operar_demo)
 
-    disparo = leer_json(DISPARO_PATH)
-    if not isinstance(disparo, dict) or not bool(disparo.get("activar", False)):
-        print("[SenalAlpaca] Sin disparo activo. Sin apertura.")
-        return
-
-    fecha_hora = str(disparo.get("fecha_hora", "")).strip()
     if not operar_demo:
         print("[SenalAlpaca] Modo seguro activo. Sin apertura.")
         return
 
     estado_previo = leer_json(ESTADO_ENVIO_PATH, {}) or {}
-    if fecha_hora and estado_previo.get("ultima_fecha_hora") == fecha_hora:
-        print(f"[SenalAlpaca] Disparo {fecha_hora} ya procesado.")
-        return
+    ultima_fecha_hora = str(estado_previo.get("ultima_fecha_hora", "")).strip()
 
+    senal_cuant, motivo_cuant = cargar_senal_cuantitativa(confianza_min, ultima_fecha_hora)
+    if motivo_cuant:
+        print(f"[SenalCuant] Omitida: {motivo_cuant}")
+
+    fecha_hora = ""
     senal = None
     archivo_usado = None
     indicadores = {}
-    for ruta in CANDIDATOS_SENAL:
-        contenido = leer_json(ruta)
-        if contenido is None:
-            continue
-        encontrada = extraer_senal(contenido)
-        if encontrada:
-            senal = encontrada
-            archivo_usado = ruta.name
-            indicadores = buscar_indicadores(contenido)
-            break
+    monto_usd = monto_usd_env
+
+    if senal_cuant:
+        fecha_hora = senal_cuant["fecha_hora"]
+        senal = (senal_cuant["simbolo"], senal_cuant["side"])
+        archivo_usado = senal_cuant["archivo"]
+        indicadores = senal_cuant["indicadores"]
+        if senal_cuant["monto_sugerido"] is not None:
+            monto_usd = str(min(a_float(monto_usd_env) or 10.0, senal_cuant["monto_sugerido"]))
+    else:
+        disparo = leer_json(DISPARO_PATH)
+        if not isinstance(disparo, dict) or not bool(disparo.get("activar", False)):
+            print("[SenalAlpaca] Sin disparo activo. Sin apertura.")
+            return
+
+        fecha_hora = str(disparo.get("fecha_hora", "")).strip()
+        if fecha_hora and fecha_hora == ultima_fecha_hora:
+            print(f"[SenalAlpaca] Disparo {fecha_hora} ya procesado.")
+            return
+
+        for ruta in CANDIDATOS_SENAL[1:]:
+            contenido = leer_json(ruta)
+            if contenido is None:
+                continue
+            encontrada = extraer_senal(contenido)
+            if encontrada:
+                senal = encontrada
+                archivo_usado = ruta.name
+                indicadores = buscar_indicadores(contenido)
+                break
 
     if not senal:
         print("[SenalAlpaca] Disparo activo, pero no se encontro simbolo/direccion en los JSON de senal.")
@@ -290,12 +360,16 @@ def main():
 
     simbolo, side = senal
     simbolo_alpaca = normalizar_simbolo_alpaca(simbolo)
+    if not es_simbolo_cripto(simbolo_alpaca) and es_fin_de_semana_utc():
+        print(f"[SenalAlpaca] Bloqueado en fin de semana para accion/ETF: {simbolo_alpaca}")
+        return
+
     payload = {
         "symbol": simbolo_alpaca,
         "notional": monto_usd,
         "side": side,
         "type": "market",
-        "time_in_force": "gtc",
+        "time_in_force": "day",
     }
 
     try:
@@ -310,7 +384,14 @@ def main():
         )
         guardar_json(
             ESTADO_ENVIO_PATH,
-            {"ultima_fecha_hora": fecha_hora, "simbolo": simbolo_alpaca, "side": side, "tp_pct": tp_pct, "sl_pct": sl_pct},
+            {
+                "ultima_fecha_hora": fecha_hora or ultima_fecha_hora,
+                "simbolo": simbolo_alpaca,
+                "side": side,
+                "tp_pct": tp_pct,
+                "sl_pct": sl_pct,
+                "fuente": archivo_usado,
+            },
         )
         posiciones_meta = leer_json(POSICIONES_PATH, {})
         if not isinstance(posiciones_meta, dict):
@@ -327,6 +408,7 @@ def main():
                 "tp_precio": tp_precio,
                 "sl_precio": sl_precio,
                 "indicadores": indicadores,
+                "fuente": archivo_usado,
             }
             guardar_json(POSICIONES_PATH, posiciones_meta)
     except urllib.error.HTTPError as e:
