@@ -1,29 +1,29 @@
 {
-  "fecha_hora": "2026-12-22 00:01:52",
+  "fecha_hora": "2026-12-22 09:07:36",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
     "fecha": "2026-12-22",
-    "pnl_hoy_mxn": 54.45,
+    "pnl_hoy_mxn": 114.3,
     "limite_diario_mxn": -105.0,
     "motivo": null
   },
   "plan": [
     {
-      "activo": "SOL-USD",
-      "lado": "COMPRA",
+      "activo": "UNG",
+      "lado": "VENTA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 56.61,
+      "precio_ref": 10.375,
       "luz_verde": true,
       "bloqueo": null
     },
     {
-      "activo": "IONQ",
-      "lado": "VENTA",
-      "carril": "RAPIDO",
+      "activo": "SMH",
+      "lado": "COMPRA",
+      "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 36.2001,
+      "precio_ref": 439.46,
       "luz_verde": true,
       "bloqueo": null
     }

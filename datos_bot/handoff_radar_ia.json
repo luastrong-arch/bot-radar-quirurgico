@@ -1,36 +1,36 @@
 {
-  "fecha_hora": "2026-12-22 00:01:50",
+  "fecha_hora": "2026-12-22 09:07:34",
   "motivo": "PRUEBA_MANUAL",
-  "vix_ref": 17.0,
+  "vix_ref": 17.44,
   "umbrales_rsi": {
     "compra": 38.0,
     "venta": 62.0
   },
-  "resumen_radar": "2 candidato(s) de 6 evaluados | VIX 17.0",
+  "resumen_radar": "2 candidato(s) de 6 evaluados | VIX 17.44",
   "candidatos": [
     {
-      "activo": "SOL-USD",
+      "activo": "UNG",
+      "lado": "VENTA",
+      "fecha_hora": "2026-12-22 09:07:34",
+      "precio": 10.375,
+      "rsi": 68.66,
+      "macd_hist": 0.03697,
+      "macd_prev": 0.02403,
+      "tendencia_macd": "SUBIENDO",
+      "factor_activo": 1.0,
+      "motivo_senal": "RSI_ALTO_62.0"
+    },
+    {
+      "activo": "SMH",
       "lado": "COMPRA",
-      "fecha_hora": "2026-12-22 00:01:50",
-      "precio": 56.61,
-      "rsi": 37.98,
-      "macd_hist": -0.0109,
-      "macd_prev": 0.04284,
+      "fecha_hora": "2026-12-22 09:07:34",
+      "precio": 439.46,
+      "rsi": 33.5,
+      "macd_hist": -3.1492,
+      "macd_prev": -1.6402,
       "tendencia_macd": "BAJANDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_BAJO_38.0"
-    },
-    {
-      "activo": "IONQ",
-      "lado": "VENTA",
-      "fecha_hora": "2026-12-22 00:01:50",
-      "precio": 36.2001,
-      "rsi": 76.9,
-      "macd_hist": -0.05853,
-      "macd_prev": 0.01787,
-      "tendencia_macd": "BAJANDO",
-      "factor_activo": 1.0,
-      "motivo_senal": "RSI_ALTO_62.0"
     }
   ]
 }
