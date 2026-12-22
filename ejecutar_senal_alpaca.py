@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -21,8 +21,11 @@ CANDIDATOS_SENAL = [
 ]
 
 PAPER_BASE_URL = "https://paper-api.alpaca.markets"
+DATA_BASE_URL = "https://data.alpaca.markets"
 ORDERS_URL = f"{PAPER_BASE_URL}/v2/orders"
 POSITIONS_URL = f"{PAPER_BASE_URL}/v2/positions"
+
+WATCHLIST_DEFAULT = "BTC/USD,ETH/USD,SOL/USD,AVAX/USD,LINK/USD,DOGE/USD,SPY,QQQ,NVDA,AMD"
 
 
 def leer_json(ruta: Path, defecto=None):
@@ -107,49 +110,6 @@ def extraer_senal(data):
     return None
 
 
-def cargar_senal_cuantitativa(confianza_min: float, ultima_fecha_hora: str):
-    data = leer_json(SENAL_CUANT_PATH)
-    if not isinstance(data, dict):
-        return None, None
-    if not bool(data.get("activar", False)):
-        return None, "senal_cuantitativa.json inactiva"
-
-    fecha_hora = str(data.get("fecha_hora", "")).strip()
-    if fecha_hora and fecha_hora == ultima_fecha_hora:
-        return None, f"senal_cuantitativa.json duplicada ({fecha_hora})"
-
-    confianza = a_float(data.get("confianza"))
-    if confianza is not None and confianza < confianza_min:
-        return None, f"confianza {confianza} < umbral {confianza_min}"
-
-    extraida = extraer_senal(data)
-    if not extraida:
-        return None, "senal_cuantitativa.json sin simbolo/lado valido"
-
-    simbolo, side = extraida
-    simbolo_alpaca = normalizar_simbolo_alpaca(simbolo)
-    mercado = str(data.get("mercado", "")).strip().lower()
-    if mercado != "crypto" and not es_simbolo_cripto(simbolo_alpaca) and es_fin_de_semana_utc():
-        return None, f"bloqueo fin de semana para {simbolo_alpaca}"
-
-    riesgo = data.get("riesgo_sugerido") if isinstance(data.get("riesgo_sugerido"), dict) else {}
-    indicadores = buscar_indicadores(data)
-    for clave_origen, clave_dest in (("tp_pct", "tp_pct_sugerido"), ("sl_pct", "sl_pct_sugerido")):
-        val = a_float(riesgo.get(clave_origen))
-        if val is not None:
-            indicadores[clave_dest] = val
-
-    monto_sugerido = a_float(riesgo.get("monto_usd_max"))
-    return {
-        "simbolo": simbolo,
-        "side": side,
-        "fecha_hora": fecha_hora,
-        "archivo": SENAL_CUANT_PATH.name,
-        "indicadores": indicadores,
-        "monto_sugerido": monto_sugerido,
-    }, None
-
-
 def buscar_indicadores(data, hallazgos=None):
     if hallazgos is None:
         hallazgos = {}
@@ -232,18 +192,19 @@ def calcular_tp_sl_dinamico(side: str, precio_ref: float, indicadores: dict):
     return tp_pct, sl_pct, tp_precio, sl_precio
 
 
-def revisar_y_cerrar_posiciones(api_key: str, api_secret: str, operar_demo: bool):
+def obtener_posiciones_alpaca(api_key: str, api_secret: str):
+    try:
+        abiertas = peticion_alpaca("GET", POSITIONS_URL, api_key, api_secret)
+        return abiertas if isinstance(abiertas, list) else []
+    except Exception as e:
+        print(f"[Alpaca] Error consultando posiciones: {e}")
+        return []
+
+
+def revisar_y_cerrar_posiciones(api_key: str, api_secret: str, operar_demo: bool, abiertas: list):
     posiciones_meta = leer_json(POSICIONES_PATH, {})
     if not isinstance(posiciones_meta, dict) or not posiciones_meta:
         return
-    try:
-        abiertas = peticion_alpaca("GET", POSITIONS_URL, api_key, api_secret)
-    except Exception as e:
-        print(f"[SalidaAlpaca] Error al consultar posiciones: {e}")
-        return
-    if not isinstance(abiertas, list):
-        return
-
     mapa_abiertas = {str(p.get("symbol", "")).upper(): p for p in abiertas if isinstance(p, dict)}
     actualizado = False
 
@@ -295,75 +256,80 @@ def revisar_y_cerrar_posiciones(api_key: str, api_secret: str, operar_demo: bool
         guardar_json(POSICIONES_PATH, posiciones_meta)
 
 
-def main():
-    operar_demo = os.getenv("OPERAR_SENALES_DEMO", "false").strip().lower() == "true"
-    monto_usd_env = os.getenv("MONTO_PRUEBA_USD", "10").strip()
-    confianza_min = a_float(os.getenv("CONFIANZA_MIN_CUANTITATIVA", "0.55")) or 0.55
-    api_key = os.getenv("ALPACA_API_KEY", "").strip()
-    api_secret = os.getenv("ALPACA_API_SECRET", "").strip()
+def escanear_watchlist_alpaca(api_key: str, api_secret: str, watchlist: list, max_senales: int):
+    """Busca activos con variacion reciente en barras de 1h para proponer compras en demo."""
+    start_iso = (datetime.now(timezone.utc) - timedelta(hours=8)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    candidatos = []
 
-    if not api_key or not api_secret:
-        print("[SenalAlpaca] Faltan ALPACA_API_KEY o ALPACA_API_SECRET.")
-        raise SystemExit(1)
+    cripto_syms = [normalizar_simbolo_alpaca(s) for s in watchlist if es_simbolo_cripto(normalizar_simbolo_alpaca(s))]
+    stock_syms = [] if es_fin_de_semana_utc() else [
+        normalizar_simbolo_alpaca(s) for s in watchlist if not es_simbolo_cripto(normalizar_simbolo_alpaca(s))
+    ]
 
-    revisar_y_cerrar_posiciones(api_key, api_secret, operar_demo)
+    if cripto_syms:
+        qs = urllib.parse.urlencode({"symbols": ",".join(cripto_syms), "timeframe": "1Hour", "start": start_iso, "limit": 200})
+        try:
+            data = peticion_alpaca("GET", f"{DATA_BASE_URL}/v1beta3/crypto/us/bars?{qs}", api_key, api_secret)
+            bars_map = data.get("bars") if isinstance(data, dict) else {}
+            for sym, bars in (bars_map or {}).items():
+                if isinstance(bars, list) and len(bars) >= 2:
+                    c0 = a_float(bars[0].get("c"))
+                    c1 = a_float(bars[-1].get("c"))
+                    if c0 and c1 and c0 > 0:
+                        var_pct = ((c1 - c0) / c0) * 100.0
+                        candidatos.append((abs(var_pct), sym, "buy", c1, {"volatilidad_pct": abs(var_pct), "precio": c1}))
+        except Exception as e:
+            print(f"[ScannerCripto] Aviso barras: {e}")
 
-    if not operar_demo:
-        print("[SenalAlpaca] Modo seguro activo. Sin apertura.")
-        return
+    if stock_syms:
+        qs = urllib.parse.urlencode({"symbols": ",".join(stock_syms), "timeframe": "1Hour", "start": start_iso, "limit": 200})
+        try:
+            data = peticion_alpaca("GET", f"{DATA_BASE_URL}/v2/stocks/bars?{qs}", api_key, api_secret)
+            bars_map = data.get("bars") if isinstance(data, dict) else {}
+            for sym, bars in (bars_map or {}).items():
+                if isinstance(bars, list) and len(bars) >= 2:
+                    c0 = a_float(bars[0].get("c"))
+                    c1 = a_float(bars[-1].get("c"))
+                    if c0 and c1 and c0 > 0:
+                        var_pct = ((c1 - c0) / c0) * 100.0
+                        candidatos.append((abs(var_pct), sym, "buy", c1, {"volatilidad_pct": abs(var_pct), "precio": c1}))
+        except Exception as e:
+            print(f"[ScannerStocks] Aviso barras: {e}")
 
-    estado_previo = leer_json(ESTADO_ENVIO_PATH, {}) or {}
-    ultima_fecha_hora = str(estado_previo.get("ultima_fecha_hora", "")).strip()
+    candidatos.sort(key=lambda x: x[0], reverse=True)
+    propuestas = []
+    for _, sym, side, precio, ind in candidatos[:max_senales]:
+        propuestas.append({"simbolo": sym, "side": side, "archivo": "scanner_watchlist", "indicadores": ind})
+    return propuestas
 
-    senal_cuant, motivo_cuant = cargar_senal_cuantitativa(confianza_min, ultima_fecha_hora)
-    if motivo_cuant:
-        print(f"[SenalCuant] Omitida: {motivo_cuant}")
 
-    fecha_hora = ""
-    senal = None
-    archivo_usado = None
-    indicadores = {}
-    monto_usd = monto_usd_env
+def enviar_orden_demo(
+    api_key: str,
+    api_secret: str,
+    simbolo_alpaca: str,
+    side: str,
+    monto_usd: str,
+    archivo_usado: str,
+    fecha_hora: str,
+    indicadores: dict,
+    estado_previo: dict,
+    ventana_min: int,
+    modo_estres: bool,
+):
+    clave_ventana = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H") + f"_{datetime.now(timezone.utc).minute // max(1, ventana_min)}"
+    firma = f"{simbolo_alpaca}:{side}:{clave_ventana}"
+    historial_firmas = estado_previo.get("firmas_recientes")
+    if not isinstance(historial_firmas, list):
+        historial_firmas = []
 
-    if senal_cuant:
-        fecha_hora = senal_cuant["fecha_hora"]
-        senal = (senal_cuant["simbolo"], senal_cuant["side"])
-        archivo_usado = senal_cuant["archivo"]
-        indicadores = senal_cuant["indicadores"]
-        if senal_cuant["monto_sugerido"] is not None:
-            monto_usd = str(min(a_float(monto_usd_env) or 10.0, senal_cuant["monto_sugerido"]))
-    else:
-        disparo = leer_json(DISPARO_PATH)
-        if not isinstance(disparo, dict) or not bool(disparo.get("activar", False)):
-            print("[SenalAlpaca] Sin disparo activo. Sin apertura.")
-            return
+    if not modo_estres and firma in historial_firmas:
+        print(f"[SenalAlpaca] Omitida por ventana ({firma}).")
+        return False
 
-        fecha_hora = str(disparo.get("fecha_hora", "")).strip()
-        if fecha_hora and fecha_hora == ultima_fecha_hora:
-            print(f"[SenalAlpaca] Disparo {fecha_hora} ya procesado.")
-            return
-
-        for ruta in CANDIDATOS_SENAL[1:]:
-            contenido = leer_json(ruta)
-            if contenido is None:
-                continue
-            encontrada = extraer_senal(contenido)
-            if encontrada:
-                senal = encontrada
-                archivo_usado = ruta.name
-                indicadores = buscar_indicadores(contenido)
-                break
-
-    if not senal:
-        print("[SenalAlpaca] Disparo activo, pero no se encontro simbolo/direccion en los JSON de senal.")
-        return
-
-    simbolo, side = senal
-    simbolo_alpaca = normalizar_simbolo_alpaca(simbolo)
     es_cripto = es_simbolo_cripto(simbolo_alpaca)
     if not es_cripto and es_fin_de_semana_utc():
         print(f"[SenalAlpaca] Bloqueado en fin de semana para accion/ETF: {simbolo_alpaca}")
-        return
+        return False
 
     payload = {
         "symbol": simbolo_alpaca,
@@ -383,17 +349,21 @@ def main():
             f"[SenalAlpaca] Orden enviada en PAPER TRADING desde {archivo_usado}: "
             f"{side.upper()} ${monto_usd} en {simbolo_alpaca} | TP={tp_pct}% | SL={sl_pct}%"
         )
-        guardar_json(
-            ESTADO_ENVIO_PATH,
+
+        historial_firmas = (historial_firmas + [firma])[-80:]
+        estado_previo.update(
             {
-                "ultima_fecha_hora": fecha_hora or ultima_fecha_hora,
+                "ultima_fecha_hora": fecha_hora or clave_ventana,
                 "simbolo": simbolo_alpaca,
                 "side": side,
                 "tp_pct": tp_pct,
                 "sl_pct": sl_pct,
                 "fuente": archivo_usado,
-            },
+                "firmas_recientes": historial_firmas,
+            }
         )
+        guardar_json(ESTADO_ENVIO_PATH, estado_previo)
+
         posiciones_meta = leer_json(POSICIONES_PATH, {})
         if not isinstance(posiciones_meta, dict):
             posiciones_meta = {}
@@ -402,7 +372,7 @@ def main():
                 "simbolo_alpaca": simbolo_alpaca,
                 "side": side,
                 "estado": "abierta",
-                "fecha_hora": fecha_hora,
+                "fecha_hora": fecha_hora or clave_ventana,
                 "precio_entrada": precio_entrada,
                 "tp_pct": tp_pct,
                 "sl_pct": sl_pct,
@@ -412,12 +382,109 @@ def main():
                 "fuente": archivo_usado,
             }
             guardar_json(POSICIONES_PATH, posiciones_meta)
+        return True
     except urllib.error.HTTPError as e:
-        print(f"[SenalAlpaca] Error HTTP {e.code}: {e.read().decode('utf-8', errors='replace')}")
-        raise SystemExit(1)
+        print(f"[SenalAlpaca] Error HTTP {e.code} en {simbolo_alpaca}: {e.read().decode('utf-8', errors='replace')}")
+        return False
     except Exception as e:
-        print(f"[SenalAlpaca] Error de conexion: {e}")
+        print(f"[SenalAlpaca] Error de conexion en {simbolo_alpaca}: {e}")
+        return False
+
+
+def main():
+    operar_demo = os.getenv("OPERAR_SENALES_DEMO", "false").strip().lower() == "true"
+    modo_estres = os.getenv("MODO_ESTRES_DEMO", "false").strip().lower() == "true"
+    monto_usd_env = os.getenv("MONTO_PRUEBA_USD", "10").strip()
+    max_posiciones = int(a_float(os.getenv("MAX_POSICIONES_ABIERTAS", "6")) or 6)
+    max_ordenes_corrida = int(a_float(os.getenv("MAX_ORDENES_POR_CORRIDA", "2")) or 2)
+    ventana_min = int(a_float(os.getenv("VENTANA_MINUTOS", "30")) or 30)
+    confianza_min = a_float(os.getenv("CONFIANZA_MIN_CUANTITATIVA", "0.55")) or 0.55
+    watchlist_raw = os.getenv("WATCHLIST_ALPACA", WATCHLIST_DEFAULT)
+    watchlist = [x.strip() for x in watchlist_raw.split(",") if x.strip()]
+
+    api_key = os.getenv("ALPACA_API_KEY", "").strip()
+    api_secret = os.getenv("ALPACA_API_SECRET", "").strip()
+
+    if not api_key or not api_secret:
+        print("[SenalAlpaca] Faltan ALPACA_API_KEY o ALPACA_API_SECRET.")
         raise SystemExit(1)
+
+    abiertas = obtener_posiciones_alpaca(api_key, api_secret)
+    revisar_y_cerrar_posiciones(api_key, api_secret, operar_demo, abiertas)
+
+    if not operar_demo:
+        print("[SenalAlpaca] Modo seguro activo. Sin apertura.")
+        return
+
+    if len(abiertas) >= max_posiciones and not modo_estres:
+        print(f"[SenalAlpaca] Tope de posiciones alcanzado ({len(abiertas)}/{max_posiciones}).")
+        return
+
+    estado_previo = leer_json(ESTADO_ENVIO_PATH, {}) or {}
+    if not isinstance(estado_previo, dict):
+        estado_previo = {}
+
+    propuestas = []
+    cuant = leer_json(SENAL_CUANT_PATH)
+    if isinstance(cuant, dict) and bool(cuant.get("activar", False)):
+        conf = a_float(cuant.get("confianza"))
+        ext = extraer_senal(cuant)
+        if ext and (conf is None or conf >= confianza_min):
+            propuestas.append(
+                {
+                    "simbolo": ext[0],
+                    "side": ext[1],
+                    "archivo": SENAL_CUANT_PATH.name,
+                    "indicadores": buscar_indicadores(cuant),
+                    "fecha_hora": str(cuant.get("fecha_hora", "")).strip(),
+                }
+            )
+
+    if not propuestas:
+        disparo = leer_json(DISPARO_PATH)
+        if isinstance(disparo, dict) and bool(disparo.get("activar", False)):
+            for ruta in CANDIDATOS_SENAL[1:]:
+                contenido = leer_json(ruta)
+                ext = extraer_senal(contenido)
+                if ext:
+                    propuestas.append(
+                        {
+                            "simbolo": ext[0],
+                            "side": ext[1],
+                            "archivo": ruta.name,
+                            "indicadores": buscar_indicadores(contenido),
+                            "fecha_hora": str(disparo.get("fecha_hora", "")).strip(),
+                        }
+                    )
+                    break
+
+    if len(propuestas) < max_ordenes_corrida:
+        faltan = max_ordenes_corrida - len(propuestas)
+        propuestas.extend(escanear_watchlist_alpaca(api_key, api_secret, watchlist, faltan))
+
+    enviadas = 0
+    for prop in propuestas:
+        if enviadas >= max_ordenes_corrida:
+            break
+        simbolo_alpaca = normalizar_simbolo_alpaca(prop["simbolo"])
+        ok = enviar_orden_demo(
+            api_key=api_key,
+            api_secret=api_secret,
+            simbolo_alpaca=simbolo_alpaca,
+            side=prop["side"],
+            monto_usd=monto_usd_env,
+            archivo_usado=prop["archivo"],
+            fecha_hora=prop.get("fecha_hora", ""),
+            indicadores=prop.get("indicadores") or {},
+            estado_previo=estado_previo,
+            ventana_min=ventana_min,
+            modo_estres=modo_estres,
+        )
+        if ok:
+            enviadas += 1
+
+    if enviadas == 0:
+        print("[SenalAlpaca] Sin ordenes enviadas en esta corrida.")
 
 
 if __name__ == "__main__":
