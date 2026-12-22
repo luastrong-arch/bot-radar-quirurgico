@@ -44,6 +44,7 @@ def revisar_liquidez():
           ticker, period="5d", interval="1h", progress=False, auto_adjust=True
       )
       if df is None or df.empty or "Close" not in df:
+        print(f"[Reloj] Sin datos de {ticker}")
         continue
       cierre = df["Close"]
       if hasattr(cierre, "columns"):
@@ -56,8 +57,8 @@ def revisar_liquidez():
           var_pct = ((p_act - p_prev) / p_prev) * 100.0
           if abs(var_pct) >= umbral:
             motivos.append(f"{ticker}_{var_pct:+.2f}%")
-    except Exception:
-      pass
+    except Exception as exc:
+      print(f"[Reloj] Error consultando {ticker}: {exc}")
   return motivos
 
 
@@ -72,12 +73,15 @@ def lanzar_cadena(motivo, tipo_disparo="AUTOMATICO", ventana=None):
   }
   with open(RUTA_DISPARO, "w", encoding="utf-8") as f:
     json.dump(disparo, f, indent=2, ensure_ascii=False)
+  print(f"[Reloj] Disparo guardado: {disparo}")
 
   base_dir = os.path.dirname(os.path.abspath(__file__))
   for script in ("cerebro.py", "quirurgico.py", "analista.py"):
     ruta_script = os.path.join(base_dir, script)
     if os.path.exists(ruta_script):
-      subprocess.run([sys.executable, ruta_script], check=False)
+      res = subprocess.run([sys.executable, ruta_script], check=False)
+      if res.returncode != 0:
+        print(f"[Reloj] Aviso: {script} terminó con código {res.returncode}")
 
 
 def lanzar_backtest():
@@ -108,6 +112,8 @@ if __name__ == "__main__":
         lanzar_cadena(motivo_final, tipo_disparo="AUTOMATICO", ventana=ventana)
       elif liq:
         lanzar_cadena("+".join(liq), tipo_disparo="LIQUIDEZ", ventana=None)
+      else:
+        print(f"[Reloj] Sin ventana ni liquidez ({ahora:%Y-%m-%d %H:%M:%S} MX)")
       time.sleep(INTERVALO_ESPERA_SEG)
   except KeyboardInterrupt:
     sys.exit(0)
