@@ -5,39 +5,39 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 46021.4492,
-      "precio_actual": 45538.9102,
+      "precio_actual": 45353.7109,
       "tamano_norm": 1.0,
-      "duracion_min": 7235,
-      "pnl_flotante": 10.49,
-      "vix_ref": 17.34,
+      "duracion_min": 7261,
+      "pnl_flotante": 14.51,
+      "vix_ref": 17.58,
       "abierta_en": "2026-12-17 08:55:11",
-      "actualizado_en": "2026-12-22 09:44:41"
+      "actualizado_en": "2026-12-22 10:11:00"
     },
     {
       "activo": "SOL-USD",
       "lado": "COMPRA",
       "carril": "ESTRUCTURAL",
       "precio_entrada": 56.61,
-      "precio_actual": 57.56,
+      "precio_actual": 57.35,
       "tamano_norm": 1.0,
-      "duracion_min": 581,
-      "pnl_flotante": 16.78,
-      "vix_ref": 17.34,
+      "duracion_min": 607,
+      "pnl_flotante": 13.07,
+      "vix_ref": 17.58,
       "abierta_en": "2026-12-22 00:01:52",
-      "actualizado_en": "2026-12-22 09:44:41"
+      "actualizado_en": "2026-12-22 10:11:00"
     },
     {
       "activo": "UNG",
       "lado": "VENTA",
       "carril": "ESTRUCTURAL",
       "precio_entrada": 10.375,
-      "precio_actual": 10.43,
+      "precio_actual": 10.4124,
       "tamano_norm": 1.0,
-      "duracion_min": 36,
-      "pnl_flotante": -5.3,
-      "vix_ref": 17.34,
+      "duracion_min": 62,
+      "pnl_flotante": -3.6,
+      "vix_ref": 17.58,
       "abierta_en": "2026-12-22 09:07:36",
-      "actualizado_en": "2026-12-22 09:44:41"
+      "actualizado_en": "2026-12-22 10:11:00"
     }
   ],
   "factores_activo": {
@@ -56,7 +56,7 @@
   },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-22 09:44:39",
-  "ultima_actualizacion": "2026-12-22 09:44:41",
-  "vix_ref": 17.34
+  "ultima_evaluacion_radar": "2026-12-22 10:10:58",
+  "ultima_actualizacion": "2026-12-22 10:11:00",
+  "vix_ref": 17.58
 }

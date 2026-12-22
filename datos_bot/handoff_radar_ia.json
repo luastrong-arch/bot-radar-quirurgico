@@ -1,20 +1,44 @@
 {
-  "fecha_hora": "2026-12-22 09:44:39",
+  "fecha_hora": "2026-12-22 10:10:58",
   "motivo": "PRUEBA_MANUAL",
-  "vix_ref": 17.34,
+  "vix_ref": 17.58,
   "umbrales_rsi": {
     "compra": 38.0,
     "venta": 62.0
   },
-  "resumen_radar": "2 candidato(s) de 6 evaluados | VIX 17.34",
+  "resumen_radar": "4 candidato(s) de 6 evaluados | VIX 17.58",
   "candidatos": [
+    {
+      "activo": "ETH-USD",
+      "lado": "COMPRA",
+      "fecha_hora": "2026-12-22 10:10:58",
+      "precio": 1468.95,
+      "rsi": 37.33,
+      "macd_hist": 1.45901,
+      "macd_prev": 1.47047,
+      "tendencia_macd": "BAJANDO",
+      "factor_activo": 1.0,
+      "motivo_senal": "RSI_BAJO_38.0"
+    },
+    {
+      "activo": "IONQ",
+      "lado": "COMPRA",
+      "fecha_hora": "2026-12-22 10:10:58",
+      "precio": 33.5892,
+      "rsi": 35.45,
+      "macd_hist": -0.40202,
+      "macd_prev": -0.24572,
+      "tendencia_macd": "BAJANDO",
+      "factor_activo": 1.0,
+      "motivo_senal": "RSI_BAJO_38.0"
+    },
     {
       "activo": "UNG",
       "lado": "VENTA",
-      "fecha_hora": "2026-12-22 09:44:39",
-      "precio": 10.4301,
-      "rsi": 71.61,
-      "macd_hist": 0.04935,
+      "fecha_hora": "2026-12-22 10:10:58",
+      "precio": 10.4124,
+      "rsi": 70.61,
+      "macd_hist": 0.04822,
       "macd_prev": 0.03953,
       "tendencia_macd": "SUBIENDO",
       "factor_activo": 1.0,
@@ -23,11 +47,11 @@
     {
       "activo": "SMH",
       "lado": "COMPRA",
-      "fecha_hora": "2026-12-22 09:44:39",
-      "precio": 441.2617,
-      "rsi": 28.94,
-      "macd_hist": -3.78044,
-      "macd_prev": -2.97115,
+      "fecha_hora": "2026-12-22 10:10:58",
+      "precio": 440.7,
+      "rsi": 28.62,
+      "macd_hist": -3.81634,
+      "macd_prev": -2.97121,
       "tendencia_macd": "BAJANDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_BAJO_38.0"
