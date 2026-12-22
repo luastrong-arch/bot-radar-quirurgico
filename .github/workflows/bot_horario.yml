@@ -2,15 +2,15 @@ name: Bot Radar Quirurgico
 
 on:
   schedule:
-    # Aperturas y ventanas en UTC (CST Mexico = UTC-6)
-    # Londres (02:00-02:15 MX -> 08:00-08:15 UTC, lun-vie)
-    - cron: "0,5,10,15 8 * * 1-5"
-    # Tokio (06:00-06:15 MX -> 12:00-12:15 UTC, lun-vie)
-    - cron: "0,5,10,15 12 * * 1-5"
-    # Pre-apertura NY (07:30-07:45 MX -> 13:30-13:45 UTC, lun-vie)
-    - cron: "30,35,40,45 13 * * 1-5"
-    # Apertura NY (08:30-08:45 MX -> 14:30-14:45 UTC, lun-vie)
-    - cron: "30,35,40,45 14 * * 1-5"
+    # Aperturas y ventanas en UTC (CST Mexico = UTC-6) - 7 dias
+    # Londres (02:00-02:15 MX -> 08:00-08:15 UTC)
+    - cron: "0,5,10,15 8 * * *"
+    # Tokio (06:00-06:15 MX -> 12:00-12:15 UTC)
+    - cron: "0,5,10,15 12 * * *"
+    # Pre-apertura NY (07:30-07:45 MX -> 13:30-13:45 UTC)
+    - cron: "30,35,40,45 13 * * *"
+    # Apertura NY (08:30-08:45 MX -> 14:30-14:45 UTC)
+    - cron: "30,35,40,45 14 * * *"
     # Revisiones diarias (18:00 y 23:00 MX -> 00:00 y 05:00 UTC)
     - cron: "0 0 * * *"
     - cron: "0 5 * * *"
@@ -51,6 +51,9 @@ jobs:
           ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
           OPERAR_SENALES_DEMO: "true"
           MODO_ESTRES_DEMO: "true"
+          USAR_ORDENES_LIMIT: "true"
+          DESCUENTO_LIMIT_PCT: "0.6"
+          MAX_EDAD_ORDEN_MIN: "720"
           MONTO_PRUEBA_USD: "10"
           MAX_POSICIONES_ABIERTAS: "8"
           MAX_ORDENES_POR_CORRIDA: "2"
@@ -63,7 +66,7 @@ jobs:
         run: |
           git config user.name "bot-automatizado"
           git config user.email "bot@users.noreply.github.com"
-          git add -A
+          git add datos_bot/
           if ! git diff --staged --quiet; then
             git commit -m "Actualizacion automatica del bot"
             git pull --rebase --autostash origin main
