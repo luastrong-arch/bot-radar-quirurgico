@@ -8,11 +8,11 @@ import pytz
 import yfinance as yf
 
 ZONA_MX = pytz.timezone("America/Mexico_City")
-CARPETA_DATOS = "./datos_bot"
-os.makedirs(CARPETA_DATOS, exist_ok=True)
+CARPETA_LAB = "./datos_backtest"
+os.makedirs(CARPETA_LAB, exist_ok=True)
 
-RUTA_SALIDA = os.path.join(CARPETA_DATOS, "senal_cuantitativa.json")
-RUTA_RESUMEN_LAB = os.path.join(CARPETA_DATOS, "resumen_lab_cuantitativo.json")
+RUTA_SALIDA = os.path.join(CARPETA_LAB, "senal_cuantitativa_lab.json")
+RUTA_RESUMEN_LAB = os.path.join(CARPETA_LAB, "resumen_lab_cuantitativo.json")
 
 UNIVERSO = ["SOL-USD", "BTC-USD", "ETH-USD", "IONQ", "UNG", "SMH"]
 PERIODO = "6mo"
