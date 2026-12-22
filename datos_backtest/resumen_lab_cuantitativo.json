@@ -1,10 +1,53 @@
 {
-  "generado_en": "2026-12-22 10:41:37",
+  "generado_en": "2026-12-22 11:03:28",
   "horizonte_velas": 4,
   "umbral_ret_obj": 0.008,
   "pybroker": {
     "pybroker_instalado": false,
     "nota": "Instala pybroker en el entorno offline para validación walk-forward."
   },
-  "activos_evaluados": {}
+  "activos_evaluados": {
+    "SOL-USD": {
+      "motor": "LIGHTGBM",
+      "val_acc_pct": 74.2,
+      "prob_compra": 0.1403,
+      "precio_ref": 57.33,
+      "rsi_14": 41.19
+    },
+    "BTC-USD": {
+      "motor": "LIGHTGBM",
+      "val_acc_pct": 79.34,
+      "prob_compra": 0.2544,
+      "precio_ref": 45272.0391,
+      "rsi_14": 42.34
+    },
+    "ETH-USD": {
+      "motor": "LIGHTGBM",
+      "val_acc_pct": 76.26,
+      "prob_compra": 0.1517,
+      "precio_ref": 1467.6,
+      "rsi_14": 34.97
+    },
+    "IONQ": {
+      "motor": "LIGHTGBM",
+      "val_acc_pct": 54.55,
+      "prob_compra": 0.3965,
+      "precio_ref": 32.98,
+      "rsi_14": 26.74
+    },
+    "UNG": {
+      "motor": "LIGHTGBM",
+      "val_acc_pct": 61.36,
+      "prob_compra": 0.1492,
+      "precio_ref": 10.36,
+      "rsi_14": 64.02
+    },
+    "SMH": {
+      "motor": "LIGHTGBM",
+      "val_acc_pct": 65.34,
+      "prob_compra": 0.1236,
+      "precio_ref": 439.1,
+      "rsi_14": 18.31
+    }
+  }
 }

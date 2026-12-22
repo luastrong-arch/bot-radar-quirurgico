@@ -1,9 +1,72 @@
 {
-  "activa": false,
-  "generado_en": "2026-12-22 10:41:37",
-  "vigencia_hasta": "2026-12-22 16:41:37",
+  "activa": true,
+  "generado_en": "2026-12-22 11:03:28",
+  "vigencia_hasta": "2026-12-22 17:03:28",
   "umbral_confianza": 0.55,
   "comision_ref_pct": 0.1,
-  "senal_principal": null,
-  "candidatos": []
+  "senal_principal": {
+    "activo": "SMH",
+    "lado": "VENTA",
+    "confianza": 0.8764,
+    "precio_ref": 439.1,
+    "rsi_14": 18.31,
+    "motor": "LIGHTGBM",
+    "val_acc_pct": 65.34
+  },
+  "candidatos": [
+    {
+      "activo": "SMH",
+      "lado": "VENTA",
+      "confianza": 0.8764,
+      "precio_ref": 439.1,
+      "rsi_14": 18.31,
+      "motor": "LIGHTGBM",
+      "val_acc_pct": 65.34
+    },
+    {
+      "activo": "SOL-USD",
+      "lado": "VENTA",
+      "confianza": 0.8597,
+      "precio_ref": 57.33,
+      "rsi_14": 41.19,
+      "motor": "LIGHTGBM",
+      "val_acc_pct": 74.2
+    },
+    {
+      "activo": "UNG",
+      "lado": "VENTA",
+      "confianza": 0.8508,
+      "precio_ref": 10.36,
+      "rsi_14": 64.02,
+      "motor": "LIGHTGBM",
+      "val_acc_pct": 61.36
+    },
+    {
+      "activo": "ETH-USD",
+      "lado": "VENTA",
+      "confianza": 0.8483,
+      "precio_ref": 1467.6,
+      "rsi_14": 34.97,
+      "motor": "LIGHTGBM",
+      "val_acc_pct": 76.26
+    },
+    {
+      "activo": "BTC-USD",
+      "lado": "VENTA",
+      "confianza": 0.7456,
+      "precio_ref": 45272.0391,
+      "rsi_14": 42.34,
+      "motor": "LIGHTGBM",
+      "val_acc_pct": 79.34
+    },
+    {
+      "activo": "IONQ",
+      "lado": "VENTA",
+      "confianza": 0.6035,
+      "precio_ref": 32.98,
+      "rsi_14": 26.74,
+      "motor": "LIGHTGBM",
+      "val_acc_pct": 54.55
+    }
+  ]
 }
