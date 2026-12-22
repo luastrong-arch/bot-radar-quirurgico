@@ -16,6 +16,10 @@ on:
     - cron: "0 5 * * *"
   workflow_dispatch:
 
+concurrency:
+  group: bot-radar-quirurgico-main
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -25,6 +29,8 @@ jobs:
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Configurar Python
         uses: actions/setup-python@v5
@@ -44,7 +50,13 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
           OPERAR_SENALES_DEMO: "true"
+          MODO_ESTRES_DEMO: "true"
           MONTO_PRUEBA_USD: "10"
+          MAX_POSICIONES_ABIERTAS: "8"
+          MAX_ORDENES_POR_CORRIDA: "2"
+          VENTANA_MINUTOS: "30"
+          CONFIANZA_MIN_CUANTITATIVA: "0.55"
+          WATCHLIST_ALPACA: "BTC/USD,ETH/USD,SOL/USD,AVAX/USD,LINK/USD,DOGE/USD,SPY,QQQ,NVDA,AMD"
         run: python ejecutar_senal_alpaca.py
 
       - name: Guardar diario y archivos JSON actualizados
@@ -52,6 +64,10 @@ jobs:
           git config user.name "bot-automatizado"
           git config user.email "bot@users.noreply.github.com"
           git add -A
-          git diff --staged --quiet || git commit -m "Actualizacion automatica del bot"
-          git pull --rebase origin main
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "Actualizacion automatica del bot"
+            git pull --rebase --autostash origin main
+            git push
+          else
+            echo "Sin cambios en archivos para commit."
+          fi
