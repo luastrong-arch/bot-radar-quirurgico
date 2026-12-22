@@ -1,22 +1,23 @@
 === REPORTE ANALISTA DE RESULTADOS (SIMULADO) ===
-Fecha/Hora MX: 2026-12-21 15:46:48
-Trades cerrados: 6 | Win rate: 66.7%
-PnL neto total: +110.56 MXN | Promedio: +18.43 MXN
-Posiciones abiertas: 3 | Flotante total: +75.04 MXN
+Fecha/Hora MX: 2026-12-22 00:01:53
+Trades cerrados: 7 | Win rate: 71.4%
+PnL neto total: +165.01 MXN | Promedio: +23.57 MXN
+Posiciones abiertas: 3 | Flotante total: +37.43 MXN
 
 --- Por mes ---
-- 2026-12: 6 trades | Total +110.56 MXN | Prom +18.43 MXN | WR 66.7%
+- 2026-12: 7 trades | Total +165.01 MXN | Prom +23.57 MXN | WR 71.4%
 
 --- Por semana ---
 - 2026-12-S3: 6 trades | Total +110.56 MXN | Prom +18.43 MXN | WR 66.7%
+- 2026-12-S4: 1 trades | Total +54.45 MXN | Prom +54.45 MXN | WR 100.0%
 
 --- Por activo ---
 - BTC-USD: 1 trades | Total +57.24 MXN | Prom +57.24 MXN | WR 100.0%
 - ETH-USD: 3 trades | Total +53.23 MXN | Prom +17.74 MXN | WR 66.7%
-- SOL-USD: 2 trades | Total +0.09 MXN | Prom +0.05 MXN | WR 50.0%
+- SOL-USD: 3 trades | Total +54.54 MXN | Prom +18.18 MXN | WR 66.7%
 
 --- Recomendaciones (ajuste manual guiado) ---
-[MANTENER] MUESTRA: Hay 6 cierre(s) registrados. Espera al menos 10-15 cierres antes de cambiar umbrales o topes; aplica solo 1 ajuste manual a la vez.
+[MANTENER] MUESTRA: Hay 7 cierre(s) registrados. Espera al menos 10-15 cierres antes de cambiar umbrales o topes; aplica solo 1 ajuste manual a la vez.
 [REFORZAR] SEGMENTO_FUERTE: Mejor rendimiento en BTC-USD (+57.24 MXN) y carril ESTRUCTURAL en horario 08:00. Úsalo como referencia en tu revisión semanal/mensual.
 [VIGILAR] MOTIVO_SALIDA: Salida con mayor impacto negativo: STOP_LOSS_AUTO_PRUEBA_MANUAL (-129.92 MXN en 2 cierre(s)).
-[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de +75.04 MXN.
+[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de +37.43 MXN.
