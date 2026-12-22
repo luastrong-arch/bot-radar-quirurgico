@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "generado_en_utc": "2026-12-22T14:30:00Z",
+  "fuente": "lab-cuantitativo-radar",
+  "mercado": "crypto",
+  "activar": true,
+  "fecha_hora": "2026-12-22_1430_UTC",
+  "simbolo": "SOL/USD",
+  "lado": "buy",
+  "confianza": 0.64,
+  "regimen": "tendencia_alcista",
+  "riesgo_sugerido": {
+    "tp_pct": 6.5,
+    "sl_pct": 3.0,
+    "monto_usd_max": 10.0
+  },
+  "auditoria": {
+    "modelo": "lightgbm_v1",
+    "validacion": "walk_forward_ok",
+    "nota": "Sin operar si hay rechazo de broker o desfase de posiciones"
+  }
+}
