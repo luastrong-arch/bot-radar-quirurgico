@@ -37,6 +37,15 @@ def calcular_macd(serie, rapida=12, lenta=26, senal=9):
   return macd - linea_senal
 
 
+def _a_float(valor, defecto):
+  if valor is None or isinstance(valor, bool):
+    return defecto
+  try:
+    return float(valor)
+  except Exception:
+    return defecto
+
+
 def cargar_estado():
   base = {
       "abiertas": [],
@@ -50,14 +59,18 @@ def cargar_estado():
         data = json.load(f)
       if isinstance(data, dict):
         base.update(data)
-        base.setdefault("abiertas", [])
-        base.setdefault("factores_activo", {})
-        if base.get("umbral_rsi_compra") is None:
-          base["umbral_rsi_compra"] = UMBRAL_RSI_COMPRA_DEF
-        if base.get("umbral_rsi_venta") is None:
-          base["umbral_rsi_venta"] = UMBRAL_RSI_VENTA_DEF
-    except Exception:
-      pass
+        if not isinstance(base.get("abiertas"), list):
+          base["abiertas"] = []
+        if not isinstance(base.get("factores_activo"), dict):
+          base["factores_activo"] = {}
+        base["umbral_rsi_compra"] = _a_float(
+            base.get("umbral_rsi_compra"), UMBRAL_RSI_COMPRA_DEF
+        )
+        base["umbral_rsi_venta"] = _a_float(
+            base.get("umbral_rsi_venta"), UMBRAL_RSI_VENTA_DEF
+        )
+    except Exception as exc:
+      print(f"[Cerebro] Aviso leyendo estado_bot.json: {exc}")
   return base
 
 
@@ -66,7 +79,8 @@ def actualizar_factores(estado):
     return
   try:
     df = pd.read_csv(RUTA_DIARIO)
-  except Exception:
+  except Exception as exc:
+    print(f"[Cerebro] Aviso leyendo diario_ia_trades.csv: {exc}")
     return
   if df.empty or "activo" not in df.columns or "pnl_neto_mxn" not in df.columns:
     return
@@ -103,17 +117,22 @@ if __name__ == "__main__":
         d = json.load(f)
       if isinstance(d, dict):
         if not d.get("activar", True):
+          print("[Cerebro] Disparo desactivado; saliendo.")
           raise SystemExit(0)
-        motivo = d.get("motivo", "DIRECTO")
+        motivo = str(d.get("motivo", "DIRECTO"))
     except SystemExit:
       raise
-    except Exception:
-      pass
+    except Exception as exc:
+      print(f"[Cerebro] Aviso leyendo disparo_actual.json: {exc}")
 
   estado = cargar_estado()
   actualizar_factores(estado)
-  umbral_compra = float(estado.get("umbral_rsi_compra", UMBRAL_RSI_COMPRA_DEF))
-  umbral_venta = float(estado.get("umbral_rsi_venta", UMBRAL_RSI_VENTA_DEF))
+  umbral_compra = _a_float(
+      estado.get("umbral_rsi_compra"), UMBRAL_RSI_COMPRA_DEF
+  )
+  umbral_venta = _a_float(
+      estado.get("umbral_rsi_venta"), UMBRAL_RSI_VENTA_DEF
+  )
   factores = estado.get("factores_activo", {})
 
   vix_val = 18.0
@@ -128,8 +147,8 @@ if __name__ == "__main__":
       c_vix = c_vix.dropna()
       if not c_vix.empty:
         vix_val = round(float(c_vix.iloc[-1]), 2)
-  except Exception:
-    pass
+  except Exception as exc:
+    print(f"[Cerebro] Aviso consultando ^VIX: {exc}")
 
   candidatos = []
   evaluados = 0
@@ -139,6 +158,7 @@ if __name__ == "__main__":
           ticker, period="1mo", interval="1h", progress=False, auto_adjust=True
       )
       if data is None or data.empty or "Close" not in data:
+        print(f"[Cerebro] Sin datos para {ticker}")
         continue
       cierre = data["Close"]
       if hasattr(cierre, "columns"):
@@ -158,7 +178,7 @@ if __name__ == "__main__":
         continue
 
       tendencia_macd = "SUBIENDO" if h_act >= h_prev else "BAJANDO"
-      factor_act = float(factores.get(ticker, 1.0))
+      factor_act = _a_float(factores.get(ticker), 1.0)
 
       if rsi <= umbral_compra:
         candidatos.append({
@@ -186,8 +206,8 @@ if __name__ == "__main__":
             "factor_activo": factor_act,
             "motivo_senal": f"RSI_ALTO_{umbral_venta:.1f}",
         })
-    except Exception:
-      pass
+    except Exception as exc:
+      print(f"[Cerebro] Error evaluando {ticker}: {exc}")
 
   estado["ultima_evaluacion_radar"] = ahora_str
   with open(RUTA_ESTADO, "w", encoding="utf-8") as f:
