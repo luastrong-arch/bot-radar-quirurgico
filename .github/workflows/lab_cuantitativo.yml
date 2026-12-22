@@ -15,6 +15,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
+      - run: pip install lightgbm scikit-learn
       - run: python lab_cuantitativo.py
       - run: |
           git config user.name "bot-automatizado"
