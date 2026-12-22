@@ -88,6 +88,19 @@ def a_float(valor):
         return None
 
 
+def parsear_iso_utc(texto: str):
+    if not texto:
+        return None
+    try:
+        limpio = texto.replace("Z", "+00:00")
+        dt = datetime.fromisoformat(limpio)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except Exception:
+        return None
+
+
 def extraer_senal(data):
     if isinstance(data, dict):
         simbolo = data.get("simbolo") or data.get("symbol") or data.get("activo") or data.get("par")
@@ -201,6 +214,56 @@ def obtener_posiciones_alpaca(api_key: str, api_secret: str):
         return []
 
 
+def limpiar_ordenes_limit_vencidas(api_key: str, api_secret: str, operar_demo: bool, max_edad_min: int):
+    """Cancela ordenes limit abiertas de dias UTC anteriores o que superen max_edad_min."""
+    if not operar_demo:
+        return
+    try:
+        ordenes = peticion_alpaca("GET", f"{ORDERS_URL}?status=open&limit=200", api_key, api_secret)
+    except Exception as e:
+        print(f"[LimpiezaLimit] Error consultando ordenes abiertas: {e}")
+        return
+
+    if not isinstance(ordenes, list) or not ordenes:
+        return
+
+    ahora_utc = datetime.now(timezone.utc)
+    hoy_utc = ahora_utc.date()
+    canceladas = 0
+
+    for orden in ordenes:
+        if not isinstance(orden, dict):
+            continue
+        tipo = str(orden.get("type", "")).lower()
+        if tipo != "limit":
+            continue
+
+        order_id = str(orden.get("id", "")).strip()
+        simbolo = str(orden.get("symbol", "")).strip()
+        created_dt = parsear_iso_utc(str(orden.get("created_at", "")))
+
+        motivo = None
+        if created_dt is not None:
+            edad_min = (ahora_utc - created_dt).total_seconds() / 60.0
+            if created_dt.date() != hoy_utc:
+                motivo = f"dia_anterior ({created_dt.date()} != {hoy_utc})"
+            elif edad_min >= max_edad_min:
+                motivo = f"edad_{int(edad_min)}m>={max_edad_min}m"
+
+        if not motivo or not order_id:
+            continue
+
+        try:
+            peticion_alpaca("DELETE", f"{ORDERS_URL}/{order_id}", api_key, api_secret)
+            canceladas += 1
+            print(f"[LimpiezaLimit] Cancelada {simbolo} ({order_id}) por {motivo}")
+        except Exception as e:
+            print(f"[LimpiezaLimit] Error cancelando {simbolo} ({order_id}): {e}")
+
+    if canceladas:
+        print(f"[LimpiezaLimit] Total canceladas al inicio de jornada/corrida: {canceladas}")
+
+
 def revisar_y_cerrar_posiciones(api_key: str, api_secret: str, operar_demo: bool, abiertas: list):
     posiciones_meta = leer_json(POSICIONES_PATH, {})
     if not isinstance(posiciones_meta, dict) or not posiciones_meta:
@@ -257,7 +320,7 @@ def revisar_y_cerrar_posiciones(api_key: str, api_secret: str, operar_demo: bool
 
 
 def escanear_watchlist_alpaca(api_key: str, api_secret: str, watchlist: list, max_senales: int):
-    """Busca activos con variacion reciente en barras de 1h para proponer compras en demo."""
+    """Busca activos con variacion reciente en barras de 1h para proponer entradas en demo."""
     start_iso = (datetime.now(timezone.utc) - timedelta(hours=8)).strftime("%Y-%m-%dT%H:%M:%SZ")
     candidatos = []
 
@@ -303,6 +366,25 @@ def escanear_watchlist_alpaca(api_key: str, api_secret: str, watchlist: list, ma
     return propuestas
 
 
+def calcular_limit_price(side: str, precio_ref: float, descuento_pct: float) -> float:
+    margen = clamp(descuento_pct, 0.1, 5.0) / 100.0
+    if side == "buy":
+        raw = precio_ref * (1.0 - margen)
+    else:
+        raw = precio_ref * (1.0 + margen)
+    if raw >= 100:
+        return round(raw, 2)
+    if raw >= 1:
+        return round(raw, 4)
+    return round(raw, 6)
+
+
+def formatear_qty(qty: float, es_cripto: bool) -> str:
+    if es_cripto:
+        return f"{max(qty, 0.0001):.4f}".rstrip("0").rstrip(".") or "0.0001"
+    return f"{max(qty, 0.01):.2f}"
+
+
 def enviar_orden_demo(
     api_key: str,
     api_secret: str,
@@ -315,8 +397,11 @@ def enviar_orden_demo(
     estado_previo: dict,
     ventana_min: int,
     modo_estres: bool,
+    usar_limit: bool,
+    descuento_limit_pct: float,
 ):
-    clave_ventana = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H") + f"_{datetime.now(timezone.utc).minute // max(1, ventana_min)}"
+    ahora_utc = datetime.now(timezone.utc)
+    clave_ventana = ahora_utc.strftime("%Y-%m-%d_%H") + f"_{ahora_utc.minute // max(1, ventana_min)}"
     firma = f"{simbolo_alpaca}:{side}:{clave_ventana}"
     historial_firmas = estado_previo.get("firmas_recientes")
     if not isinstance(historial_firmas, list):
@@ -331,23 +416,39 @@ def enviar_orden_demo(
         print(f"[SenalAlpaca] Bloqueado en fin de semana para accion/ETF: {simbolo_alpaca}")
         return False
 
-    payload = {
-        "symbol": simbolo_alpaca,
-        "notional": monto_usd,
-        "side": side,
-        "type": "market",
-        "time_in_force": "gtc" if es_cripto else "day",
-    }
+    monto_num = a_float(monto_usd) or 10.0
+    precio_ref = a_float((indicadores or {}).get("precio"))
+    tif = "gtc" if es_cripto else "day"
+
+    if usar_limit and precio_ref and precio_ref > 0:
+        limit_price = calcular_limit_price(side, precio_ref, descuento_limit_pct)
+        qty_str = formatear_qty(monto_num / limit_price, es_cripto)
+        payload = {
+            "symbol": simbolo_alpaca,
+            "qty": qty_str,
+            "side": side,
+            "type": "limit",
+            "limit_price": str(limit_price),
+            "time_in_force": tif,
+        }
+    else:
+        payload = {
+            "symbol": simbolo_alpaca,
+            "notional": str(monto_num),
+            "side": side,
+            "type": "market",
+            "time_in_force": tif,
+        }
 
     try:
         cuerpo = peticion_alpaca("POST", ORDERS_URL, api_key, api_secret, payload)
-        precio_entrada = a_float(cuerpo.get("filled_avg_price")) or indicadores.get("precio") or 0.0
+        precio_entrada = a_float(cuerpo.get("filled_avg_price")) or a_float(payload.get("limit_price")) or precio_ref or 0.0
         tp_pct, sl_pct, tp_precio, sl_precio = calcular_tp_sl_dinamico(
             side, precio_entrada if precio_entrada > 0 else 1.0, indicadores
         )
         print(
-            f"[SenalAlpaca] Orden enviada en PAPER TRADING desde {archivo_usado}: "
-            f"{side.upper()} ${monto_usd} en {simbolo_alpaca} | TP={tp_pct}% | SL={sl_pct}%"
+            f"[SenalAlpaca] Orden {payload['type'].upper()} ({payload['time_in_force']}) enviada en PAPER TRADING "
+            f"desde {archivo_usado}: {side.upper()} {simbolo_alpaca} | TP={tp_pct}% | SL={sl_pct}%"
         )
 
         historial_firmas = (historial_firmas + [firma])[-80:]
@@ -367,7 +468,7 @@ def enviar_orden_demo(
         posiciones_meta = leer_json(POSICIONES_PATH, {})
         if not isinstance(posiciones_meta, dict):
             posiciones_meta = {}
-        if precio_entrada > 0:
+        if precio_entrada > 0 and str(cuerpo.get("status", "")).lower() == "filled":
             posiciones_meta[simbolo_alpaca] = {
                 "simbolo_alpaca": simbolo_alpaca,
                 "side": side,
@@ -384,7 +485,8 @@ def enviar_orden_demo(
             guardar_json(POSICIONES_PATH, posiciones_meta)
         return True
     except urllib.error.HTTPError as e:
-        print(f"[SenalAlpaca] Error HTTP {e.code} en {simbolo_alpaca}: {e.read().decode('utf-8', errors='replace')}")
+        detalle = e.read().decode("utf-8", errors="replace")
+        print(f"[SenalAlpaca] Error HTTP {e.code} en {simbolo_alpaca}: {detalle}")
         return False
     except Exception as e:
         print(f"[SenalAlpaca] Error de conexion en {simbolo_alpaca}: {e}")
@@ -394,8 +496,11 @@ def enviar_orden_demo(
 def main():
     operar_demo = os.getenv("OPERAR_SENALES_DEMO", "false").strip().lower() == "true"
     modo_estres = os.getenv("MODO_ESTRES_DEMO", "false").strip().lower() == "true"
+    usar_limit = os.getenv("USAR_ORDENES_LIMIT", "true").strip().lower() == "true"
+    descuento_limit_pct = a_float(os.getenv("DESCUENTO_LIMIT_PCT", "0.6")) or 0.6
+    max_edad_orden_min = int(a_float(os.getenv("MAX_EDAD_ORDEN_MIN", "720")) or 720)
     monto_usd_env = os.getenv("MONTO_PRUEBA_USD", "10").strip()
-    max_posiciones = int(a_float(os.getenv("MAX_POSICIONES_ABIERTAS", "6")) or 6)
+    max_posiciones = int(a_float(os.getenv("MAX_POSICIONES_ABIERTAS", "8")) or 8)
     max_ordenes_corrida = int(a_float(os.getenv("MAX_ORDENES_POR_CORRIDA", "2")) or 2)
     ventana_min = int(a_float(os.getenv("VENTANA_MINUTOS", "30")) or 30)
     confianza_min = a_float(os.getenv("CONFIANZA_MIN_CUANTITATIVA", "0.55")) or 0.55
@@ -409,6 +514,7 @@ def main():
         print("[SenalAlpaca] Faltan ALPACA_API_KEY o ALPACA_API_SECRET.")
         raise SystemExit(1)
 
+    limpiar_ordenes_limit_vencidas(api_key, api_secret, operar_demo, max_edad_orden_min)
     abiertas = obtener_posiciones_alpaca(api_key, api_secret)
     revisar_y_cerrar_posiciones(api_key, api_secret, operar_demo, abiertas)
 
@@ -463,6 +569,7 @@ def main():
         propuestas.extend(escanear_watchlist_alpaca(api_key, api_secret, watchlist, faltan))
 
     enviadas = 0
+    errores = 0
     for prop in propuestas:
         if enviadas >= max_ordenes_corrida:
             break
@@ -479,12 +586,15 @@ def main():
             estado_previo=estado_previo,
             ventana_min=ventana_min,
             modo_estres=modo_estres,
+            usar_limit=usar_limit,
+            descuento_limit_pct=descuento_limit_pct,
         )
         if ok:
             enviadas += 1
+        else:
+            errores += 1
 
-    if enviadas == 0:
-        print("[SenalAlpaca] Sin ordenes enviadas en esta corrida.")
+    print(f"[ResumenAlpaca] enviadas={enviadas} errores={errores} abiertas={len(abiertas)}")
 
 
 if __name__ == "__main__":
