@@ -57,12 +57,14 @@ def descargar_series():
           auto_adjust=True,
       )
       if df is None or df.empty or "Close" not in df:
+        print(f"[Backtest] Sin datos para {act}")
         continue
       cierre = df["Close"]
       if hasattr(cierre, "columns"):
         cierre = cierre.iloc[:, 0]
       cierre = cierre.dropna()
       if len(cierre) < 40:
+        print(f"[Backtest] Serie corta para {act} ({len(cierre)} velas)")
         continue
 
       idx = pd.to_datetime(cierre.index)
@@ -74,14 +76,18 @@ def descargar_series():
       rsi_s = calcular_rsi(cierre, 14)
       macd_s = calcular_macd(cierre)
 
-      series[act] = pd.DataFrame({
+      df_act = pd.DataFrame({
           "fecha_mx": idx,
           "precio": cierre.astype(float).values,
           "rsi": rsi_s.astype(float).values,
           "macd_hist": macd_s.astype(float).values,
-      }).reset_index(drop=True)
-    except Exception:
-      pass
+      })
+      df_act = df_act.drop_duplicates(subset=["fecha_mx"], keep="last").reset_index(
+          drop=True
+      )
+      series[act] = df_act
+    except Exception as exc:
+      print(f"[Backtest] Error descargando {act}: {exc}")
   return series
 
 
@@ -91,12 +97,10 @@ def ejecutar_backtest():
     print("[Backtest] No se pudieron descargar series históricas.")
     return
 
-  # Unir todos los timestamps disponibles ordenados
   todos_ts = sorted({
       ts for df_act in series.values() for ts in df_act["fecha_mx"].tolist()
   })
 
-  # Indexar por timestamp para acceso rápido sin mirar futuro
   mapas = {}
   for act, df_act in series.items():
     df_tmp = df_act.copy()
@@ -125,6 +129,8 @@ def ejecutar_backtest():
         continue
 
       fila = df_act.loc[ts]
+      if isinstance(fila, pd.DataFrame):
+        fila = fila.iloc[-1]
       p_act = float(fila["precio"])
       p_ent = float(pos["precio_entrada"])
       if p_ent <= 0 or np.isnan(p_act):
@@ -137,7 +143,10 @@ def ejecutar_backtest():
         var_rel = -var_rel
 
       pnl_bruto = BASE_MXN * float(pos["tamano_norm"]) * var_rel
-      costo_mxn = BASE_MXN * float(pos["tamano_norm"]) * (COMISION_PCT / 100.0)
+      # Ida y vuelta aproximada
+      costo_mxn = (
+          BASE_MXN * float(pos["tamano_norm"]) * ((2.0 * COMISION_PCT) / 100.0)
+      )
       pnl_neto = round(pnl_bruto - costo_mxn, 2)
 
       if pnl_neto >= TAKE_PROFIT_MXN or pnl_neto <= STOP_LOSS_MXN:
@@ -188,6 +197,8 @@ def ejecutar_backtest():
         continue
 
       fila = df_act.loc[ts]
+      if isinstance(fila, pd.DataFrame):
+        fila = fila.iloc[-1]
       rsi_val = float(fila["rsi"])
       precio_val = float(fila["precio"])
       if np.isnan(rsi_val) or np.isnan(precio_val) or precio_val <= 0:
