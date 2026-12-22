@@ -1,0 +1,10 @@
+{
+  "generado_en": "2026-12-22 10:41:37",
+  "horizonte_velas": 4,
+  "umbral_ret_obj": 0.008,
+  "pybroker": {
+    "pybroker_instalado": false,
+    "nota": "Instala pybroker en el entorno offline para validación walk-forward."
+  },
+  "activos_evaluados": {}
+}
