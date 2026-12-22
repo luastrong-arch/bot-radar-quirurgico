@@ -43,11 +43,14 @@ COOLDOWN_MIN_TRAS_PERDIDA = 120
 
 def cargar_diario():
   if os.path.exists(RUTA_DIARIO):
-    df = pd.read_csv(RUTA_DIARIO)
-    for c in COLUMNAS:
-      if c not in df.columns:
-        df[c] = None
-    return df[COLUMNAS]
+    try:
+      df = pd.read_csv(RUTA_DIARIO)
+      for c in COLUMNAS:
+        if c not in df.columns:
+          df[c] = None
+      return df[COLUMNAS]
+    except Exception as exc:
+      print(f"[Quirúrgico] Aviso leyendo diario_ia_trades.csv: {exc}")
   return pd.DataFrame(columns=COLUMNAS)
 
 
@@ -64,14 +67,16 @@ def cargar_estado():
         data = json.load(f)
       if isinstance(data, dict):
         base.update(data)
-        base.setdefault("abiertas", [])
-        base.setdefault("factores_activo", {})
-        base.setdefault("cooldowns", {})
-        base.setdefault(
-            "kill_switch", {"activo": False, "fecha": None, "motivo": None}
-        )
-    except Exception:
-      pass
+        if not isinstance(base.get("abiertas"), list):
+          base["abiertas"] = []
+        if not isinstance(base.get("factores_activo"), dict):
+          base["factores_activo"] = {}
+        if not isinstance(base.get("cooldowns"), dict):
+          base["cooldowns"] = {}
+        if not isinstance(base.get("kill_switch"), dict):
+          base["kill_switch"] = {"activo": False, "fecha": None, "motivo": None}
+    except Exception as exc:
+      print(f"[Quirúrgico] Aviso leyendo estado_bot.json: {exc}")
   return base
 
 
@@ -121,8 +126,8 @@ def precio_actual(ticker):
     if not cierre.empty:
       val = float(cierre.iloc[-1])
       return val if val > 0 else None
-  except Exception:
-    pass
+  except Exception as exc:
+    print(f"[Quirúrgico] Aviso precio {ticker}: {exc}")
   return None
 
 
@@ -145,19 +150,24 @@ if __name__ == "__main__":
   if os.path.exists(RUTA_RADAR):
     try:
       with open(RUTA_RADAR, "r", encoding="utf-8") as f:
-        radar = json.load(f)
-    except Exception:
-      pass
+        data_radar = json.load(f)
+      if isinstance(data_radar, dict):
+        radar.update(data_radar)
+    except Exception as exc:
+      print(f"[Quirúrgico] Aviso leyendo handoff_radar_ia.json: {exc}")
 
   vix_ref = radar.get("vix_ref", 18.0)
   motivo = radar.get("motivo", "DIRECTO")
 
   # 1) Revisar SL y TP automáticos en posiciones abiertas
   restantes = []
+  nuevos_cierres = []
   for pos in estado.get("abiertas", []):
+    if not isinstance(pos, dict) or not pos.get("activo"):
+      continue
     p_act = precio_actual(pos["activo"])
     p_ent = pos.get("precio_entrada")
-    tam_pos = float(pos.get("tamano_norm", 1.0))
+    tam_pos = float(pos.get("tamano_norm", 1.0) or 1.0)
 
     if p_act is not None and p_ent and float(p_ent) > 0:
       ref_prev = parsear_hora_mx(
@@ -168,7 +178,7 @@ if __name__ == "__main__":
           if ref_prev
           else 5
       )
-      pos["duracion_min"] = int(pos.get("duracion_min", 0)) + delta_min
+      pos["duracion_min"] = int(pos.get("duracion_min", 0) or 0) + delta_min
       pos["precio_actual"] = round(float(p_act), 4)
       pos["vix_ref"] = vix_ref
       pos["actualizado_en"] = ahora_str
@@ -192,7 +202,7 @@ if __name__ == "__main__":
             f"entrada {p_ent} -> salida {round(float(p_act), 4)} | "
             f"PnL {pnl:+.2f} MXN | disparo {motivo}"
         )
-        nueva = {
+        nuevos_cierres.append({
             "fecha_hora": ahora_str,
             "tipo": "SIMULADO",
             "activo": pos["activo"],
@@ -207,13 +217,16 @@ if __name__ == "__main__":
             "pnl_neto_mxn": pnl,
             "motivo_salida": f"{salida}_{motivo}",
             "resumen_cierre": resumen,
-        }
-        df_diario = pd.concat(
-            [df_diario, pd.DataFrame([nueva])], ignore_index=True
-        )
+        })
         continue
 
     restantes.append(pos)
+
+  if nuevos_cierres:
+    df_diario = pd.concat(
+        [df_diario, pd.DataFrame(nuevos_cierres, columns=COLUMNAS)],
+        ignore_index=True,
+    )
 
   estado["abiertas"] = restantes
   estado["cooldowns"] = cooldowns
@@ -239,15 +252,28 @@ if __name__ == "__main__":
   # 3) Armar plan quirúrgico y abrir hasta MAX_ABIERTAS (respetando cooldown y kill switch)
   plan = []
   factores = estado.get("factores_activo", {})
-  for c in radar.get("candidatos", []):
-    act = c["activo"]
+  candidatos = radar.get("candidatos", [])
+  if not isinstance(candidatos, list):
+    candidatos = []
+
+  for c in candidatos:
+    if not isinstance(c, dict):
+      continue
+    act = str(c.get("activo", "")).strip()
+    lado = str(c.get("lado", "")).strip()
+    if not act or not lado:
+      continue
     precio_ref = c.get("precio")
-    rsi_val = float(c.get("rsi", 50.0))
+    rsi_val = float(c.get("rsi", 50.0) or 50.0)
     carril = "RAPIDO" if (rsi_val <= 30 or rsi_val >= 70) else "ESTRUCTURAL"
-    tam = round(1.0 * float(factores.get(act, 1.0)), 2)
+    tam = round(1.0 * float(factores.get(act, 1.0) or 1.0), 2)
 
     bloqueado_cd = en_cooldown(cooldowns, act, ahora_dt)
-    precio_valido = precio_ref is not None and float(precio_ref) > 0
+    try:
+      precio_num = float(precio_ref) if precio_ref is not None else None
+    except Exception:
+      precio_num = None
+    precio_valido = precio_num is not None and precio_num > 0
     luz_verde = (not kill_activo) and (not bloqueado_cd) and precio_valido
     motivo_bloqueo = (
         "KILL_SWITCH_DIARIO"
@@ -261,10 +287,10 @@ if __name__ == "__main__":
 
     plan.append({
         "activo": act,
-        "lado": c["lado"],
+        "lado": lado,
         "carril": carril,
         "tamano_norm": tam,
-        "precio_ref": precio_ref,
+        "precio_ref": precio_num,
         "luz_verde": luz_verde,
         "bloqueo": motivo_bloqueo,
     })
@@ -272,14 +298,14 @@ if __name__ == "__main__":
     if (
         luz_verde
         and len(estado["abiertas"]) < MAX_ABIERTAS
-        and not any(p["activo"] == act for p in estado["abiertas"])
+        and not any(p.get("activo") == act for p in estado["abiertas"])
     ):
       estado["abiertas"].append({
           "activo": act,
-          "lado": c["lado"],
+          "lado": lado,
           "carril": carril,
-          "precio_entrada": float(precio_ref),
-          "precio_actual": float(precio_ref),
+          "precio_entrada": precio_num,
+          "precio_actual": precio_num,
           "tamano_norm": tam,
           "duracion_min": 0,
           "pnl_flotante": 0.0,
