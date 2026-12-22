@@ -67,7 +67,7 @@ def normalizar_simbolo_alpaca(simbolo: str) -> str:
 
 def es_simbolo_cripto(simbolo_alpaca: str) -> bool:
     s = simbolo_alpaca.upper()
-    return "/" in s or s.endswith(("USD", "USDT", "USDC")) and len(s) > 5
+    return "/" in s or (s.endswith(("USD", "USDT", "USDC")) and len(s) > 5)
 
 
 def es_fin_de_semana_utc() -> bool:
@@ -360,7 +360,8 @@ def main():
 
     simbolo, side = senal
     simbolo_alpaca = normalizar_simbolo_alpaca(simbolo)
-    if not es_simbolo_cripto(simbolo_alpaca) and es_fin_de_semana_utc():
+    es_cripto = es_simbolo_cripto(simbolo_alpaca)
+    if not es_cripto and es_fin_de_semana_utc():
         print(f"[SenalAlpaca] Bloqueado en fin de semana para accion/ETF: {simbolo_alpaca}")
         return
 
@@ -369,7 +370,7 @@ def main():
         "notional": monto_usd,
         "side": side,
         "type": "market",
-        "time_in_force": "day",
+        "time_in_force": "gtc" if es_cripto else "day",
     }
 
     try:
