@@ -1,20 +1,20 @@
 {
-  "fecha_hora": "2026-12-22 09:30:46",
+  "fecha_hora": "2026-12-22 09:33:04",
   "motivo": "PRUEBA_MANUAL",
-  "vix_ref": 17.63,
+  "vix_ref": 17.39,
   "umbrales_rsi": {
     "compra": 38.0,
     "venta": 62.0
   },
-  "resumen_radar": "2 candidato(s) de 6 evaluados | VIX 17.63",
+  "resumen_radar": "2 candidato(s) de 6 evaluados | VIX 17.39",
   "candidatos": [
     {
       "activo": "UNG",
       "lado": "VENTA",
-      "fecha_hora": "2026-12-22 09:30:46",
-      "precio": 10.4099,
-      "rsi": 70.32,
-      "macd_hist": 0.04806,
+      "fecha_hora": "2026-12-22 09:33:04",
+      "precio": 10.4199,
+      "rsi": 71.14,
+      "macd_hist": 0.0487,
       "macd_prev": 0.03953,
       "tendencia_macd": "SUBIENDO",
       "factor_activo": 1.0,
@@ -23,10 +23,10 @@
     {
       "activo": "SMH",
       "lado": "COMPRA",
-      "fecha_hora": "2026-12-22 09:30:46",
-      "precio": 442.155,
-      "rsi": 29.47,
-      "macd_hist": -3.72343,
+      "fecha_hora": "2026-12-22 09:33:04",
+      "precio": 442.09,
+      "rsi": 29.44,
+      "macd_hist": -3.72758,
       "macd_prev": -2.97115,
       "tendencia_macd": "BAJANDO",
       "factor_activo": 1.0,

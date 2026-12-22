@@ -14,5 +14,21 @@
       "precio": 5.594
     },
     "fuente": "scanner_watchlist"
+  },
+  "AMD": {
+    "simbolo_alpaca": "AMD",
+    "side": "buy",
+    "estado": "abierta",
+    "fecha_hora": "2026-12-22_15_1",
+    "precio_entrada": 471.015,
+    "tp_pct": 6.0,
+    "sl_pct": 3.0,
+    "tp_precio": 499.2759,
+    "sl_precio": 456.88455,
+    "indicadores": {
+      "volatilidad_pct": 1.8657416088505616,
+      "precio": 471.015
+    },
+    "fuente": "scanner_watchlist"
   }
 }

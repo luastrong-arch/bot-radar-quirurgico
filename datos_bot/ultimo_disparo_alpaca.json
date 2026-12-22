@@ -1,12 +1,14 @@
 {
   "ultima_fecha_hora": "2026-12-22_15_1",
-  "simbolo": "AVAX/USD",
+  "simbolo": "AMD",
   "side": "buy",
   "tp_pct": 6.0,
   "sl_pct": 3.0,
   "fuente": "scanner_watchlist",
   "firmas_recientes": [
     "SOL/USD:buy:2026-12-22_15_1",
-    "AVAX/USD:buy:2026-12-22_15_1"
+    "AVAX/USD:buy:2026-12-22_15_1",
+    "SOL/USD:buy:2026-12-22_15_1",
+    "AMD:buy:2026-12-22_15_1"
   ]
 }
