@@ -5,45 +5,46 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 46021.4492,
-      "precio_actual": 45492.4688,
+      "precio_actual": 45321.4883,
       "tamano_norm": 1.0,
-      "duracion_min": 7199,
-      "pnl_flotante": 11.49,
-      "vix_ref": 17.44,
+      "duracion_min": 7222,
+      "pnl_flotante": 15.21,
+      "vix_ref": 17.63,
       "abierta_en": "2026-12-17 08:55:11",
-      "actualizado_en": "2026-12-22 09:07:36"
+      "actualizado_en": "2026-12-22 09:30:48"
     },
     {
       "activo": "SOL-USD",
       "lado": "COMPRA",
       "carril": "ESTRUCTURAL",
       "precio_entrada": 56.61,
-      "precio_actual": 57.54,
+      "precio_actual": 57.27,
       "tamano_norm": 1.0,
-      "duracion_min": 545,
-      "pnl_flotante": 16.43,
-      "vix_ref": 17.44,
+      "duracion_min": 568,
+      "pnl_flotante": 11.66,
+      "vix_ref": 17.63,
       "abierta_en": "2026-12-22 00:01:52",
-      "actualizado_en": "2026-12-22 09:07:36"
+      "actualizado_en": "2026-12-22 09:30:48"
     },
     {
       "activo": "UNG",
       "lado": "VENTA",
       "carril": "ESTRUCTURAL",
       "precio_entrada": 10.375,
-      "precio_actual": 10.375,
+      "precio_actual": 10.4099,
       "tamano_norm": 1.0,
-      "duracion_min": 0,
-      "pnl_flotante": 0.0,
-      "vix_ref": 17.44,
+      "duracion_min": 23,
+      "pnl_flotante": -3.36,
+      "vix_ref": 17.63,
       "abierta_en": "2026-12-22 09:07:36",
-      "actualizado_en": "2026-12-22 09:07:36"
+      "actualizado_en": "2026-12-22 09:30:48"
     }
   ],
   "factores_activo": {
     "ETH-USD": 1.0,
     "SOL-USD": 1.0,
-    "BTC-USD": 1.0
+    "BTC-USD": 1.0,
+    "IONQ": 1.0
   },
   "cooldowns": {},
   "kill_switch": {
@@ -55,7 +56,7 @@
   },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-22 09:07:34",
-  "ultima_actualizacion": "2026-12-22 09:07:36",
-  "vix_ref": 17.44
+  "ultima_evaluacion_radar": "2026-12-22 09:30:46",
+  "ultima_actualizacion": "2026-12-22 09:30:48",
+  "vix_ref": 17.63
 }

@@ -1,8 +1,8 @@
 === REPORTE ANALISTA DE RESULTADOS (SIMULADO) ===
-Fecha/Hora MX: 2026-12-22 09:07:37
+Fecha/Hora MX: 2026-12-22 09:30:49
 Trades cerrados: 8 | Win rate: 75.0%
 PnL neto total: +224.86 MXN | Promedio: +28.11 MXN
-Posiciones abiertas: 3 | Flotante total: +27.92 MXN
+Posiciones abiertas: 3 | Flotante total: +23.51 MXN
 
 --- Por mes ---
 - 2026-12: 8 trades | Total +224.86 MXN | Prom +28.11 MXN | WR 75.0%
@@ -21,4 +21,4 @@ Posiciones abiertas: 3 | Flotante total: +27.92 MXN
 [MANTENER] MUESTRA: Hay 8 cierre(s) registrados. Espera al menos 10-15 cierres antes de cambiar umbrales o topes; aplica solo 1 ajuste manual a la vez.
 [REFORZAR] SEGMENTO_FUERTE: Mejor rendimiento en IONQ (+59.85 MXN) y carril RAPIDO en horario 08:00. Úsalo como referencia en tu revisión semanal/mensual.
 [VIGILAR] MOTIVO_SALIDA: Salida con mayor impacto negativo: STOP_LOSS_AUTO_PRUEBA_MANUAL (-129.92 MXN en 2 cierre(s)).
-[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de +27.92 MXN.
+[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de +23.51 MXN.
