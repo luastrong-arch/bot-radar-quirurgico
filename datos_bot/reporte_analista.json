@@ -1,24 +1,24 @@
 {
-  "fecha_hora": "2026-12-23 09:35:36",
+  "fecha_hora": "2026-12-23 12:38:16",
   "modo": "SIMULADO",
   "resumen_global": {
-    "trades_cerrados": 8,
-    "ganadores": 6,
+    "trades_cerrados": 9,
+    "ganadores": 7,
     "perdedores": 2,
-    "win_rate_pct": 75.0,
-    "pnl_total_mxn": 224.86,
-    "pnl_promedio_mxn": 28.11,
+    "win_rate_pct": 77.8,
+    "pnl_total_mxn": 276.97,
+    "pnl_promedio_mxn": 30.77,
     "mejor_trade_mxn": 77.06,
     "peor_trade_mxn": -76.42,
     "posiciones_abiertas": 3,
-    "pnl_flotante_abiertas_mxn": 17.07
+    "pnl_flotante_abiertas_mxn": -8.38
   },
   "por_mes": {
     "2026-12": {
-      "trades": 8,
-      "pnl_total_mxn": 224.86,
-      "pnl_promedio_mxn": 28.11,
-      "win_rate_pct": 75.0
+      "trades": 9,
+      "pnl_total_mxn": 276.97,
+      "pnl_promedio_mxn": 30.77,
+      "win_rate_pct": 77.8
     }
   },
   "por_semana": {
@@ -29,9 +29,9 @@
       "win_rate_pct": 66.7
     },
     "2026-12-S4": {
-      "trades": 2,
-      "pnl_total_mxn": 114.3,
-      "pnl_promedio_mxn": 57.15,
+      "trades": 3,
+      "pnl_total_mxn": 166.41,
+      "pnl_promedio_mxn": 55.47,
       "win_rate_pct": 100.0
     }
   },
@@ -55,17 +55,17 @@
       "win_rate_pct": 100.0
     },
     "SOL-USD": {
-      "trades": 3,
-      "pnl_total_mxn": 54.54,
-      "pnl_promedio_mxn": 18.18,
-      "win_rate_pct": 66.7
+      "trades": 4,
+      "pnl_total_mxn": 106.65,
+      "pnl_promedio_mxn": 26.66,
+      "win_rate_pct": 75.0
     }
   },
   "por_carril": {
     "ESTRUCTURAL": {
-      "trades": 2,
-      "pnl_total_mxn": 110.83,
-      "pnl_promedio_mxn": 55.42,
+      "trades": 3,
+      "pnl_total_mxn": 162.94,
+      "pnl_promedio_mxn": 54.31,
       "win_rate_pct": 100.0
     },
     "RAPIDO": {
@@ -100,6 +100,12 @@
       "pnl_promedio_mxn": 52.59,
       "win_rate_pct": 100.0
     },
+    "12:00": {
+      "trades": 1,
+      "pnl_total_mxn": 52.11,
+      "pnl_promedio_mxn": 52.11,
+      "win_rate_pct": 100.0
+    },
     "22:00": {
       "trades": 2,
       "pnl_total_mxn": -129.92,
@@ -115,9 +121,9 @@
       "win_rate_pct": 0.0
     },
     "TAKE_PROFIT_AUTO_PRUEBA_MANUAL": {
-      "trades": 6,
-      "pnl_total_mxn": 354.78,
-      "pnl_promedio_mxn": 59.13,
+      "trades": 7,
+      "pnl_total_mxn": 406.89,
+      "pnl_promedio_mxn": 58.13,
       "win_rate_pct": 100.0
     }
   },
@@ -125,12 +131,12 @@
     {
       "area": "MUESTRA",
       "accion": "MANTENER",
-      "motivo": "Hay 8 cierre(s) registrados. Espera al menos 10-15 cierres antes de cambiar umbrales o topes; aplica solo 1 ajuste manual a la vez."
+      "motivo": "Hay 9 cierre(s) registrados. Espera al menos 10-15 cierres antes de cambiar umbrales o topes; aplica solo 1 ajuste manual a la vez."
     },
     {
       "area": "SEGMENTO_FUERTE",
       "accion": "REFORZAR",
-      "motivo": "Mejor rendimiento en IONQ (+59.85 MXN) y carril RAPIDO en horario 08:00. Úsalo como referencia en tu revisión semanal/mensual."
+      "motivo": "Mejor rendimiento en SOL-USD (+106.65 MXN) y carril ESTRUCTURAL en horario 08:00. Úsalo como referencia en tu revisión semanal/mensual."
     },
     {
       "area": "MOTIVO_SALIDA",
@@ -140,7 +146,7 @@
     {
       "area": "POSICIONES_ABIERTAS",
       "accion": "MONITOREAR",
-      "motivo": "Hay 3 posición(es) abierta(s) con PnL flotante combinado de +17.07 MXN."
+      "motivo": "Hay 3 posición(es) abierta(s) con PnL flotante combinado de -8.38 MXN."
     }
   ]
 }
