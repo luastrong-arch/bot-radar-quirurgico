@@ -1,8 +1,8 @@
 === REPORTE ANALISTA DE RESULTADOS (SIMULADO) ===
-Fecha/Hora MX: 2026-12-23 13:40:17
+Fecha/Hora MX: 2026-12-23 14:06:52
 Trades cerrados: 9 | Win rate: 77.8%
 PnL neto total: +276.97 MXN | Promedio: +30.77 MXN
-Posiciones abiertas: 3 | Flotante total: -11.88 MXN
+Posiciones abiertas: 3 | Flotante total: -15.37 MXN
 
 --- Por mes ---
 - 2026-12: 9 trades | Total +276.97 MXN | Prom +30.77 MXN | WR 77.8%
@@ -21,4 +21,4 @@ Posiciones abiertas: 3 | Flotante total: -11.88 MXN
 [MANTENER] MUESTRA: Hay 9 cierre(s) registrados. Espera al menos 10-15 cierres antes de cambiar umbrales o topes; aplica solo 1 ajuste manual a la vez.
 [REFORZAR] SEGMENTO_FUERTE: Mejor rendimiento en SOL-USD (+106.65 MXN) y carril ESTRUCTURAL en horario 08:00. Úsalo como referencia en tu revisión semanal/mensual.
 [VIGILAR] MOTIVO_SALIDA: Salida con mayor impacto negativo: STOP_LOSS_AUTO_PRUEBA_MANUAL (-129.92 MXN en 2 cierre(s)).
-[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de -11.88 MXN.
+[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de -15.37 MXN.
