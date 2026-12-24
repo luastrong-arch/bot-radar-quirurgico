@@ -1,24 +1,24 @@
 === REPORTE ANALISTA DE RESULTADOS (SIMULADO) ===
-Fecha/Hora MX: 2026-12-24 05:59:49
-Trades cerrados: 10 | Win rate: 70.0%
-PnL neto total: +228.16 MXN | Promedio: +22.82 MXN
-Posiciones abiertas: 3 | Flotante total: -12.68 MXN
+Fecha/Hora MX: 2026-12-24 09:29:01
+Trades cerrados: 11 | Win rate: 63.6%
+PnL neto total: +190.05 MXN | Promedio: +17.28 MXN
+Posiciones abiertas: 3 | Flotante total: +17.89 MXN
 
 --- Por mes ---
-- 2026-12: 10 trades | Total +228.16 MXN | Prom +22.82 MXN | WR 70.0%
+- 2026-12: 11 trades | Total +190.05 MXN | Prom +17.28 MXN | WR 63.6%
 
 --- Por semana ---
 - 2026-12-S3: 6 trades | Total +110.56 MXN | Prom +18.43 MXN | WR 66.7%
-- 2026-12-S4: 4 trades | Total +117.60 MXN | Prom +29.40 MXN | WR 75.0%
+- 2026-12-S4: 5 trades | Total +79.49 MXN | Prom +15.90 MXN | WR 60.0%
 
 --- Por activo ---
 - BTC-USD: 2 trades | Total +8.43 MXN | Prom +4.21 MXN | WR 50.0%
 - ETH-USD: 3 trades | Total +53.23 MXN | Prom +17.74 MXN | WR 66.7%
 - IONQ: 1 trades | Total +59.85 MXN | Prom +59.85 MXN | WR 100.0%
-- SOL-USD: 4 trades | Total +106.65 MXN | Prom +26.66 MXN | WR 75.0%
+- SOL-USD: 5 trades | Total +68.54 MXN | Prom +13.71 MXN | WR 60.0%
 
 --- Recomendaciones (ajuste manual guiado) ---
-[MANTENER] RIESGO_SL_TP: PnL acumulado de 228.16 MXN y win rate de 70.0%. Mantén los topes actuales y revisa cambios de uno en uno.
-[REFORZAR] SEGMENTO_FUERTE: Mejor rendimiento en SOL-USD (+106.65 MXN) y carril ESTRUCTURAL en horario 08:00. Úsalo como referencia en tu revisión semanal/mensual.
-[VIGILAR] MOTIVO_SALIDA: Salida con mayor impacto negativo: STOP_LOSS_AUTO_PRUEBA_MANUAL (-178.73 MXN en 3 cierre(s)).
-[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de -12.68 MXN.
+[MANTENER] RIESGO_SL_TP: PnL acumulado de 190.05 MXN y win rate de 63.6%. Mantén los topes actuales y revisa cambios de uno en uno.
+[REFORZAR] SEGMENTO_FUERTE: Mejor rendimiento en SOL-USD (+68.54 MXN) y carril ESTRUCTURAL en horario 08:00. Úsalo como referencia en tu revisión semanal/mensual.
+[VIGILAR] MOTIVO_SALIDA: Salida con mayor impacto negativo: STOP_LOSS_AUTO_PRUEBA_MANUAL (-216.84 MXN en 4 cierre(s)).
+[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de +17.89 MXN.

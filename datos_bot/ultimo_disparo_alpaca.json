@@ -1,10 +1,10 @@
 {
-  "ultima_fecha_hora": "2026-12-24_11_1",
-  "simbolo": "AVAX/USD",
+  "ultima_fecha_hora": "2026-12-22_1430_UTC",
+  "simbolo": "SOL/USD",
   "side": "buy",
   "tp_pct": 6.0,
   "sl_pct": 3.0,
-  "fuente": "scanner_watchlist",
+  "fuente": "senal_cuantitativa.json",
   "firmas_recientes": [
     "SOL/USD:buy:2026-12-22_15_1",
     "AVAX/USD:buy:2026-12-22_15_1",
@@ -28,6 +28,7 @@
     "NVDA:buy:2026-12-23_20_0",
     "SOL/USD:buy:2026-12-24_05_0",
     "SOL/USD:buy:2026-12-24_11_1",
-    "AVAX/USD:buy:2026-12-24_11_1"
+    "AVAX/USD:buy:2026-12-24_11_1",
+    "SOL/USD:buy:2026-12-24_15_0"
   ]
 }
