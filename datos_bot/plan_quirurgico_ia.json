@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-23 14:06:51",
+  "fecha_hora": "2026-12-23 23:29:51",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
@@ -14,7 +14,25 @@
       "lado": "VENTA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 59.35,
+      "precio_ref": 59.41,
+      "luz_verde": true,
+      "bloqueo": null
+    },
+    {
+      "activo": "BTC-USD",
+      "lado": "VENTA",
+      "carril": "RAPIDO",
+      "tamano_norm": 1.0,
+      "precio_ref": 47400.8516,
+      "luz_verde": true,
+      "bloqueo": null
+    },
+    {
+      "activo": "ETH-USD",
+      "lado": "VENTA",
+      "carril": "RAPIDO",
+      "tamano_norm": 1.0,
+      "precio_ref": 1538.88,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -23,7 +41,7 @@
       "lado": "COMPRA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 30.925,
+      "precio_ref": 31.205,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -32,7 +50,7 @@
       "lado": "VENTA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 10.3313,
+      "precio_ref": 10.355,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -41,7 +59,7 @@
       "lado": "COMPRA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 448.12,
+      "precio_ref": 451.83,
       "luz_verde": true,
       "bloqueo": null
     }
