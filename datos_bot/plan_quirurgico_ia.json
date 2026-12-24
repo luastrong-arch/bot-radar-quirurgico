@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-24 12:16:19",
+  "fecha_hora": "2026-12-24 13:37:15",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
@@ -10,38 +10,11 @@
   },
   "plan": [
     {
-      "activo": "SOL-USD",
-      "lado": "VENTA",
-      "carril": "RAPIDO",
-      "tamano_norm": 1.0,
-      "precio_ref": 60.96,
-      "luz_verde": true,
-      "bloqueo": null
-    },
-    {
-      "activo": "BTC-USD",
-      "lado": "VENTA",
-      "carril": "RAPIDO",
-      "tamano_norm": 1.0,
-      "precio_ref": 49155.1484,
-      "luz_verde": true,
-      "bloqueo": null
-    },
-    {
-      "activo": "ETH-USD",
-      "lado": "VENTA",
-      "carril": "ESTRUCTURAL",
-      "tamano_norm": 1.0,
-      "precio_ref": 1566.88,
-      "luz_verde": true,
-      "bloqueo": null
-    },
-    {
       "activo": "IONQ",
       "lado": "COMPRA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 31.02,
+      "precio_ref": 31.0936,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -50,7 +23,7 @@
       "lado": "COMPRA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 10.13,
+      "precio_ref": 10.1291,
       "luz_verde": true,
       "bloqueo": null
     },
