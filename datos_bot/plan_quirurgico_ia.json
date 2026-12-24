@@ -1,10 +1,10 @@
 {
-  "fecha_hora": "2026-12-23 23:29:51",
+  "fecha_hora": "2026-12-24 05:59:48",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
-    "fecha": "2026-12-23",
-    "pnl_hoy_mxn": 52.11,
+    "fecha": "2026-12-24",
+    "pnl_hoy_mxn": -48.81,
     "limite_diario_mxn": -105.0,
     "motivo": null
   },
@@ -12,9 +12,9 @@
     {
       "activo": "SOL-USD",
       "lado": "VENTA",
-      "carril": "ESTRUCTURAL",
+      "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 59.41,
+      "precio_ref": 60.43,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -23,16 +23,16 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 47400.8516,
-      "luz_verde": true,
-      "bloqueo": null
+      "precio_ref": 48267.6602,
+      "luz_verde": false,
+      "bloqueo": "COOLDOWN_PERDIDA"
     },
     {
       "activo": "ETH-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 1538.88,
+      "precio_ref": 1561.89,
       "luz_verde": true,
       "bloqueo": null
     },
