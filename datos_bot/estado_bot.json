@@ -5,39 +5,39 @@
       "lado": "VENTA",
       "carril": "ESTRUCTURAL",
       "precio_entrada": 10.375,
-      "precio_actual": 10.0101,
+      "precio_actual": 10.13,
       "tamano_norm": 1.0,
-      "duracion_min": 2896,
-      "pnl_flotante": 35.17,
-      "vix_ref": 15.16,
+      "duracion_min": 3063,
+      "pnl_flotante": 23.61,
+      "vix_ref": 14.77,
       "abierta_en": "2026-12-22 09:07:36",
-      "actualizado_en": "2026-12-24 09:29:01"
+      "actualizado_en": "2026-12-24 12:16:19"
     },
     {
       "activo": "ETH-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 1561.89,
-      "precio_actual": 1588.88,
+      "precio_actual": 1566.88,
       "tamano_norm": 1.0,
-      "duracion_min": 209,
-      "pnl_flotante": -17.28,
-      "vix_ref": 15.16,
+      "duracion_min": 376,
+      "pnl_flotante": -3.19,
+      "vix_ref": 14.77,
       "abierta_en": "2026-12-24 05:59:48",
-      "actualizado_en": "2026-12-24 09:29:01"
+      "actualizado_en": "2026-12-24 12:16:19"
     },
     {
       "activo": "BTC-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 49521.0,
-      "precio_actual": 49521.0,
+      "precio_actual": 49155.1484,
       "tamano_norm": 1.0,
-      "duracion_min": 0,
-      "pnl_flotante": 0.0,
-      "vix_ref": 15.16,
+      "duracion_min": 167,
+      "pnl_flotante": 7.39,
+      "vix_ref": 14.77,
       "abierta_en": "2026-12-24 09:29:01",
-      "actualizado_en": "2026-12-24 09:29:01"
+      "actualizado_en": "2026-12-24 12:16:19"
     }
   ],
   "factores_activo": {
@@ -46,9 +46,7 @@
     "BTC-USD": 1.0,
     "IONQ": 1.0
   },
-  "cooldowns": {
-    "SOL-USD": "2026-12-24 11:29:01"
-  },
+  "cooldowns": {},
   "kill_switch": {
     "activo": false,
     "fecha": "2026-12-24",
@@ -58,7 +56,7 @@
   },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-24 09:28:59",
-  "ultima_actualizacion": "2026-12-24 09:29:01",
-  "vix_ref": 15.16
+  "ultima_evaluacion_radar": "2026-12-24 12:16:18",
+  "ultima_actualizacion": "2026-12-24 12:16:19",
+  "vix_ref": 14.77
 }
