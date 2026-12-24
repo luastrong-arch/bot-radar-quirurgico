@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-24 13:37:12",
+  "fecha_hora": "2026-12-24 14:10:03",
   "motivo": "PRUEBA_MANUAL",
   "vix_ref": 14.82,
   "umbrales_rsi": {
@@ -11,7 +11,7 @@
     {
       "activo": "IONQ",
       "lado": "COMPRA",
-      "fecha_hora": "2026-12-24 13:37:12",
+      "fecha_hora": "2026-12-24 14:10:03",
       "precio": 31.0936,
       "rsi": 33.13,
       "macd_hist": -0.12772,
@@ -23,7 +23,7 @@
     {
       "activo": "UNG",
       "lado": "COMPRA",
-      "fecha_hora": "2026-12-24 13:37:12",
+      "fecha_hora": "2026-12-24 14:10:03",
       "precio": 10.1291,
       "rsi": 36.74,
       "macd_hist": -0.0157,
@@ -35,7 +35,7 @@
     {
       "activo": "SMH",
       "lado": "VENTA",
-      "fecha_hora": "2026-12-24 13:37:12",
+      "fecha_hora": "2026-12-24 14:10:03",
       "precio": 448.66,
       "rsi": 65.94,
       "macd_hist": 0.54841,
