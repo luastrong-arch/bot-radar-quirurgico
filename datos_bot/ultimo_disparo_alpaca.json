@@ -1,6 +1,6 @@
 {
-  "ultima_fecha_hora": "2026-12-25_18_0",
-  "simbolo": "LINK/USD",
+  "ultima_fecha_hora": "2026-12-25_19_0",
+  "simbolo": "DOGE/USD",
   "side": "buy",
   "tp_pct": 6.0,
   "sl_pct": 3.0,
@@ -41,6 +41,8 @@
     "SOL/USD:buy:2026-12-25_15_1",
     "LINK/USD:buy:2026-12-25_15_1",
     "SOL/USD:buy:2026-12-25_18_0",
-    "LINK/USD:buy:2026-12-25_18_0"
+    "LINK/USD:buy:2026-12-25_18_0",
+    "SOL/USD:buy:2026-12-25_19_0",
+    "DOGE/USD:buy:2026-12-25_19_0"
   ]
 }
