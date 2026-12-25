@@ -5,39 +5,39 @@
       "lado": "VENTA",
       "carril": "ESTRUCTURAL",
       "precio_entrada": 10.375,
-      "precio_actual": 10.1291,
+      "precio_actual": 10.155,
       "tamano_norm": 1.0,
-      "duracion_min": 3175,
-      "pnl_flotante": 23.7,
+      "duracion_min": 3719,
+      "pnl_flotante": 21.2,
       "vix_ref": 14.82,
       "abierta_en": "2026-12-22 09:07:36",
-      "actualizado_en": "2026-12-24 14:10:06"
+      "actualizado_en": "2026-12-24 23:15:01"
     },
     {
       "activo": "ETH-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 1561.89,
-      "precio_actual": 1530.58,
+      "precio_actual": 1567.84,
       "tamano_norm": 1.0,
-      "duracion_min": 488,
-      "pnl_flotante": 20.05,
+      "duracion_min": 1032,
+      "pnl_flotante": -3.81,
       "vix_ref": 14.82,
       "abierta_en": "2026-12-24 05:59:48",
-      "actualizado_en": "2026-12-24 14:10:06"
+      "actualizado_en": "2026-12-24 23:15:01"
     },
     {
       "activo": "BTC-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 49521.0,
-      "precio_actual": 48300.2812,
+      "precio_actual": 49527.1094,
       "tamano_norm": 1.0,
-      "duracion_min": 279,
-      "pnl_flotante": 24.65,
+      "duracion_min": 823,
+      "pnl_flotante": -0.12,
       "vix_ref": 14.82,
       "abierta_en": "2026-12-24 09:29:01",
-      "actualizado_en": "2026-12-24 14:10:06"
+      "actualizado_en": "2026-12-24 23:15:01"
     }
   ],
   "factores_activo": {
@@ -56,7 +56,7 @@
   },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-24 14:10:03",
-  "ultima_actualizacion": "2026-12-24 14:10:06",
+  "ultima_evaluacion_radar": "2026-12-24 23:14:58",
+  "ultima_actualizacion": "2026-12-24 23:15:01",
   "vix_ref": 14.82
 }
