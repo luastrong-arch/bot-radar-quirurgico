@@ -1,17 +1,53 @@
 {
-  "fecha_hora": "2026-12-24 23:14:58",
+  "fecha_hora": "2026-12-25 05:52:03",
   "motivo": "PRUEBA_MANUAL",
   "vix_ref": 14.82,
   "umbrales_rsi": {
     "compra": 38.0,
     "venta": 62.0
   },
-  "resumen_radar": "3 candidato(s) de 6 evaluados | VIX 14.82",
+  "resumen_radar": "6 candidato(s) de 6 evaluados | VIX 14.82",
   "candidatos": [
+    {
+      "activo": "SOL-USD",
+      "lado": "VENTA",
+      "fecha_hora": "2026-12-25 05:52:03",
+      "precio": 62.34,
+      "rsi": 88.51,
+      "macd_hist": 0.05724,
+      "macd_prev": 0.0564,
+      "tendencia_macd": "SUBIENDO",
+      "factor_activo": 1.0,
+      "motivo_senal": "RSI_ALTO_62.0"
+    },
+    {
+      "activo": "BTC-USD",
+      "lado": "VENTA",
+      "fecha_hora": "2026-12-25 05:52:03",
+      "precio": 50295.1016,
+      "rsi": 87.22,
+      "macd_hist": 48.00631,
+      "macd_prev": 55.26279,
+      "tendencia_macd": "BAJANDO",
+      "factor_activo": 1.0,
+      "motivo_senal": "RSI_ALTO_62.0"
+    },
+    {
+      "activo": "ETH-USD",
+      "lado": "VENTA",
+      "fecha_hora": "2026-12-25 05:52:03",
+      "precio": 1606.12,
+      "rsi": 85.35,
+      "macd_hist": 3.79567,
+      "macd_prev": 3.57106,
+      "tendencia_macd": "SUBIENDO",
+      "factor_activo": 1.0,
+      "motivo_senal": "RSI_ALTO_62.0"
+    },
     {
       "activo": "IONQ",
       "lado": "COMPRA",
-      "fecha_hora": "2026-12-24 23:14:58",
+      "fecha_hora": "2026-12-25 05:52:03",
       "precio": 31.25,
       "rsi": 34.07,
       "macd_hist": -0.1612,
@@ -23,7 +59,7 @@
     {
       "activo": "UNG",
       "lado": "COMPRA",
-      "fecha_hora": "2026-12-24 23:14:58",
+      "fecha_hora": "2026-12-25 05:52:03",
       "precio": 10.155,
       "rsi": 37.87,
       "macd_hist": -0.01624,
@@ -35,11 +71,11 @@
     {
       "activo": "SMH",
       "lado": "VENTA",
-      "fecha_hora": "2026-12-24 23:14:58",
+      "fecha_hora": "2026-12-25 05:52:03",
       "precio": 452.1014,
       "rsi": 81.29,
-      "macd_hist": 0.74916,
-      "macd_prev": 0.66536,
+      "macd_hist": 0.74918,
+      "macd_prev": 0.66539,
       "tendencia_macd": "SUBIENDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_ALTO_62.0"
