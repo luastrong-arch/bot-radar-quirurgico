@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-25 14:01:50",
+  "fecha_hora": "2026-12-25 23:13:18",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
@@ -12,9 +12,9 @@
     {
       "activo": "SOL-USD",
       "lado": "COMPRA",
-      "carril": "ESTRUCTURAL",
+      "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 60.97,
+      "precio_ref": 59.71,
       "luz_verde": true,
       "bloqueo": null
     },
