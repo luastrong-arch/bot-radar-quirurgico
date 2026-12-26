@@ -1,10 +1,10 @@
 {
-  "ultima_fecha_hora": "2026-12-26_18_0",
-  "simbolo": "ETH/USD",
+  "ultima_fecha_hora": "2026-12-22_1430_UTC",
+  "simbolo": "SOL/USD",
   "side": "buy",
   "tp_pct": 6.0,
   "sl_pct": 3.0,
-  "fuente": "scanner_watchlist",
+  "fuente": "senal_cuantitativa.json",
   "firmas_recientes": [
     "SOL/USD:buy:2026-12-22_15_1",
     "AVAX/USD:buy:2026-12-22_15_1",
@@ -55,6 +55,7 @@
     "SOL/USD:buy:2026-12-26_17_0",
     "AVAX/USD:buy:2026-12-26_17_0",
     "SOL/USD:buy:2026-12-26_18_0",
-    "ETH/USD:buy:2026-12-26_18_0"
+    "ETH/USD:buy:2026-12-26_18_0",
+    "SOL/USD:buy:2026-12-26_19_0"
   ]
 }

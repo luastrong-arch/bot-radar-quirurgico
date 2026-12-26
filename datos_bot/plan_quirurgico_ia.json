@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-26 12:15:38",
+  "fecha_hora": "2026-12-26 13:01:43",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
@@ -14,7 +14,7 @@
       "lado": "VENTA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 49548.8594,
+      "precio_ref": 49547.2109,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -23,7 +23,7 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 1582.83,
+      "precio_ref": 1580.77,
       "luz_verde": true,
       "bloqueo": null
     },
