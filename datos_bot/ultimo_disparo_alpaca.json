@@ -1,6 +1,6 @@
 {
-  "ultima_fecha_hora": "2026-12-26_05_0",
-  "simbolo": "AVAX/USD",
+  "ultima_fecha_hora": "2026-12-26_11_0",
+  "simbolo": "ETH/USD",
   "side": "buy",
   "tp_pct": 6.0,
   "sl_pct": 3.0,
@@ -47,6 +47,8 @@
     "SOL/USD:buy:2026-12-25_20_0",
     "SOL/USD:buy:2026-12-25_20_0",
     "SOL/USD:buy:2026-12-26_05_0",
-    "AVAX/USD:buy:2026-12-26_05_0"
+    "AVAX/USD:buy:2026-12-26_05_0",
+    "SOL/USD:buy:2026-12-26_11_0",
+    "ETH/USD:buy:2026-12-26_11_0"
   ]
 }
