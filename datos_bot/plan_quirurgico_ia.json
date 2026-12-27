@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-27 09:08:55",
+  "fecha_hora": "2026-12-27 11:45:50",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
@@ -14,7 +14,7 @@
       "lado": "VENTA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 60.38,
+      "precio_ref": 60.61,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -23,7 +23,16 @@
       "lado": "VENTA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 49781.4219,
+      "precio_ref": 49954.8711,
+      "luz_verde": true,
+      "bloqueo": null
+    },
+    {
+      "activo": "ETH-USD",
+      "lado": "VENTA",
+      "carril": "ESTRUCTURAL",
+      "tamano_norm": 1.0,
+      "precio_ref": 1598.0601,
       "luz_verde": true,
       "bloqueo": null
     },
