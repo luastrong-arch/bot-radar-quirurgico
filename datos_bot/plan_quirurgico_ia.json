@@ -1,14 +1,32 @@
 {
-  "fecha_hora": "2026-12-26 22:58:50",
+  "fecha_hora": "2026-12-27 05:29:45",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
-    "fecha": "2026-12-26",
+    "fecha": "2026-12-27",
     "pnl_hoy_mxn": 0.0,
     "limite_diario_mxn": -105.0,
     "motivo": null
   },
   "plan": [
+    {
+      "activo": "BTC-USD",
+      "lado": "VENTA",
+      "carril": "ESTRUCTURAL",
+      "tamano_norm": 1.0,
+      "precio_ref": 49713.0391,
+      "luz_verde": true,
+      "bloqueo": null
+    },
+    {
+      "activo": "ETH-USD",
+      "lado": "VENTA",
+      "carril": "ESTRUCTURAL",
+      "tamano_norm": 1.0,
+      "precio_ref": 1590.6,
+      "luz_verde": true,
+      "bloqueo": null
+    },
     {
       "activo": "IONQ",
       "lado": "COMPRA",
