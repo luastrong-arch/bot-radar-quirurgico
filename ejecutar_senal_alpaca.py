@@ -68,6 +68,10 @@ def normalizar_simbolo_alpaca(simbolo: str) -> str:
     return limpio
 
 
+def _clave_simbolo(simbolo: str) -> str:
+    return normalizar_simbolo_alpaca(simbolo).replace("/", "").upper()
+
+
 def es_simbolo_cripto(simbolo_alpaca: str) -> bool:
     s = simbolo_alpaca.upper()
     return "/" in s or (s.endswith(("USD", "USDT", "USDC")) and len(s) > 5)
@@ -99,6 +103,25 @@ def parsear_iso_utc(texto: str):
         return dt.astimezone(timezone.utc)
     except Exception:
         return None
+
+
+def simbolo_ya_abierto(simbolo_alpaca: str, abiertas: list) -> bool:
+    objetivo = _clave_simbolo(simbolo_alpaca)
+    for p in abiertas:
+        if isinstance(p, dict) and _clave_simbolo(str(p.get("symbol", ""))) == objetivo:
+            return True
+    return False
+
+
+def en_cooldown_cierre(simbolo_alpaca: str, estado_previo: dict, cooldown_min: int) -> bool:
+    cierres = estado_previo.get("cierres_recientes")
+    if not isinstance(cierres, dict):
+        return False
+    ts_txt = cierres.get(_clave_simbolo(simbolo_alpaca))
+    dt = parsear_iso_utc(str(ts_txt or ""))
+    if not dt:
+        return False
+    return (datetime.now(timezone.utc) - dt).total_seconds() < cooldown_min * 60
 
 
 def extraer_senal(data):
@@ -268,14 +291,15 @@ def revisar_y_cerrar_posiciones(api_key: str, api_secret: str, operar_demo: bool
     posiciones_meta = leer_json(POSICIONES_PATH, {})
     if not isinstance(posiciones_meta, dict) or not posiciones_meta:
         return
-    mapa_abiertas = {str(p.get("symbol", "")).upper(): p for p in abiertas if isinstance(p, dict)}
+    mapa_abiertas = {_clave_simbolo(str(p.get("symbol", ""))): p for p in abiertas if isinstance(p, dict)}
     actualizado = False
+    cierres_registrados = {}
 
     for simbolo_key, meta in list(posiciones_meta.items()):
         if not isinstance(meta, dict) or meta.get("estado") != "abierta":
             continue
-        simbolo_alpaca = str(meta.get("simbolo_alpaca") or simbolo_key).upper()
-        pos = mapa_abiertas.get(simbolo_alpaca) or mapa_abiertas.get(simbolo_alpaca.replace("/", ""))
+        simbolo_alpaca = normalizar_simbolo_alpaca(str(meta.get("simbolo_alpaca") or simbolo_key))
+        pos = mapa_abiertas.get(_clave_simbolo(simbolo_alpaca))
         if not pos:
             meta["estado"] = "cerrada_externa"
             actualizado = True
@@ -311,12 +335,24 @@ def revisar_y_cerrar_posiciones(api_key: str, api_secret: str, operar_demo: bool
             meta["motivo_cierre"] = motivo
             meta["precio_cierre"] = precio_actual
             actualizado = True
+            cierres_registrados[_clave_simbolo(simbolo_alpaca)] = datetime.now(timezone.utc).isoformat()
             print(f"[SalidaAlpaca] Cerrada {simbolo_alpaca} por {motivo}")
         except Exception as e:
             print(f"[SalidaAlpaca] Error cerrando {simbolo_alpaca}: {e}")
 
     if actualizado:
         guardar_json(POSICIONES_PATH, posiciones_meta)
+
+    if cierres_registrados:
+        estado_envio = leer_json(ESTADO_ENVIO_PATH, {}) or {}
+        if not isinstance(estado_envio, dict):
+            estado_envio = {}
+        cierres_prev = estado_envio.get("cierres_recientes")
+        if not isinstance(cierres_prev, dict):
+            cierres_prev = {}
+        cierres_prev.update(cierres_registrados)
+        estado_envio["cierres_recientes"] = cierres_prev
+        guardar_json(ESTADO_ENVIO_PATH, estado_envio)
 
 
 def escanear_watchlist_alpaca(api_key: str, api_secret: str, watchlist: list, max_senales: int):
@@ -499,6 +535,7 @@ def main():
     usar_limit = os.getenv("USAR_ORDENES_LIMIT", "true").strip().lower() == "true"
     descuento_limit_pct = a_float(os.getenv("DESCUENTO_LIMIT_PCT", "0.6")) or 0.6
     max_edad_orden_min = int(a_float(os.getenv("MAX_EDAD_ORDEN_MIN", "720")) or 720)
+    cooldown_cierre_min = int(a_float(os.getenv("COOLDOWN_CIERRE_MIN", "240")) or 240)
     monto_usd_env = os.getenv("MONTO_PRUEBA_USD", "10").strip()
     max_posiciones = int(a_float(os.getenv("MAX_POSICIONES_ABIERTAS", "8")) or 8)
     max_ordenes_corrida = int(a_float(os.getenv("MAX_ORDENES_POR_CORRIDA", "2")) or 2)
@@ -574,6 +611,15 @@ def main():
         if enviadas >= max_ordenes_corrida:
             break
         simbolo_alpaca = normalizar_simbolo_alpaca(prop["simbolo"])
+        if len(abiertas) + enviadas >= max_posiciones and not modo_estres:
+            print(f"[SenalAlpaca] Tope alcanzado durante corrida ({len(abiertas) + enviadas}/{max_posiciones}).")
+            break
+        if not modo_estres and simbolo_ya_abierto(simbolo_alpaca, abiertas):
+            print(f"[SenalAlpaca] Omitida {simbolo_alpaca}: ya esta abierta en Alpaca.")
+            continue
+        if not modo_estres and en_cooldown_cierre(simbolo_alpaca, estado_previo, cooldown_cierre_min):
+            print(f"[SenalAlpaca] Omitida {simbolo_alpaca}: en cooldown tras cierre reciente.")
+            continue
         ok = enviar_orden_demo(
             api_key=api_key,
             api_secret=api_secret,
@@ -594,7 +640,8 @@ def main():
         else:
             errores += 1
 
-    print(f"[ResumenAlpaca] enviadas={enviadas} errores={errores} abiertas={len(abiertas)}")
+    abiertas_final = obtener_posiciones_alpaca(api_key, api_secret) if operar_demo else abiertas
+    print(f"[ResumenAlpaca] enviadas={enviadas} errores={errores} abiertas={len(abiertas_final)}")
 
 
 if __name__ == "__main__":
