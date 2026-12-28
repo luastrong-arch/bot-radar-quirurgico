@@ -1,24 +1,24 @@
 {
-  "fecha_hora": "2026-12-28 07:45:37",
+  "fecha_hora": "2026-12-28 12:41:48",
   "modo": "SIMULADO",
   "resumen_global": {
-    "trades_cerrados": 11,
-    "ganadores": 7,
+    "trades_cerrados": 12,
+    "ganadores": 8,
     "perdedores": 4,
-    "win_rate_pct": 63.6,
-    "pnl_total_mxn": 190.05,
-    "pnl_promedio_mxn": 17.28,
-    "mejor_trade_mxn": 77.06,
+    "win_rate_pct": 66.7,
+    "pnl_total_mxn": 329.81,
+    "pnl_promedio_mxn": 27.48,
+    "mejor_trade_mxn": 139.76,
     "peor_trade_mxn": -76.42,
     "posiciones_abiertas": 3,
-    "pnl_flotante_abiertas_mxn": 45.68
+    "pnl_flotante_abiertas_mxn": 35.6
   },
   "por_mes": {
     "2026-12": {
-      "trades": 11,
-      "pnl_total_mxn": 190.05,
-      "pnl_promedio_mxn": 17.28,
-      "win_rate_pct": 63.6
+      "trades": 12,
+      "pnl_total_mxn": 329.81,
+      "pnl_promedio_mxn": 27.48,
+      "win_rate_pct": 66.7
     }
   },
   "por_semana": {
@@ -29,10 +29,10 @@
       "win_rate_pct": 66.7
     },
     "2026-12-S4": {
-      "trades": 5,
-      "pnl_total_mxn": 79.49,
-      "pnl_promedio_mxn": 15.9,
-      "win_rate_pct": 60.0
+      "trades": 6,
+      "pnl_total_mxn": 219.25,
+      "pnl_promedio_mxn": 36.54,
+      "win_rate_pct": 66.7
     }
   },
   "por_activo": {
@@ -59,14 +59,20 @@
       "pnl_total_mxn": 68.54,
       "pnl_promedio_mxn": 13.71,
       "win_rate_pct": 60.0
+    },
+    "UNG": {
+      "trades": 1,
+      "pnl_total_mxn": 139.76,
+      "pnl_promedio_mxn": 139.76,
+      "win_rate_pct": 100.0
     }
   },
   "por_carril": {
     "ESTRUCTURAL": {
-      "trades": 4,
-      "pnl_total_mxn": 124.83,
-      "pnl_promedio_mxn": 31.21,
-      "win_rate_pct": 75.0
+      "trades": 5,
+      "pnl_total_mxn": 264.59,
+      "pnl_promedio_mxn": 52.92,
+      "win_rate_pct": 80.0
     },
     "RAPIDO": {
       "trades": 7,
@@ -107,9 +113,9 @@
       "win_rate_pct": 100.0
     },
     "12:00": {
-      "trades": 1,
-      "pnl_total_mxn": 52.11,
-      "pnl_promedio_mxn": 52.11,
+      "trades": 2,
+      "pnl_total_mxn": 191.87,
+      "pnl_promedio_mxn": 95.94,
       "win_rate_pct": 100.0
     },
     "22:00": {
@@ -127,9 +133,9 @@
       "win_rate_pct": 0.0
     },
     "TAKE_PROFIT_AUTO_PRUEBA_MANUAL": {
-      "trades": 7,
-      "pnl_total_mxn": 406.89,
-      "pnl_promedio_mxn": 58.13,
+      "trades": 8,
+      "pnl_total_mxn": 546.65,
+      "pnl_promedio_mxn": 68.33,
       "win_rate_pct": 100.0
     }
   },
@@ -137,12 +143,12 @@
     {
       "area": "RIESGO_SL_TP",
       "accion": "MANTENER",
-      "motivo": "PnL acumulado de 190.05 MXN y win rate de 63.6%. Mantén los topes actuales y revisa cambios de uno en uno."
+      "motivo": "PnL acumulado de 329.81 MXN y win rate de 66.7%. Mantén los topes actuales y revisa cambios de uno en uno."
     },
     {
       "area": "SEGMENTO_FUERTE",
       "accion": "REFORZAR",
-      "motivo": "Mejor rendimiento en SOL-USD (+68.54 MXN) y carril ESTRUCTURAL en horario 08:00. Úsalo como referencia en tu revisión semanal/mensual."
+      "motivo": "Mejor rendimiento en UNG (+139.76 MXN) y carril ESTRUCTURAL en horario 12:00. Úsalo como referencia en tu revisión semanal/mensual."
     },
     {
       "area": "MOTIVO_SALIDA",
@@ -152,7 +158,7 @@
     {
       "area": "POSICIONES_ABIERTAS",
       "accion": "MONITOREAR",
-      "motivo": "Hay 3 posición(es) abierta(s) con PnL flotante combinado de +45.68 MXN."
+      "motivo": "Hay 3 posición(es) abierta(s) con PnL flotante combinado de +35.60 MXN."
     }
   ]
 }

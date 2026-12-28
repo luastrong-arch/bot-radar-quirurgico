@@ -1,47 +1,29 @@
 {
-  "fecha_hora": "2026-12-28 07:45:35",
+  "fecha_hora": "2026-12-28 12:41:47",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
     "fecha": "2026-12-28",
-    "pnl_hoy_mxn": 0.0,
+    "pnl_hoy_mxn": 139.76,
     "limite_diario_mxn": -105.0,
     "motivo": null
   },
   "plan": [
     {
-      "activo": "ETH-USD",
-      "lado": "COMPRA",
-      "carril": "ESTRUCTURAL",
-      "tamano_norm": 1.0,
-      "precio_ref": 1546.52,
-      "luz_verde": true,
-      "bloqueo": null
-    },
-    {
       "activo": "IONQ",
       "lado": "COMPRA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 31.25,
+      "precio_ref": 29.3003,
       "luz_verde": true,
       "bloqueo": null
     },
     {
       "activo": "UNG",
       "lado": "COMPRA",
-      "carril": "ESTRUCTURAL",
-      "tamano_norm": 1.0,
-      "precio_ref": 10.155,
-      "luz_verde": true,
-      "bloqueo": null
-    },
-    {
-      "activo": "SMH",
-      "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 452.1014,
+      "precio_ref": 8.925,
       "luz_verde": true,
       "bloqueo": null
     }
