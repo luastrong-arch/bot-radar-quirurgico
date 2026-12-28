@@ -1,0 +1,412 @@
+{
+  "generado_utc": "2026-12-28T20:17:38.979068+00:00",
+  "ventana_dias": 7,
+  "cuenta": {
+    "equity_usd": 100001.39,
+    "cash_usd": 99251.99,
+    "buying_power_usd": 198494.94,
+    "diff_dia_usd": -21.286436463153223,
+    "diff_dia_pct": -0.021281610552258003,
+    "unrealized_pl_usd": 1.6107759999999998
+  },
+  "posiciones_abiertas": [
+    {
+      "symbol": "AMD",
+      "side": "long",
+      "qty": 0.021214965,
+      "avg_entry_price": 470.894,
+      "current_price": 479.8675,
+      "unrealized_pl_usd": 0.190372,
+      "unrealized_pl_pct": 1.9060000000000001
+    },
+    {
+      "symbol": "AVAXUSD",
+      "side": "long",
+      "qty": 8.691896454,
+      "avg_entry_price": 5.718373045,
+      "current_price": 5.54698,
+      "unrealized_pl_usd": -1.48973,
+      "unrealized_pl_pct": -2.997
+    },
+    {
+      "symbol": "BTCUSD",
+      "side": "long",
+      "qty": 0.000646849,
+      "avg_entry_price": 45364.50061824,
+      "current_price": 48663.13,
+      "unrealized_pl_usd": 2.133715,
+      "unrealized_pl_pct": 7.271
+    },
+    {
+      "symbol": "DOGEUSD",
+      "side": "long",
+      "qty": 824.6573557,
+      "avg_entry_price": 0.048432826,
+      "current_price": 0.0470702,
+      "unrealized_pl_usd": -1.123699,
+      "unrealized_pl_pct": -2.8129999999999997
+    },
+    {
+      "symbol": "ETHUSD",
+      "side": "long",
+      "qty": 0.019517307,
+      "avg_entry_price": 1531.066771825,
+      "current_price": 1551.78,
+      "unrealized_pl_usd": 0.404267,
+      "unrealized_pl_pct": 1.353
+    },
+    {
+      "symbol": "LINKUSD",
+      "side": "long",
+      "qty": 3.8488181,
+      "avg_entry_price": 7.78289017,
+      "current_price": 7.44077,
+      "unrealized_pl_usd": -1.316759,
+      "unrealized_pl_pct": -4.396
+    },
+    {
+      "symbol": "NVDA",
+      "side": "long",
+      "qty": 0.07,
+      "avg_entry_price": 133.948,
+      "current_price": 142.07,
+      "unrealized_pl_usd": 0.56854,
+      "unrealized_pl_pct": 6.064
+    },
+    {
+      "symbol": "SOLUSD",
+      "side": "long",
+      "qty": 9.289400628,
+      "avg_entry_price": 59.163426807,
+      "current_price": 59.405,
+      "unrealized_pl_usd": 2.24407,
+      "unrealized_pl_pct": 0.40800000000000003
+    }
+  ],
+  "ordenes_resumen": {
+    "total": 75,
+    "por_estado": {
+      "new": 3,
+      "filled": 65,
+      "canceled": 2,
+      "expired": 5
+    },
+    "por_simbolo": {
+      "NVDA": {
+        "total": 6,
+        "filled": 1,
+        "canceled": 0,
+        "expired": 3,
+        "rejected": 0
+      },
+      "SOL/USD": {
+        "total": 49,
+        "filled": 49,
+        "canceled": 0,
+        "expired": 0,
+        "rejected": 0
+      },
+      "AMD": {
+        "total": 4,
+        "filled": 1,
+        "canceled": 0,
+        "expired": 2,
+        "rejected": 0
+      },
+      "DOGE/USD": {
+        "total": 4,
+        "filled": 4,
+        "canceled": 0,
+        "expired": 0,
+        "rejected": 0
+      },
+      "LINK/USD": {
+        "total": 3,
+        "filled": 3,
+        "canceled": 0,
+        "expired": 0,
+        "rejected": 0
+      },
+      "ETH/USD": {
+        "total": 4,
+        "filled": 2,
+        "canceled": 2,
+        "expired": 0,
+        "rejected": 0
+      },
+      "AVAX/USD": {
+        "total": 5,
+        "filled": 5,
+        "canceled": 0,
+        "expired": 0,
+        "rejected": 0
+      }
+    },
+    "ultimas_25": [
+      {
+        "symbol": "NVDA",
+        "side": "buy",
+        "type": "limit",
+        "status": "new",
+        "filled_qty": 0.0,
+        "filled_avg_price": 0.0,
+        "created_at": "2026-12-28T19:56:12.778313047Z",
+        "filled_at": "None"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "market",
+        "status": "filled",
+        "filled_qty": 0.16566275,
+        "filled_avg_price": 59.17,
+        "created_at": "2026-12-28T19:56:12.689899Z",
+        "filled_at": "2026-12-28T19:56:12.692214Z"
+      },
+      {
+        "symbol": "AMD",
+        "side": "buy",
+        "type": "limit",
+        "status": "new",
+        "filled_qty": 0.0,
+        "filled_avg_price": 0.0,
+        "created_at": "2026-12-28T19:49:35.423216Z",
+        "filled_at": "None"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "market",
+        "status": "filled",
+        "filled_qty": 0.165830879,
+        "filled_avg_price": 59.12,
+        "created_at": "2026-12-28T19:49:35.379257Z",
+        "filled_at": "2026-12-28T19:49:35.381568Z"
+      },
+      {
+        "symbol": "NVDA",
+        "side": "buy",
+        "type": "limit",
+        "status": "new",
+        "filled_qty": 0.0,
+        "filled_avg_price": 0.0,
+        "created_at": "2026-12-28T18:41:49.206526Z",
+        "filled_at": "None"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "market",
+        "status": "filled",
+        "filled_qty": 0.166183372,
+        "filled_avg_price": 59.01,
+        "created_at": "2026-12-28T18:41:49.153845Z",
+        "filled_at": "2026-12-28T18:41:49.155697Z"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "market",
+        "status": "filled",
+        "filled_qty": 0.165383292,
+        "filled_avg_price": 59.2727,
+        "created_at": "2026-12-28T13:45:38.249419Z",
+        "filled_at": "2026-12-28T13:45:38.252193Z"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "market",
+        "status": "filled",
+        "filled_qty": 0.165774798,
+        "filled_avg_price": 59.1555,
+        "created_at": "2026-12-28T05:30:35.275092Z",
+        "filled_at": "2026-12-28T05:30:35.279315Z"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "limit",
+        "status": "filled",
+        "filled_qty": 0.1647,
+        "filled_avg_price": 60.7017,
+        "created_at": "2026-12-27T19:01:36.80021Z",
+        "filled_at": "2026-12-27T20:15:02.788411Z"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "market",
+        "status": "filled",
+        "filled_qty": 0.160366168,
+        "filled_avg_price": 61.125,
+        "created_at": "2026-12-27T19:01:36.635603Z",
+        "filled_at": "2026-12-27T19:01:36.638257Z"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "limit",
+        "status": "filled",
+        "filled_qty": 0.1648,
+        "filled_avg_price": 60.6859,
+        "created_at": "2026-12-27T18:33:11.871264Z",
+        "filled_at": "2026-12-27T20:15:23.355857Z"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "market",
+        "status": "filled",
+        "filled_qty": 0.160582346,
+        "filled_avg_price": 61.066,
+        "created_at": "2026-12-27T18:33:11.664146Z",
+        "filled_at": "2026-12-27T18:33:11.666559Z"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "limit",
+        "status": "filled",
+        "filled_qty": 0.1661,
+        "filled_avg_price": 60.2032,
+        "created_at": "2026-12-27T17:45:52.583207Z",
+        "filled_at": "2026-12-27T17:49:43.015528Z"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "market",
+        "status": "filled",
+        "filled_qty": 0.161674168,
+        "filled_avg_price": 60.63,
+        "created_at": "2026-12-27T17:45:52.35082Z",
+        "filled_at": "2026-12-27T17:45:52.3532Z"
+      },
+      {
+        "symbol": "DOGE/USD",
+        "side": "buy",
+        "type": "limit",
+        "status": "filled",
+        "filled_qty": 207.8181,
+        "filled_avg_price": 0.048119,
+        "created_at": "2026-12-27T15:08:57.512042Z",
+        "filled_at": "2026-12-27T22:33:35.531641Z"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "market",
+        "status": "filled",
+        "filled_qty": 0.162311207,
+        "filled_avg_price": 60.402,
+        "created_at": "2026-12-27T15:08:57.474486Z",
+        "filled_at": "2026-12-27T15:08:57.476917Z"
+      },
+      {
+        "symbol": "LINK/USD",
+        "side": "buy",
+        "type": "limit",
+        "status": "filled",
+        "filled_qty": 1.2805,
+        "filled_avg_price": 7.8092,
+        "created_at": "2026-12-27T11:29:47.479404Z",
+        "filled_at": "2026-12-27T12:45:50.788577Z"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "market",
+        "status": "filled",
+        "filled_qty": 0.162743649,
+        "filled_avg_price": 60.27,
+        "created_at": "2026-12-27T11:29:47.393517Z",
+        "filled_at": "2026-12-27T11:29:47.396076Z"
+      },
+      {
+        "symbol": "DOGE/USD",
+        "side": "buy",
+        "type": "limit",
+        "status": "filled",
+        "filled_qty": 207.8527,
+        "filled_avg_price": 0.048111,
+        "created_at": "2026-12-27T04:58:53.341393Z",
+        "filled_at": "2026-12-27T13:33:41.32898Z"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "market",
+        "status": "filled",
+        "filled_qty": 0.163679676,
+        "filled_avg_price": 59.906,
+        "created_at": "2026-12-27T04:58:53.156794Z",
+        "filled_at": "2026-12-27T04:58:53.159162Z"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "market",
+        "status": "filled",
+        "filled_qty": 0.162553684,
+        "filled_avg_price": 60.31,
+        "created_at": "2026-12-26T19:01:45.831076Z",
+        "filled_at": "2026-12-26T19:01:45.833944Z"
+      },
+      {
+        "symbol": "ETH/USD",
+        "side": "buy",
+        "type": "limit",
+        "status": "filled",
+        "filled_qty": 0.0064,
+        "filled_avg_price": 1573.19,
+        "created_at": "2026-12-26T18:15:41.770649Z",
+        "filled_at": "2026-12-26T21:19:30.59454Z"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "market",
+        "status": "filled",
+        "filled_qty": 0.16277202,
+        "filled_avg_price": 60.243,
+        "created_at": "2026-12-26T18:15:41.735222Z",
+        "filled_at": "2026-12-26T18:15:41.737604Z"
+      },
+      {
+        "symbol": "AVAX/USD",
+        "side": "buy",
+        "type": "limit",
+        "status": "filled",
+        "filled_qty": 1.7595,
+        "filled_avg_price": 5.6835,
+        "created_at": "2026-12-26T17:17:15.227121Z",
+        "filled_at": "2026-12-26T19:41:14.249867Z"
+      },
+      {
+        "symbol": "SOL/USD",
+        "side": "buy",
+        "type": "market",
+        "status": "filled",
+        "filled_qty": 0.163132243,
+        "filled_avg_price": 60.08,
+        "created_at": "2026-12-26T17:17:15.15088Z",
+        "filled_at": "2026-12-26T17:17:15.153544Z"
+      }
+    ]
+  },
+  "cruce_datos_bot": {
+    "abiertas_alpaca": 8,
+    "meta_abiertas": 2,
+    "estado_bot_abiertas": 3,
+    "solo_en_alpaca": [
+      "BTCUSD",
+      "DOGEUSD",
+      "ETHUSD",
+      "LINKUSD",
+      "NVDA",
+      "SOLUSD"
+    ],
+    "solo_en_meta": []
+  }
+}

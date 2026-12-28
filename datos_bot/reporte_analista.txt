@@ -1,8 +1,8 @@
 === REPORTE ANALISTA DE RESULTADOS (SIMULADO) ===
-Fecha/Hora MX: 2026-12-28 13:56:12
+Fecha/Hora MX: 2026-12-28 14:17:38
 Trades cerrados: 12 | Win rate: 66.7%
 PnL neto total: +329.81 MXN | Promedio: +27.48 MXN
-Posiciones abiertas: 3 | Flotante total: +38.67 MXN
+Posiciones abiertas: 3 | Flotante total: +29.12 MXN
 
 --- Por mes ---
 - 2026-12: 12 trades | Total +329.81 MXN | Prom +27.48 MXN | WR 66.7%
@@ -22,4 +22,4 @@ Posiciones abiertas: 3 | Flotante total: +38.67 MXN
 [MANTENER] RIESGO_SL_TP: PnL acumulado de 329.81 MXN y win rate de 66.7%. Mantén los topes actuales y revisa cambios de uno en uno.
 [REFORZAR] SEGMENTO_FUERTE: Mejor rendimiento en UNG (+139.76 MXN) y carril ESTRUCTURAL en horario 12:00. Úsalo como referencia en tu revisión semanal/mensual.
 [VIGILAR] MOTIVO_SALIDA: Salida con mayor impacto negativo: STOP_LOSS_AUTO_PRUEBA_MANUAL (-216.84 MXN en 4 cierre(s)).
-[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de +38.67 MXN.
+[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de +29.12 MXN.

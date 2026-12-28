@@ -1,0 +1,33 @@
+=== REPORTE SEMANAL ALPACA PAPER TRADING (USD) ===
+Generado (UTC): 2026-12-28 20:17:38
+Ventana: ultimos 7 dias (desde 2026-12-21 20:17:38 UTC)
+
+--- 1. CUENTA ---
+Equity: 100001.39 USD | Cash: 99251.99 USD | Buying Power: 198494.94 USD
+Cambio vs last_equity: -21.29 USD (-0.02%)
+Unrealized P/L abierto: +1.61 USD
+
+--- 2. POSICIONES ABIERTAS (8) ---
+  * AMD (long) | qty=0.021214965 | entry=470.8940 | actual=479.8675 | PnL=+0.19 USD (+1.91%)
+  * AVAXUSD (long) | qty=8.691896454 | entry=5.7184 | actual=5.5470 | PnL=-1.49 USD (-3.00%)
+  * BTCUSD (long) | qty=0.000646849 | entry=45364.5006 | actual=48663.1300 | PnL=+2.13 USD (+7.27%)
+  * DOGEUSD (long) | qty=824.6573557 | entry=0.0484 | actual=0.0471 | PnL=-1.12 USD (-2.81%)
+  * ETHUSD (long) | qty=0.019517307 | entry=1531.0668 | actual=1551.7800 | PnL=+0.40 USD (+1.35%)
+  * LINKUSD (long) | qty=3.8488181 | entry=7.7829 | actual=7.4408 | PnL=-1.32 USD (-4.40%)
+  * NVDA (long) | qty=0.07 | entry=133.9480 | actual=142.0700 | PnL=+0.57 USD (+6.06%)
+  * SOLUSD (long) | qty=9.289400628 | entry=59.1634 | actual=59.4050 | PnL=+2.24 USD (+0.41%)
+
+--- 3. ORDENES (7d, total=75) ---
+Por estado: canceled=2, expired=5, filled=65, new=3
+  * SOL/USD: total=49 | filled=49 | canceled=0 | expired=0 | rejected=0
+  * NVDA: total=6 | filled=1 | canceled=0 | expired=3 | rejected=0
+  * AVAX/USD: total=5 | filled=5 | canceled=0 | expired=0 | rejected=0
+  * AMD: total=4 | filled=1 | canceled=0 | expired=2 | rejected=0
+  * DOGE/USD: total=4 | filled=4 | canceled=0 | expired=0 | rejected=0
+  * ETH/USD: total=4 | filled=2 | canceled=2 | expired=0 | rejected=0
+  * LINK/USD: total=3 | filled=3 | canceled=0 | expired=0 | rejected=0
+
+--- 4. CRUCE CON ./datos_bot/ ---
+Abiertas Alpaca=8 | posiciones_alpaca.json(abierta)=2 | estado_bot.json=3
+Solo en Alpaca (sin meta abierta): BTCUSD, DOGEUSD, ETHUSD, LINKUSD, NVDA, SOLUSD
+Solo en posiciones_alpaca.json: ninguno
