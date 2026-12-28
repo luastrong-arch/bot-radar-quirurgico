@@ -50,10 +50,11 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
           OPERAR_SENALES_DEMO: "true"
-          MODO_ESTRES_DEMO: "true"
+          MODO_ESTRES_DEMO: "false"
           USAR_ORDENES_LIMIT: "true"
           DESCUENTO_LIMIT_PCT: "0.6"
           MAX_EDAD_ORDEN_MIN: "720"
+          COOLDOWN_CIERRE_MIN: "240"
           MONTO_PRUEBA_USD: "10"
           MAX_POSICIONES_ABIERTAS: "8"
           MAX_ORDENES_POR_CORRIDA: "2"
@@ -61,6 +62,13 @@ jobs:
           CONFIANZA_MIN_CUANTITATIVA: "0.55"
           WATCHLIST_ALPACA: "BTC/USD,ETH/USD,SOL/USD,AVAX/USD,LINK/USD,DOGE/USD,SPY,QQQ,NVDA,AMD"
         run: python ejecutar_senal_alpaca.py
+
+      - name: Generar reporte semanal de Alpaca
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
+          ALPACA_REPORTE_DIAS: "7"
+        run: python resumen_alpaca_semanal.py
 
       - name: Guardar diario y archivos JSON actualizados
         run: |
