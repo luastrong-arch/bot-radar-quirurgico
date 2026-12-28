@@ -1,21 +1,21 @@
 {
-  "fecha_hora": "2026-12-28 12:41:45",
+  "fecha_hora": "2026-12-28 13:49:31",
   "motivo": "PRUEBA_MANUAL",
-  "vix_ref": 15.76,
+  "vix_ref": 15.61,
   "umbrales_rsi": {
     "compra": 38.0,
     "venta": 62.0
   },
-  "resumen_radar": "2 candidato(s) de 6 evaluados | VIX 15.76",
+  "resumen_radar": "3 candidato(s) de 6 evaluados | VIX 15.61",
   "candidatos": [
     {
       "activo": "IONQ",
       "lado": "COMPRA",
-      "fecha_hora": "2026-12-28 12:41:45",
-      "precio": 29.3003,
-      "rsi": 34.23,
-      "macd_hist": -0.21879,
-      "macd_prev": -0.25275,
+      "fecha_hora": "2026-12-28 13:49:31",
+      "precio": 29.505,
+      "rsi": 30.98,
+      "macd_hist": -0.15498,
+      "macd_prev": -0.20094,
       "tendencia_macd": "SUBIENDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_BAJO_38.0"
@@ -23,14 +23,26 @@
     {
       "activo": "UNG",
       "lado": "COMPRA",
-      "fecha_hora": "2026-12-28 12:41:45",
-      "precio": 8.925,
-      "rsi": 12.94,
-      "macd_hist": -0.14763,
-      "macd_prev": -0.15423,
+      "fecha_hora": "2026-12-28 13:49:31",
+      "precio": 8.9597,
+      "rsi": 15.9,
+      "macd_hist": -0.12891,
+      "macd_prev": -0.14283,
       "tendencia_macd": "SUBIENDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_BAJO_38.0"
+    },
+    {
+      "activo": "SMH",
+      "lado": "VENTA",
+      "fecha_hora": "2026-12-28 13:49:31",
+      "precio": 449.18,
+      "rsi": 63.88,
+      "macd_hist": 0.11896,
+      "macd_prev": -0.03137,
+      "tendencia_macd": "SUBIENDO",
+      "factor_activo": 1.0,
+      "motivo_senal": "RSI_ALTO_62.0"
     }
   ]
 }

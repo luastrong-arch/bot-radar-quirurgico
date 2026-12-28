@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-28 12:41:47",
+  "fecha_hora": "2026-12-28 13:49:33",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
@@ -14,7 +14,7 @@
       "lado": "COMPRA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 29.3003,
+      "precio_ref": 29.505,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -23,7 +23,16 @@
       "lado": "COMPRA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 8.925,
+      "precio_ref": 8.9597,
+      "luz_verde": true,
+      "bloqueo": null
+    },
+    {
+      "activo": "SMH",
+      "lado": "VENTA",
+      "carril": "ESTRUCTURAL",
+      "tamano_norm": 1.0,
+      "precio_ref": 449.18,
       "luz_verde": true,
       "bloqueo": null
     }
