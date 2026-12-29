@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-29 10:16:56",
+  "fecha_hora": "2026-12-29 13:36:02",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
@@ -10,11 +10,20 @@
   },
   "plan": [
     {
+      "activo": "SOL-USD",
+      "lado": "COMPRA",
+      "carril": "RAPIDO",
+      "tamano_norm": 1.0,
+      "precio_ref": 58.73,
+      "luz_verde": true,
+      "bloqueo": null
+    },
+    {
       "activo": "BTC-USD",
       "lado": "COMPRA",
-      "carril": "ESTRUCTURAL",
+      "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 48091.5117,
+      "precio_ref": 47805.9102,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -23,7 +32,7 @@
       "lado": "COMPRA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 1540.35,
+      "precio_ref": 1526.41,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -32,7 +41,16 @@
       "lado": "COMPRA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 9.0314,
+      "precio_ref": 8.9851,
+      "luz_verde": true,
+      "bloqueo": null
+    },
+    {
+      "activo": "SMH",
+      "lado": "COMPRA",
+      "carril": "ESTRUCTURAL",
+      "tamano_norm": 1.0,
+      "precio_ref": 443.09,
       "luz_verde": true,
       "bloqueo": null
     }
