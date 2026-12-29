@@ -1,21 +1,21 @@
 {
-  "fecha_hora": "2026-12-29 07:11:25",
+  "fecha_hora": "2026-12-29 10:16:54",
   "motivo": "PRUEBA_MANUAL",
-  "vix_ref": 15.84,
+  "vix_ref": 15.81,
   "umbrales_rsi": {
     "compra": 38.0,
     "venta": 62.0
   },
-  "resumen_radar": "5 candidato(s) de 6 evaluados | VIX 15.84",
+  "resumen_radar": "3 candidato(s) de 6 evaluados | VIX 15.81",
   "candidatos": [
     {
       "activo": "BTC-USD",
       "lado": "COMPRA",
-      "fecha_hora": "2026-12-29 07:11:25",
-      "precio": 48278.1484,
-      "rsi": 31.93,
-      "macd_hist": -54.76722,
-      "macd_prev": -53.26088,
+      "fecha_hora": "2026-12-29 10:16:54",
+      "precio": 48091.5117,
+      "rsi": 32.42,
+      "macd_hist": -54.2507,
+      "macd_prev": -49.90532,
       "tendencia_macd": "BAJANDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_BAJO_38.0"
@@ -23,50 +23,26 @@
     {
       "activo": "ETH-USD",
       "lado": "COMPRA",
-      "fecha_hora": "2026-12-29 07:11:25",
-      "precio": 1548.21,
-      "rsi": 30.66,
-      "macd_hist": -2.11626,
-      "macd_prev": -2.0537,
+      "fecha_hora": "2026-12-29 10:16:54",
+      "precio": 1540.35,
+      "rsi": 27.61,
+      "macd_hist": -2.35015,
+      "macd_prev": -2.19837,
       "tendencia_macd": "BAJANDO",
-      "factor_activo": 1.0,
-      "motivo_senal": "RSI_BAJO_38.0"
-    },
-    {
-      "activo": "IONQ",
-      "lado": "COMPRA",
-      "fecha_hora": "2026-12-29 07:11:25",
-      "precio": 29.55,
-      "rsi": 35.57,
-      "macd_hist": -0.10871,
-      "macd_prev": -0.15785,
-      "tendencia_macd": "SUBIENDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_BAJO_38.0"
     },
     {
       "activo": "UNG",
       "lado": "COMPRA",
-      "fecha_hora": "2026-12-29 07:11:25",
-      "precio": 8.9696,
-      "rsi": 17.31,
-      "macd_hist": -0.11098,
-      "macd_prev": -0.12953,
+      "fecha_hora": "2026-12-29 10:16:54",
+      "precio": 9.0314,
+      "rsi": 19.39,
+      "macd_hist": -0.06256,
+      "macd_prev": -0.0828,
       "tendencia_macd": "SUBIENDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_BAJO_38.0"
-    },
-    {
-      "activo": "SMH",
-      "lado": "VENTA",
-      "fecha_hora": "2026-12-29 07:11:25",
-      "precio": 451.87,
-      "rsi": 66.2,
-      "macd_hist": 0.41157,
-      "macd_prev": 0.16715,
-      "tendencia_macd": "SUBIENDO",
-      "factor_activo": 1.0,
-      "motivo_senal": "RSI_ALTO_62.0"
     }
   ]
 }

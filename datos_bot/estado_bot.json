@@ -5,39 +5,39 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 1561.89,
-      "precio_actual": 1548.21,
+      "precio_actual": 1540.35,
       "tamano_norm": 1.0,
-      "duracion_min": 7257,
-      "pnl_flotante": 8.76,
-      "vix_ref": 15.84,
+      "duracion_min": 7442,
+      "pnl_flotante": 13.79,
+      "vix_ref": 15.81,
       "abierta_en": "2026-12-24 05:59:48",
-      "actualizado_en": "2026-12-29 07:11:27"
+      "actualizado_en": "2026-12-29 10:16:56"
     },
     {
       "activo": "BTC-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 49521.0,
-      "precio_actual": 48278.1484,
+      "precio_actual": 48091.5117,
       "tamano_norm": 1.0,
-      "duracion_min": 7048,
-      "pnl_flotante": 25.1,
-      "vix_ref": 15.84,
+      "duracion_min": 7233,
+      "pnl_flotante": 28.87,
+      "vix_ref": 15.81,
       "abierta_en": "2026-12-24 09:29:01",
-      "actualizado_en": "2026-12-29 07:11:27"
+      "actualizado_en": "2026-12-29 10:16:56"
     },
     {
-      "activo": "IONQ",
+      "activo": "UNG",
       "lado": "COMPRA",
-      "carril": "ESTRUCTURAL",
-      "precio_entrada": 29.3003,
-      "precio_actual": 29.55,
+      "carril": "RAPIDO",
+      "precio_entrada": 9.0314,
+      "precio_actual": 9.0314,
       "tamano_norm": 1.0,
-      "duracion_min": 1106,
-      "pnl_flotante": 8.52,
-      "vix_ref": 15.84,
-      "abierta_en": "2026-12-28 12:41:47",
-      "actualizado_en": "2026-12-29 07:11:27"
+      "duracion_min": 0,
+      "pnl_flotante": 0.0,
+      "vix_ref": 15.81,
+      "abierta_en": "2026-12-29 10:16:56",
+      "actualizado_en": "2026-12-29 10:16:56"
     }
   ],
   "factores_activo": {
@@ -51,13 +51,13 @@
   "kill_switch": {
     "activo": false,
     "fecha": "2026-12-29",
-    "pnl_hoy_mxn": 0.0,
+    "pnl_hoy_mxn": 118.93,
     "limite_diario_mxn": -105.0,
     "motivo": null
   },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-29 07:11:25",
-  "ultima_actualizacion": "2026-12-29 07:11:27",
-  "vix_ref": 15.84
+  "ultima_evaluacion_radar": "2026-12-29 10:16:54",
+  "ultima_actualizacion": "2026-12-29 10:16:56",
+  "vix_ref": 15.81
 }
