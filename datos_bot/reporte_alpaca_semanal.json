@@ -1,13 +1,13 @@
 {
-  "generado_utc": "2026-12-28T23:55:31.962917+00:00",
+  "generado_utc": "2026-12-29T06:32:36.000898+00:00",
   "ventana_dias": 7,
   "cuenta": {
-    "equity_usd": 100008.12,
+    "equity_usd": 100010.53,
     "cash_usd": 99251.99,
-    "buying_power_usd": 198524.15,
-    "diff_dia_usd": -14.556436463157297,
-    "diff_dia_pct": -0.014553136330443929,
-    "unrealized_pl_usd": 8.348117
+    "buying_power_usd": 198524.29,
+    "diff_dia_usd": -12.146436463153805,
+    "diff_dia_pct": -0.012143682708660088,
+    "unrealized_pl_usd": 10.753765
   },
   "posiciones_abiertas": [
     {
@@ -15,79 +15,79 @@
       "side": "long",
       "qty": 0.021214965,
       "avg_entry_price": 470.894,
-      "current_price": 482.53,
-      "unrealized_pl_usd": 0.246857,
-      "unrealized_pl_pct": 2.471
+      "current_price": 486.99,
+      "unrealized_pl_usd": 0.341476,
+      "unrealized_pl_pct": 3.418
     },
     {
       "symbol": "AVAXUSD",
       "side": "long",
       "qty": 8.691896454,
       "avg_entry_price": 5.718373045,
-      "current_price": 5.6493,
-      "unrealized_pl_usd": -0.600375,
-      "unrealized_pl_pct": -1.208
+      "current_price": 5.64976,
+      "unrealized_pl_usd": -0.596377,
+      "unrealized_pl_pct": -1.2
     },
     {
       "symbol": "BTCUSD",
       "side": "long",
       "qty": 0.000646849,
       "avg_entry_price": 45364.50061824,
-      "current_price": 49054.2,
-      "unrealized_pl_usd": 2.386678,
-      "unrealized_pl_pct": 8.133
+      "current_price": 48928.35,
+      "unrealized_pl_usd": 2.305272,
+      "unrealized_pl_pct": 7.856000000000001
     },
     {
       "symbol": "DOGEUSD",
       "side": "long",
       "qty": 824.6573557,
       "avg_entry_price": 0.048432826,
-      "current_price": 0.0470702,
-      "unrealized_pl_usd": -1.123699,
-      "unrealized_pl_pct": -2.8129999999999997
+      "current_price": 0.047216,
+      "unrealized_pl_usd": -1.003464,
+      "unrealized_pl_pct": -2.512
     },
     {
       "symbol": "ETHUSD",
       "side": "long",
       "qty": 0.019517307,
       "avg_entry_price": 1531.066771825,
-      "current_price": 1574.6,
-      "unrealized_pl_usd": 0.849652,
-      "unrealized_pl_pct": 2.843
+      "current_price": 1572.4,
+      "unrealized_pl_usd": 0.806714,
+      "unrealized_pl_pct": 2.7
     },
     {
       "symbol": "LINKUSD",
       "side": "long",
       "qty": 3.8488181,
       "avg_entry_price": 7.78289017,
-      "current_price": 7.5325,
-      "unrealized_pl_usd": -0.963707,
-      "unrealized_pl_pct": -3.2169999999999996
+      "current_price": 7.6793,
+      "unrealized_pl_usd": -0.3987,
+      "unrealized_pl_pct": -1.331
     },
     {
       "symbol": "NVDA",
       "side": "long",
       "qty": 0.07,
       "avg_entry_price": 133.948,
-      "current_price": 141.8404,
-      "unrealized_pl_usd": 0.552468,
-      "unrealized_pl_pct": 5.892
+      "current_price": 142.5,
+      "unrealized_pl_usd": 0.59864,
+      "unrealized_pl_pct": 6.385000000000001
     },
     {
       "symbol": "SOLUSD",
       "side": "long",
       "qty": 9.289400628,
       "avg_entry_price": 59.163426807,
-      "current_price": 59.917,
-      "unrealized_pl_usd": 7.000243,
-      "unrealized_pl_pct": 1.274
+      "current_price": 60.1,
+      "unrealized_pl_usd": 8.700204,
+      "unrealized_pl_pct": 1.583
     }
   ],
   "ordenes_resumen": {
-    "total": 73,
+    "total": 72,
     "por_estado": {
       "expired": 8,
-      "filled": 63,
+      "filled": 62,
       "canceled": 2
     },
     "por_simbolo": {
@@ -99,8 +99,8 @@
         "rejected": 0
       },
       "SOL/USD": {
-        "total": 47,
-        "filled": 47,
+        "total": 46,
+        "filled": 46,
         "canceled": 0,
         "expired": 0,
         "rejected": 0

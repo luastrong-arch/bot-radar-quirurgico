@@ -1,10 +1,10 @@
 {
-  "fecha_hora": "2026-12-28 17:55:30",
+  "fecha_hora": "2026-12-29 00:32:34",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
-    "fecha": "2026-12-28",
-    "pnl_hoy_mxn": 139.76,
+    "fecha": "2026-12-29",
+    "pnl_hoy_mxn": 0.0,
     "limite_diario_mxn": -105.0,
     "motivo": null
   },
@@ -14,16 +14,16 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 60.04,
+      "precio_ref": 60.16,
       "luz_verde": true,
       "bloqueo": null
     },
     {
       "activo": "BTC-USD",
       "lado": "VENTA",
-      "carril": "RAPIDO",
+      "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 49009.7891,
+      "precio_ref": 48973.3789,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -32,7 +32,7 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 1573.0601,
+      "precio_ref": 1573.8101,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -59,7 +59,7 @@
       "lado": "VENTA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 451.88,
+      "precio_ref": 451.87,
       "luz_verde": true,
       "bloqueo": null
     }

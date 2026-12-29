@@ -5,26 +5,26 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 1561.89,
-      "precio_actual": 1573.0601,
+      "precio_actual": 1573.76,
       "tamano_norm": 1.0,
-      "duracion_min": 6462,
-      "pnl_flotante": -7.15,
+      "duracion_min": 6859,
+      "pnl_flotante": -7.6,
       "vix_ref": 15.43,
       "abierta_en": "2026-12-24 05:59:48",
-      "actualizado_en": "2026-12-28 17:55:30"
+      "actualizado_en": "2026-12-29 00:32:34"
     },
     {
       "activo": "BTC-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 49521.0,
-      "precio_actual": 49009.7891,
+      "precio_actual": 48973.3789,
       "tamano_norm": 1.0,
-      "duracion_min": 6253,
-      "pnl_flotante": 10.32,
+      "duracion_min": 6650,
+      "pnl_flotante": 11.06,
       "vix_ref": 15.43,
       "abierta_en": "2026-12-24 09:29:01",
-      "actualizado_en": "2026-12-28 17:55:30"
+      "actualizado_en": "2026-12-29 00:32:34"
     },
     {
       "activo": "IONQ",
@@ -33,11 +33,11 @@
       "precio_entrada": 29.3003,
       "precio_actual": 29.55,
       "tamano_norm": 1.0,
-      "duracion_min": 311,
+      "duracion_min": 708,
       "pnl_flotante": 8.52,
       "vix_ref": 15.43,
       "abierta_en": "2026-12-28 12:41:47",
-      "actualizado_en": "2026-12-28 17:55:30"
+      "actualizado_en": "2026-12-29 00:32:34"
     }
   ],
   "factores_activo": {
@@ -50,14 +50,14 @@
   "cooldowns": {},
   "kill_switch": {
     "activo": false,
-    "fecha": "2026-12-28",
-    "pnl_hoy_mxn": 139.76,
+    "fecha": "2026-12-29",
+    "pnl_hoy_mxn": 0.0,
     "limite_diario_mxn": -105.0,
     "motivo": null
   },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-28 17:55:28",
-  "ultima_actualizacion": "2026-12-28 17:55:30",
+  "ultima_evaluacion_radar": "2026-12-29 00:32:33",
+  "ultima_actualizacion": "2026-12-29 00:32:34",
   "vix_ref": 15.43
 }
