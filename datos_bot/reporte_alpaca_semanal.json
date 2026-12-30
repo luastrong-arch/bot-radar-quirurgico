@@ -1,13 +1,13 @@
 {
-  "generado_utc": "2026-12-30T12:23:56.463941+00:00",
+  "generado_utc": "2026-12-30T15:51:42.020112+00:00",
   "ventana_dias": 7,
   "cuenta": {
-    "equity_usd": 100010.61,
+    "equity_usd": 100008.17,
     "cash_usd": 99251.99,
-    "buying_power_usd": 198524.05,
-    "diff_dia_usd": 14.009850261791144,
-    "diff_dia_pct": 0.014010326591916457,
-    "unrealized_pl_usd": 10.801408
+    "buying_power_usd": 198523.81,
+    "diff_dia_usd": 11.569850261788815,
+    "diff_dia_pct": 0.011570243632747253,
+    "unrealized_pl_usd": 8.360958
   },
   "posiciones_abiertas": [
     {
@@ -15,92 +15,92 @@
       "side": "long",
       "qty": 0.021214965,
       "avg_entry_price": 470.894,
-      "current_price": 482.0,
-      "unrealized_pl_usd": 0.235613,
-      "unrealized_pl_pct": 2.358
+      "current_price": 479.6,
+      "unrealized_pl_usd": 0.184697,
+      "unrealized_pl_pct": 1.849
     },
     {
       "symbol": "AVAXUSD",
       "side": "long",
       "qty": 8.691896454,
       "avg_entry_price": 5.718456978,
-      "current_price": 5.6217,
-      "unrealized_pl_usd": -0.841002,
-      "unrealized_pl_pct": -1.6920000000000002
+      "current_price": 5.596693,
+      "unrealized_pl_usd": -1.05836,
+      "unrealized_pl_pct": -2.129
     },
     {
       "symbol": "BTCUSD",
       "side": "long",
       "qty": 0.000646849,
       "avg_entry_price": 45364.50061824,
-      "current_price": 48632.752,
-      "unrealized_pl_usd": 2.114065,
-      "unrealized_pl_pct": 7.204000000000001
+      "current_price": 48898.0,
+      "unrealized_pl_usd": 2.28564,
+      "unrealized_pl_pct": 7.789
     },
     {
       "symbol": "DOGEUSD",
       "side": "long",
       "qty": 824.6573557,
       "avg_entry_price": 0.048432942,
-      "current_price": 0.04686,
-      "unrealized_pl_usd": -1.297138,
-      "unrealized_pl_pct": -3.248
+      "current_price": 0.0465,
+      "unrealized_pl_usd": -1.594015,
+      "unrealized_pl_pct": -3.991
     },
     {
       "symbol": "ETHUSD",
       "side": "long",
       "qty": 0.019517307,
       "avg_entry_price": 1531.136570691,
-      "current_price": 1574.2,
-      "unrealized_pl_usd": 0.840482,
-      "unrealized_pl_pct": 2.8129999999999997
+      "current_price": 1576.4,
+      "unrealized_pl_usd": 0.88342,
+      "unrealized_pl_pct": 2.956
     },
     {
       "symbol": "LINKUSD",
       "side": "long",
       "qty": 3.8488181,
       "avg_entry_price": 7.782902646,
-      "current_price": 7.549,
-      "unrealized_pl_usd": -0.900249,
-      "unrealized_pl_pct": -3.005
+      "current_price": 7.5432,
+      "unrealized_pl_usd": -0.922572,
+      "unrealized_pl_pct": -3.08
     },
     {
       "symbol": "NVDA",
       "side": "long",
       "qty": 0.07,
       "avg_entry_price": 133.948,
-      "current_price": 140.6935,
-      "unrealized_pl_usd": 0.472185,
-      "unrealized_pl_pct": 5.0360000000000005
+      "current_price": 137.8716,
+      "unrealized_pl_usd": 0.274652,
+      "unrealized_pl_pct": 2.929
     },
     {
       "symbol": "SOLUSD",
       "side": "long",
       "qty": 9.289400628,
       "avg_entry_price": 59.167301674,
-      "current_price": 60.2629,
-      "unrealized_pl_usd": 10.177452,
-      "unrealized_pl_pct": 1.8519999999999999
+      "current_price": 60.0616,
+      "unrealized_pl_usd": 8.307496,
+      "unrealized_pl_pct": 1.5110000000000001
     }
   ],
   "ordenes_resumen": {
-    "total": 60,
+    "total": 57,
     "por_estado": {
       "expired": 6,
-      "filled": 52,
+      "filled": 49,
       "canceled": 2
     },
     "por_simbolo": {
       "NVDA": {
-        "total": 6,
-        "filled": 1,
+        "total": 5,
+        "filled": 0,
         "canceled": 0,
         "expired": 5,
         "rejected": 0
       },
       "SOL/USD": {
-        "total": 38,
-        "filled": 38,
+        "total": 37,
+        "filled": 37,
         "canceled": 0,
         "expired": 0,
         "rejected": 0
@@ -113,8 +113,8 @@
         "rejected": 0
       },
       "DOGE/USD": {
-        "total": 4,
-        "filled": 4,
+        "total": 3,
+        "filled": 3,
         "canceled": 0,
         "expired": 0,
         "rejected": 0
