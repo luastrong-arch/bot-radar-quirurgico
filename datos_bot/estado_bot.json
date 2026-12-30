@@ -5,26 +5,26 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 1561.89,
-      "precio_actual": 1535.9,
+      "precio_actual": 1568.88,
       "tamano_norm": 1.0,
-      "duracion_min": 7752,
-      "pnl_flotante": 16.64,
-      "vix_ref": 15.53,
+      "duracion_min": 8243,
+      "pnl_flotante": -4.48,
+      "vix_ref": 15.55,
       "abierta_en": "2026-12-24 05:59:48",
-      "actualizado_en": "2026-12-29 15:27:33"
+      "actualizado_en": "2026-12-29 23:38:39"
     },
     {
       "activo": "BTC-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 49521.0,
-      "precio_actual": 47996.2188,
+      "precio_actual": 48534.1719,
       "tamano_norm": 1.0,
-      "duracion_min": 7543,
-      "pnl_flotante": 30.79,
-      "vix_ref": 15.53,
+      "duracion_min": 8034,
+      "pnl_flotante": 19.93,
+      "vix_ref": 15.55,
       "abierta_en": "2026-12-24 09:29:01",
-      "actualizado_en": "2026-12-29 15:27:33"
+      "actualizado_en": "2026-12-29 23:38:39"
     },
     {
       "activo": "UNG",
@@ -33,11 +33,11 @@
       "precio_entrada": 9.0314,
       "precio_actual": 9.055,
       "tamano_norm": 1.0,
-      "duracion_min": 310,
+      "duracion_min": 801,
       "pnl_flotante": 2.61,
-      "vix_ref": 15.53,
+      "vix_ref": 15.55,
       "abierta_en": "2026-12-29 10:16:56",
-      "actualizado_en": "2026-12-29 15:27:33"
+      "actualizado_en": "2026-12-29 23:38:39"
     }
   ],
   "factores_activo": {
@@ -57,7 +57,7 @@
   },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-29 15:27:31",
-  "ultima_actualizacion": "2026-12-29 15:27:33",
-  "vix_ref": 15.53
+  "ultima_evaluacion_radar": "2026-12-29 23:38:38",
+  "ultima_actualizacion": "2026-12-29 23:38:39",
+  "vix_ref": 15.55
 }
