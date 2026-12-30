@@ -5,26 +5,26 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 1561.89,
-      "precio_actual": 1568.88,
+      "precio_actual": 1575.84,
       "tamano_norm": 1.0,
-      "duracion_min": 8243,
-      "pnl_flotante": -4.48,
-      "vix_ref": 15.55,
+      "duracion_min": 8648,
+      "pnl_flotante": -8.93,
+      "vix_ref": 15.57,
       "abierta_en": "2026-12-24 05:59:48",
-      "actualizado_en": "2026-12-29 23:38:39"
+      "actualizado_en": "2026-12-30 06:23:54"
     },
     {
       "activo": "BTC-USD",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 49521.0,
-      "precio_actual": 48534.1719,
+      "precio_actual": 48664.5312,
       "tamano_norm": 1.0,
-      "duracion_min": 8034,
-      "pnl_flotante": 19.93,
-      "vix_ref": 15.55,
+      "duracion_min": 8439,
+      "pnl_flotante": 17.3,
+      "vix_ref": 15.57,
       "abierta_en": "2026-12-24 09:29:01",
-      "actualizado_en": "2026-12-29 23:38:39"
+      "actualizado_en": "2026-12-30 06:23:54"
     },
     {
       "activo": "UNG",
@@ -33,11 +33,11 @@
       "precio_entrada": 9.0314,
       "precio_actual": 9.055,
       "tamano_norm": 1.0,
-      "duracion_min": 801,
+      "duracion_min": 1206,
       "pnl_flotante": 2.61,
-      "vix_ref": 15.55,
+      "vix_ref": 15.57,
       "abierta_en": "2026-12-29 10:16:56",
-      "actualizado_en": "2026-12-29 23:38:39"
+      "actualizado_en": "2026-12-30 06:23:54"
     }
   ],
   "factores_activo": {
@@ -50,14 +50,14 @@
   "cooldowns": {},
   "kill_switch": {
     "activo": false,
-    "fecha": "2026-12-29",
-    "pnl_hoy_mxn": 118.93,
+    "fecha": "2026-12-30",
+    "pnl_hoy_mxn": 0.0,
     "limite_diario_mxn": -105.0,
     "motivo": null
   },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-29 23:38:38",
-  "ultima_actualizacion": "2026-12-29 23:38:39",
-  "vix_ref": 15.55
+  "ultima_evaluacion_radar": "2026-12-30 06:23:51",
+  "ultima_actualizacion": "2026-12-30 06:23:54",
+  "vix_ref": 15.57
 }
