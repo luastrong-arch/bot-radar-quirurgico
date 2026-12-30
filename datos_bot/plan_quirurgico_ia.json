@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2026-12-30 13:00:04",
+  "fecha_hora": "2026-12-30 14:21:46",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
@@ -10,11 +10,20 @@
   },
   "plan": [
     {
+      "activo": "SOL-USD",
+      "lado": "COMPRA",
+      "carril": "ESTRUCTURAL",
+      "tamano_norm": 1.0,
+      "precio_ref": 58.92,
+      "luz_verde": true,
+      "bloqueo": null
+    },
+    {
       "activo": "IONQ",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 34.2569,
+      "precio_ref": 34.375,
       "luz_verde": true,
       "bloqueo": null
     },
@@ -23,7 +32,7 @@
       "lado": "COMPRA",
       "carril": "RAPIDO",
       "tamano_norm": 1.0,
-      "precio_ref": 437.02,
+      "precio_ref": 436.41,
       "luz_verde": true,
       "bloqueo": null
     }
