@@ -1,13 +1,13 @@
 {
-  "generado_utc": "2026-12-31T20:38:25.681398+00:00",
+  "generado_utc": "2026-12-31T20:59:54.704997+00:00",
   "ventana_dias": 7,
   "cuenta": {
-    "equity_usd": 99999.09,
+    "equity_usd": 99998.88,
     "cash_usd": 99251.99,
-    "buying_power_usd": 198523.26,
-    "diff_dia_usd": -28.958350217726547,
-    "diff_dia_pct": -0.02895023015578362,
-    "unrealized_pl_usd": -0.7231799999999995
+    "buying_power_usd": 198523.33,
+    "diff_dia_usd": -29.168350217718398,
+    "diff_dia_pct": -0.029160171270756288,
+    "unrealized_pl_usd": -0.9395549999999999
   },
   "posiciones_abiertas": [
     {
@@ -15,9 +15,9 @@
       "side": "long",
       "qty": 0.021214965,
       "avg_entry_price": 470.894,
-      "current_price": 464.265,
-      "unrealized_pl_usd": -0.140634,
-      "unrealized_pl_pct": -1.4080000000000001
+      "current_price": 466.34,
+      "unrealized_pl_usd": -0.096613,
+      "unrealized_pl_pct": -0.967
     },
     {
       "symbol": "AVAXUSD",
@@ -33,9 +33,9 @@
       "side": "long",
       "qty": 0.000646849,
       "avg_entry_price": 45364.50061824,
-      "current_price": 49200.0,
-      "unrealized_pl_usd": 2.480989,
-      "unrealized_pl_pct": 8.455
+      "current_price": 49100.0,
+      "unrealized_pl_usd": 2.416304,
+      "unrealized_pl_pct": 8.234
     },
     {
       "symbol": "DOGEUSD",
@@ -69,18 +69,18 @@
       "side": "long",
       "qty": 0.07,
       "avg_entry_price": 133.948,
-      "current_price": 134.75,
-      "unrealized_pl_usd": 0.05614,
-      "unrealized_pl_pct": 0.599
+      "current_price": 134.94,
+      "unrealized_pl_usd": 0.06944,
+      "unrealized_pl_pct": 0.741
     },
     {
       "symbol": "SOLUSD",
       "side": "long",
       "qty": 9.289400628,
       "avg_entry_price": 59.167301674,
-      "current_price": 59.33,
-      "unrealized_pl_usd": 1.51137,
-      "unrealized_pl_pct": 0.27499999999999997
+      "current_price": 59.3075,
+      "unrealized_pl_usd": 1.302359,
+      "unrealized_pl_pct": 0.23700000000000002
     }
   ],
   "ordenes_resumen": {
