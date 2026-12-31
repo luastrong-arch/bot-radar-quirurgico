@@ -1,26 +1,27 @@
 === REPORTE ANALISTA DE RESULTADOS (SIMULADO) ===
-Fecha/Hora MX: 2026-12-30 14:51:29
-Trades cerrados: 13 | Win rate: 69.2%
-PnL neto total: +448.74 MXN | Promedio: +34.52 MXN
-Posiciones abiertas: 3 | Flotante total: +22.62 MXN
+Fecha/Hora MX: 2026-12-30 23:39:41
+Trades cerrados: 14 | Win rate: 64.3%
+PnL neto total: +393.95 MXN | Promedio: +28.14 MXN
+Posiciones abiertas: 3 | Flotante total: -39.49 MXN
 
 --- Por mes ---
-- 2026-12: 13 trades | Total +448.74 MXN | Prom +34.52 MXN | WR 69.2%
+- 2026-12: 14 trades | Total +393.95 MXN | Prom +28.14 MXN | WR 64.3%
 
 --- Por semana ---
 - 2026-12-S3: 6 trades | Total +110.56 MXN | Prom +18.43 MXN | WR 66.7%
 - 2026-12-S4: 6 trades | Total +219.25 MXN | Prom +36.54 MXN | WR 66.7%
-- 2026-12-S5: 1 trades | Total +118.93 MXN | Prom +118.93 MXN | WR 100.0%
+- 2026-12-S5: 2 trades | Total +64.14 MXN | Prom +32.07 MXN | WR 50.0%
 
 --- Por activo ---
 - BTC-USD: 2 trades | Total +8.43 MXN | Prom +4.21 MXN | WR 50.0%
-- ETH-USD: 3 trades | Total +53.23 MXN | Prom +17.74 MXN | WR 66.7%
+- ETH-USD: 4 trades | Total -1.56 MXN | Prom -0.39 MXN | WR 50.0%
 - IONQ: 2 trades | Total +178.78 MXN | Prom +89.39 MXN | WR 100.0%
 - SOL-USD: 5 trades | Total +68.54 MXN | Prom +13.71 MXN | WR 60.0%
 - UNG: 1 trades | Total +139.76 MXN | Prom +139.76 MXN | WR 100.0%
 
 --- Recomendaciones (ajuste manual guiado) ---
-[MANTENER] RIESGO_SL_TP: PnL acumulado de 448.74 MXN y win rate de 69.2%. Mantén los topes actuales y revisa cambios de uno en uno.
+[MANTENER] RIESGO_SL_TP: PnL acumulado de 393.95 MXN y win rate de 64.3%. Mantén los topes actuales y revisa cambios de uno en uno.
 [REFORZAR] SEGMENTO_FUERTE: Mejor rendimiento en IONQ (+178.78 MXN) y carril ESTRUCTURAL en horario 12:00. Úsalo como referencia en tu revisión semanal/mensual.
-[VIGILAR] MOTIVO_SALIDA: Salida con mayor impacto negativo: STOP_LOSS_AUTO_PRUEBA_MANUAL (-216.84 MXN en 4 cierre(s)).
-[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de +22.62 MXN.
+[VIGILAR] OBSERVAR_ETH-USD: ETH-USD lleva -1.56 MXN en 4 cierre(s). Vigílalo antes de hacer cambios manuales.
+[VIGILAR] MOTIVO_SALIDA: Salida con mayor impacto negativo: STOP_LOSS_AUTO_PRUEBA_MANUAL (-271.63 MXN en 5 cierre(s)).
+[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de -39.49 MXN.
