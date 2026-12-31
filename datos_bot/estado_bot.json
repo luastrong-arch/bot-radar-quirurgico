@@ -5,13 +5,13 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 49521.0,
-      "precio_actual": 51195.2695,
+      "precio_actual": 50962.4297,
       "tamano_norm": 1.0,
-      "duracion_min": 9472,
-      "pnl_flotante": -33.81,
-      "vix_ref": 16.82,
+      "duracion_min": 9899,
+      "pnl_flotante": -29.11,
+      "vix_ref": 17.9,
       "abierta_en": "2026-12-24 09:29:01",
-      "actualizado_en": "2026-12-30 23:39:40"
+      "actualizado_en": "2026-12-31 06:47:09"
     },
     {
       "activo": "UNG",
@@ -20,11 +20,11 @@
       "precio_entrada": 9.0314,
       "precio_actual": 8.9801,
       "tamano_norm": 1.0,
-      "duracion_min": 2239,
+      "duracion_min": 2666,
       "pnl_flotante": -5.68,
-      "vix_ref": 16.82,
+      "vix_ref": 17.9,
       "abierta_en": "2026-12-29 10:16:56",
-      "actualizado_en": "2026-12-30 23:39:40"
+      "actualizado_en": "2026-12-31 06:47:09"
     },
     {
       "activo": "IONQ",
@@ -33,11 +33,11 @@
       "precio_entrada": 33.92,
       "precio_actual": 33.92,
       "tamano_norm": 1.0,
-      "duracion_min": 0,
+      "duracion_min": 427,
       "pnl_flotante": 0.0,
-      "vix_ref": 16.82,
+      "vix_ref": 17.9,
       "abierta_en": "2026-12-30 23:39:40",
-      "actualizado_en": "2026-12-30 23:39:40"
+      "actualizado_en": "2026-12-31 06:47:09"
     }
   ],
   "factores_activo": {
@@ -47,19 +47,17 @@
     "IONQ": 1.0,
     "UNG": 1.0
   },
-  "cooldowns": {
-    "ETH-USD": "2026-12-31 01:39:40"
-  },
+  "cooldowns": {},
   "kill_switch": {
     "activo": false,
-    "fecha": "2026-12-30",
-    "pnl_hoy_mxn": -54.79,
+    "fecha": "2026-12-31",
+    "pnl_hoy_mxn": 0.0,
     "limite_diario_mxn": -105.0,
     "motivo": null
   },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-30 23:39:38",
-  "ultima_actualizacion": "2026-12-30 23:39:40",
-  "vix_ref": 16.82
+  "ultima_evaluacion_radar": "2026-12-31 06:47:07",
+  "ultima_actualizacion": "2026-12-31 06:47:09",
+  "vix_ref": 17.9
 }

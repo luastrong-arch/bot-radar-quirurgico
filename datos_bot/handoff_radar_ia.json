@@ -1,21 +1,33 @@
 {
-  "fecha_hora": "2026-12-30 23:39:38",
+  "fecha_hora": "2026-12-31 06:47:07",
   "motivo": "PRUEBA_MANUAL",
-  "vix_ref": 16.82,
+  "vix_ref": 17.9,
   "umbrales_rsi": {
     "compra": 38.0,
     "venta": 62.0
   },
-  "resumen_radar": "4 candidato(s) de 6 evaluados | VIX 16.82",
+  "resumen_radar": "5 candidato(s) de 6 evaluados | VIX 17.9",
   "candidatos": [
+    {
+      "activo": "SOL-USD",
+      "lado": "VENTA",
+      "fecha_hora": "2026-12-31 06:47:07",
+      "precio": 62.32,
+      "rsi": 73.04,
+      "macd_hist": 0.09263,
+      "macd_prev": 0.01906,
+      "tendencia_macd": "SUBIENDO",
+      "factor_activo": 1.0,
+      "motivo_senal": "RSI_ALTO_62.0"
+    },
     {
       "activo": "BTC-USD",
       "lado": "VENTA",
-      "fecha_hora": "2026-12-30 23:39:38",
-      "precio": 51168.3516,
-      "rsi": 77.32,
-      "macd_hist": 242.37825,
-      "macd_prev": 269.83369,
+      "fecha_hora": "2026-12-31 06:47:07",
+      "precio": 50962.4297,
+      "rsi": 70.26,
+      "macd_hist": -18.33482,
+      "macd_prev": 2.94066,
       "tendencia_macd": "BAJANDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_ALTO_62.0"
@@ -23,11 +35,11 @@
     {
       "activo": "ETH-USD",
       "lado": "VENTA",
-      "fecha_hora": "2026-12-30 23:39:38",
-      "precio": 1647.47,
-      "rsi": 78.72,
-      "macd_hist": 7.46049,
-      "macd_prev": 8.0946,
+      "fecha_hora": "2026-12-31 06:47:07",
+      "precio": 1638.72,
+      "rsi": 75.1,
+      "macd_hist": -0.70937,
+      "macd_prev": -0.15841,
       "tendencia_macd": "BAJANDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_ALTO_62.0"
@@ -35,7 +47,7 @@
     {
       "activo": "IONQ",
       "lado": "VENTA",
-      "fecha_hora": "2026-12-30 23:39:38",
+      "fecha_hora": "2026-12-31 06:47:07",
       "precio": 33.92,
       "rsi": 72.17,
       "macd_hist": 0.32709,
@@ -47,7 +59,7 @@
     {
       "activo": "SMH",
       "lado": "COMPRA",
-      "fecha_hora": "2026-12-30 23:39:38",
+      "fecha_hora": "2026-12-31 06:47:07",
       "precio": 437.4,
       "rsi": 16.52,
       "macd_hist": -0.81691,
