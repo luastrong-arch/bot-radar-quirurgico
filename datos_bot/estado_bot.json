@@ -5,39 +5,39 @@
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 49521.0,
-      "precio_actual": 50962.4297,
+      "precio_actual": 49674.1094,
       "tamano_norm": 1.0,
-      "duracion_min": 9899,
-      "pnl_flotante": -29.11,
-      "vix_ref": 17.9,
+      "duracion_min": 10095,
+      "pnl_flotante": -3.09,
+      "vix_ref": 18.29,
       "abierta_en": "2026-12-24 09:29:01",
-      "actualizado_en": "2026-12-31 06:47:09"
-    },
-    {
-      "activo": "UNG",
-      "lado": "COMPRA",
-      "carril": "RAPIDO",
-      "precio_entrada": 9.0314,
-      "precio_actual": 8.9801,
-      "tamano_norm": 1.0,
-      "duracion_min": 2666,
-      "pnl_flotante": -5.68,
-      "vix_ref": 17.9,
-      "abierta_en": "2026-12-29 10:16:56",
-      "actualizado_en": "2026-12-31 06:47:09"
+      "actualizado_en": "2026-12-31 10:03:26"
     },
     {
       "activo": "IONQ",
       "lado": "VENTA",
       "carril": "RAPIDO",
       "precio_entrada": 33.92,
-      "precio_actual": 33.92,
+      "precio_actual": 32.39,
       "tamano_norm": 1.0,
-      "duracion_min": 427,
-      "pnl_flotante": 0.0,
-      "vix_ref": 17.9,
+      "duracion_min": 623,
+      "pnl_flotante": 45.11,
+      "vix_ref": 18.29,
       "abierta_en": "2026-12-30 23:39:40",
-      "actualizado_en": "2026-12-31 06:47:09"
+      "actualizado_en": "2026-12-31 10:03:26"
+    },
+    {
+      "activo": "SOL-USD",
+      "lado": "COMPRA",
+      "carril": "ESTRUCTURAL",
+      "precio_entrada": 59.8,
+      "precio_actual": 59.8,
+      "tamano_norm": 1.0,
+      "duracion_min": 0,
+      "pnl_flotante": 0.0,
+      "vix_ref": 18.29,
+      "abierta_en": "2026-12-31 10:03:26",
+      "actualizado_en": "2026-12-31 10:03:26"
     }
   ],
   "factores_activo": {
@@ -47,17 +47,19 @@
     "IONQ": 1.0,
     "UNG": 1.0
   },
-  "cooldowns": {},
+  "cooldowns": {
+    "UNG": "2026-12-31 12:03:26"
+  },
   "kill_switch": {
     "activo": false,
     "fecha": "2026-12-31",
-    "pnl_hoy_mxn": 0.0,
+    "pnl_hoy_mxn": -36.11,
     "limite_diario_mxn": -105.0,
     "motivo": null
   },
   "umbral_rsi_compra": 38.0,
   "umbral_rsi_venta": 62.0,
-  "ultima_evaluacion_radar": "2026-12-31 06:47:07",
-  "ultima_actualizacion": "2026-12-31 06:47:09",
-  "vix_ref": 17.9
+  "ultima_evaluacion_radar": "2026-12-31 10:03:24",
+  "ultima_actualizacion": "2026-12-31 10:03:26",
+  "vix_ref": 18.29
 }
