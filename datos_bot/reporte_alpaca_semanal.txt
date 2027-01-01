@@ -1,21 +1,21 @@
 === REPORTE SEMANAL ALPACA PAPER TRADING (USD) ===
-Generado (UTC): 2027-01-01 20:57:38
-Ventana: ultimos 7 dias (desde 2026-12-25 20:57:38 UTC)
+Generado (UTC): 2027-01-01 21:25:51
+Ventana: ultimos 7 dias (desde 2026-12-25 21:25:51 UTC)
 
 --- 1. CUENTA ---
-Equity: 100014.23 USD | Cash: 99251.99 USD | Buying Power: 198523.31 USD
-Cambio vs last_equity: +8.56 USD (+0.01%)
-Unrealized P/L abierto: +14.42 USD
+Equity: 99998.69 USD | Cash: 99251.99 USD | Buying Power: 198523.31 USD
+Cambio vs last_equity: -6.98 USD (-0.01%)
+Unrealized P/L abierto: -1.12 USD
 
 --- 2. POSICIONES ABIERTAS (8) ---
   * AMD (long) | qty=0.021214965 | entry=470.8940 | actual=466.3700 | PnL=-0.10 USD (-0.96%)
-  * AVAXUSD (long) | qty=8.691896454 | entry=5.7185 | actual=5.6320 | PnL=-0.75 USD (-1.51%)
-  * BTCUSD (long) | qty=0.000646849 | entry=45364.5006 | actual=48775.1530 | PnL=+2.21 USD (+7.52%)
-  * DOGEUSD (long) | qty=824.6573557 | entry=0.0484 | actual=0.0462 | PnL=-1.82 USD (-4.55%)
-  * ETHUSD (long) | qty=0.019517307 | entry=1531.1366 | actual=1600.3700 | PnL=+1.35 USD (+4.52%)
+  * AVAXUSD (long) | qty=8.691896454 | entry=5.7185 | actual=5.5735 | PnL=-1.26 USD (-2.54%)
+  * BTCUSD (long) | qty=0.000646849 | entry=45364.5006 | actual=47700.0000 | PnL=+1.51 USD (+5.15%)
+  * DOGEUSD (long) | qty=824.6573557 | entry=0.0484 | actual=0.0452 | PnL=-2.65 USD (-6.64%)
+  * ETHUSD (long) | qty=0.019517307 | entry=1531.1366 | actual=1574.8800 | PnL=+0.85 USD (+2.86%)
   * LINKUSD (long) | qty=3.8488181 | entry=7.7829 | actual=7.5081 | PnL=-1.06 USD (-3.53%)
   * NVDA (long) | qty=0.07 | entry=133.9480 | actual=134.8500 | PnL=+0.06 USD (+0.67%)
-  * SOLUSD (long) | qty=9.289400628 | entry=59.1673 | actual=60.7300 | PnL=+14.52 USD (+2.64%)
+  * SOLUSD (long) | qty=9.289400628 | entry=59.1673 | actual=59.3300 | PnL=+1.51 USD (+0.27%)
 
 --- 3. ORDENES (7d, total=31) ---
 Por estado: canceled=1, expired=3, filled=27

@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2027-01-01 14:57:36",
+  "fecha_hora": "2027-01-01 15:25:49",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
@@ -12,9 +12,18 @@
     {
       "activo": "BTC-USD",
       "lado": "COMPRA",
+      "carril": "RAPIDO",
+      "tamano_norm": 1.0,
+      "precio_ref": 47772.75,
+      "luz_verde": true,
+      "bloqueo": null
+    },
+    {
+      "activo": "ETH-USD",
+      "lado": "COMPRA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 48770.3086,
+      "precio_ref": 1564.85,
       "luz_verde": true,
       "bloqueo": null
     },
