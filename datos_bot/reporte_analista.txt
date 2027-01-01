@@ -1,8 +1,8 @@
 === REPORTE ANALISTA DE RESULTADOS (SIMULADO) ===
-Fecha/Hora MX: 2026-12-31 23:58:42
+Fecha/Hora MX: 2027-01-01 07:16:45
 Trades cerrados: 15 | Win rate: 60.0%
 PnL neto total: +357.84 MXN | Promedio: +23.86 MXN
-Posiciones abiertas: 3 | Flotante total: +52.24 MXN
+Posiciones abiertas: 3 | Flotante total: +62.87 MXN
 
 --- Por mes ---
 - 2026-12: 15 trades | Total +357.84 MXN | Prom +23.86 MXN | WR 60.0%
@@ -24,4 +24,4 @@ Posiciones abiertas: 3 | Flotante total: +52.24 MXN
 [REFORZAR] SEGMENTO_FUERTE: Mejor rendimiento en IONQ (+178.78 MXN) y carril ESTRUCTURAL en horario 12:00. Úsalo como referencia en tu revisión semanal/mensual.
 [VIGILAR] OBSERVAR_ETH-USD: ETH-USD lleva -1.56 MXN en 4 cierre(s). Vigílalo antes de hacer cambios manuales.
 [VIGILAR] MOTIVO_SALIDA: Salida con mayor impacto negativo: STOP_LOSS_AUTO_PRUEBA_MANUAL (-307.74 MXN en 6 cierre(s)).
-[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de +52.24 MXN.
+[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de +62.87 MXN.

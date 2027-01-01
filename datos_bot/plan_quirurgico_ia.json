@@ -1,20 +1,29 @@
 {
-  "fecha_hora": "2026-12-31 23:58:41",
+  "fecha_hora": "2027-01-01 07:16:44",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
-    "fecha": "2026-12-31",
-    "pnl_hoy_mxn": -36.11,
+    "fecha": "2027-01-01",
+    "pnl_hoy_mxn": 0.0,
     "limite_diario_mxn": -105.0,
     "motivo": null
   },
   "plan": [
     {
-      "activo": "BTC-USD",
-      "lado": "COMPRA",
+      "activo": "SOL-USD",
+      "lado": "VENTA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 49090.0703,
+      "precio_ref": 60.9,
+      "luz_verde": true,
+      "bloqueo": null
+    },
+    {
+      "activo": "ETH-USD",
+      "lado": "VENTA",
+      "carril": "ESTRUCTURAL",
+      "tamano_norm": 1.0,
+      "precio_ref": 1617.8101,
       "luz_verde": true,
       "bloqueo": null
     },
