@@ -1,25 +1,25 @@
 === REPORTE SEMANAL ALPACA PAPER TRADING (USD) ===
-Generado (UTC): 2026-12-31 20:59:54
-Ventana: ultimos 7 dias (desde 2026-12-24 20:59:54 UTC)
+Generado (UTC): 2027-01-01 05:58:42
+Ventana: ultimos 7 dias (desde 2026-12-25 05:58:42 UTC)
 
 --- 1. CUENTA ---
-Equity: 99998.88 USD | Cash: 99251.99 USD | Buying Power: 198523.33 USD
-Cambio vs last_equity: -29.17 USD (-0.03%)
-Unrealized P/L abierto: -0.94 USD
+Equity: 100003.35 USD | Cash: 99251.99 USD | Buying Power: 198523.31 USD
+Cambio vs last_equity: -24.70 USD (-0.02%)
+Unrealized P/L abierto: +3.54 USD
 
 --- 2. POSICIONES ABIERTAS (8) ---
-  * AMD (long) | qty=0.021214965 | entry=470.8940 | actual=466.3400 | PnL=-0.10 USD (-0.97%)
-  * AVAXUSD (long) | qty=8.691896454 | entry=5.7185 | actual=5.4910 | PnL=-1.98 USD (-3.98%)
-  * BTCUSD (long) | qty=0.000646849 | entry=45364.5006 | actual=49100.0000 | PnL=+2.42 USD (+8.23%)
-  * DOGEUSD (long) | qty=824.6573557 | entry=0.0484 | actual=0.0460 | PnL=-2.00 USD (-5.00%)
-  * ETHUSD (long) | qty=0.019517307 | entry=1531.1366 | actual=1586.8000 | PnL=+1.09 USD (+3.64%)
-  * LINKUSD (long) | qty=3.8488181 | entry=7.7829 | actual=7.3300 | PnL=-1.74 USD (-5.82%)
-  * NVDA (long) | qty=0.07 | entry=133.9480 | actual=134.9400 | PnL=+0.07 USD (+0.74%)
-  * SOLUSD (long) | qty=9.289400628 | entry=59.1673 | actual=59.3075 | PnL=+1.30 USD (+0.24%)
+  * AMD (long) | qty=0.021214965 | entry=470.8940 | actual=466.3700 | PnL=-0.10 USD (-0.96%)
+  * AVAXUSD (long) | qty=8.691896454 | entry=5.7185 | actual=5.5002 | PnL=-1.90 USD (-3.82%)
+  * BTCUSD (long) | qty=0.000646849 | entry=45364.5006 | actual=49092.2080 | PnL=+2.41 USD (+8.22%)
+  * DOGEUSD (long) | qty=824.6573557 | entry=0.0484 | actual=0.0463 | PnL=-1.78 USD (-4.47%)
+  * ETHUSD (long) | qty=0.019517307 | entry=1531.1366 | actual=1591.8900 | PnL=+1.19 USD (+3.97%)
+  * LINKUSD (long) | qty=3.8488181 | entry=7.7829 | actual=7.3750 | PnL=-1.57 USD (-5.24%)
+  * NVDA (long) | qty=0.07 | entry=133.9480 | actual=134.8500 | PnL=+0.06 USD (+0.67%)
+  * SOLUSD (long) | qty=9.289400628 | entry=59.1673 | actual=59.7300 | PnL=+5.23 USD (+0.95%)
 
---- 3. ORDENES (7d, total=43) ---
-Por estado: canceled=1, expired=3, filled=39
-  * SOL/USD: total=28 | filled=28 | canceled=0 | expired=0 | rejected=0
+--- 3. ORDENES (7d, total=41) ---
+Por estado: canceled=1, expired=3, filled=37
+  * SOL/USD: total=26 | filled=26 | canceled=0 | expired=0 | rejected=0
   * DOGE/USD: total=3 | filled=3 | canceled=0 | expired=0 | rejected=0
   * LINK/USD: total=3 | filled=3 | canceled=0 | expired=0 | rejected=0
   * ETH/USD: total=3 | filled=2 | canceled=1 | expired=0 | rejected=0
