@@ -1,13 +1,13 @@
 {
-  "generado_utc": "2027-01-01T19:25:13.143261+00:00",
+  "generado_utc": "2027-01-01T20:57:38.571636+00:00",
   "ventana_dias": 7,
   "cuenta": {
-    "equity_usd": 100011.24,
+    "equity_usd": 100014.23,
     "cash_usd": 99251.99,
     "buying_power_usd": 198523.31,
-    "diff_dia_usd": 5.572565120004583,
-    "diff_dia_pct": 0.005572249316403224,
-    "unrealized_pl_usd": 11.432221
+    "diff_dia_usd": 8.56256511999527,
+    "diff_dia_pct": 0.00856207986969428,
+    "unrealized_pl_usd": 14.415308
   },
   "posiciones_abiertas": [
     {
@@ -33,9 +33,9 @@
       "side": "long",
       "qty": 0.000646849,
       "avg_entry_price": 45364.50061824,
-      "current_price": 49022.548,
-      "unrealized_pl_usd": 2.366204,
-      "unrealized_pl_pct": 8.064
+      "current_price": 48775.153,
+      "unrealized_pl_usd": 2.206177,
+      "unrealized_pl_pct": 7.518
     },
     {
       "symbol": "DOGEUSD",
@@ -51,9 +51,9 @@
       "side": "long",
       "qty": 0.019517307,
       "avg_entry_price": 1531.136570691,
-      "current_price": 1612.1,
-      "unrealized_pl_usd": 1.580188,
-      "unrealized_pl_pct": 5.288
+      "current_price": 1600.37,
+      "unrealized_pl_usd": 1.35125,
+      "unrealized_pl_pct": 4.522
     },
     {
       "symbol": "LINKUSD",
@@ -78,16 +78,16 @@
       "side": "long",
       "qty": 9.289400628,
       "avg_entry_price": 59.167301674,
-      "current_price": 60.367,
-      "unrealized_pl_usd": 11.144479,
-      "unrealized_pl_pct": 2.028
+      "current_price": 60.73,
+      "unrealized_pl_usd": 14.516531,
+      "unrealized_pl_pct": 2.641
     }
   ],
   "ordenes_resumen": {
-    "total": 33,
+    "total": 31,
     "por_estado": {
       "expired": 3,
-      "filled": 29,
+      "filled": 27,
       "canceled": 1
     },
     "por_simbolo": {
@@ -99,8 +99,8 @@
         "rejected": 0
       },
       "SOL/USD": {
-        "total": 22,
-        "filled": 22,
+        "total": 20,
+        "filled": 20,
         "canceled": 0,
         "expired": 0,
         "rejected": 0

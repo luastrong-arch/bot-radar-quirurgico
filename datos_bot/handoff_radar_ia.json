@@ -1,41 +1,29 @@
 {
-  "fecha_hora": "2027-01-01 13:25:09",
+  "fecha_hora": "2027-01-01 14:57:35",
   "motivo": "PRUEBA_MANUAL",
   "vix_ref": 17.69,
   "umbrales_rsi": {
     "compra": 38.0,
     "venta": 62.0
   },
-  "resumen_radar": "4 candidato(s) de 6 evaluados | VIX 17.69",
+  "resumen_radar": "3 candidato(s) de 6 evaluados | VIX 17.69",
   "candidatos": [
     {
-      "activo": "SOL-USD",
-      "lado": "VENTA",
-      "fecha_hora": "2027-01-01 13:25:09",
-      "precio": 60.73,
-      "rsi": 64.53,
-      "macd_hist": 0.04442,
-      "macd_prev": 0.05115,
+      "activo": "BTC-USD",
+      "lado": "COMPRA",
+      "fecha_hora": "2027-01-01 14:57:35",
+      "precio": 48770.3086,
+      "rsi": 35.27,
+      "macd_hist": -25.42042,
+      "macd_prev": -11.78657,
       "tendencia_macd": "BAJANDO",
       "factor_activo": 1.0,
-      "motivo_senal": "RSI_ALTO_62.0"
-    },
-    {
-      "activo": "ETH-USD",
-      "lado": "VENTA",
-      "fecha_hora": "2027-01-01 13:25:09",
-      "precio": 1611.9399,
-      "rsi": 63.39,
-      "macd_hist": 0.96877,
-      "macd_prev": 1.37694,
-      "tendencia_macd": "BAJANDO",
-      "factor_activo": 1.0,
-      "motivo_senal": "RSI_ALTO_62.0"
+      "motivo_senal": "RSI_BAJO_38.0"
     },
     {
       "activo": "UNG",
       "lado": "COMPRA",
-      "fecha_hora": "2027-01-01 13:25:09",
+      "fecha_hora": "2027-01-01 14:57:35",
       "precio": 8.77,
       "rsi": 30.88,
       "macd_hist": 0.03063,
@@ -47,7 +35,7 @@
     {
       "activo": "SMH",
       "lado": "COMPRA",
-      "fecha_hora": "2027-01-01 13:25:09",
+      "fecha_hora": "2027-01-01 14:57:35",
       "precio": 431.2,
       "rsi": 22.8,
       "macd_hist": -0.52737,
