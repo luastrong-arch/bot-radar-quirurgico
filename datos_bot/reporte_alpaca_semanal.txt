@@ -1,29 +1,29 @@
 === REPORTE SEMANAL ALPACA PAPER TRADING (USD) ===
-Generado (UTC): 2027-01-01 13:16:46
-Ventana: ultimos 7 dias (desde 2026-12-25 13:16:46 UTC)
+Generado (UTC): 2027-01-01 16:26:31
+Ventana: ultimos 7 dias (desde 2026-12-25 16:26:31 UTC)
 
 --- 1. CUENTA ---
-Equity: 100013.56 USD | Cash: 99251.99 USD | Buying Power: 198523.31 USD
-Cambio vs last_equity: +7.89 USD (+0.01%)
-Unrealized P/L abierto: +13.75 USD
+Equity: 100016.52 USD | Cash: 99251.99 USD | Buying Power: 198523.31 USD
+Cambio vs last_equity: +10.85 USD (+0.01%)
+Unrealized P/L abierto: +16.71 USD
 
 --- 2. POSICIONES ABIERTAS (8) ---
   * AMD (long) | qty=0.021214965 | entry=470.8940 | actual=466.3700 | PnL=-0.10 USD (-0.96%)
-  * AVAXUSD (long) | qty=8.691896454 | entry=5.7185 | actual=5.6846 | PnL=-0.29 USD (-0.59%)
-  * BTCUSD (long) | qty=0.000646849 | entry=45364.5006 | actual=49448.1000 | PnL=+2.64 USD (+9.00%)
-  * DOGEUSD (long) | qty=824.6573557 | entry=0.0484 | actual=0.0463 | PnL=-1.73 USD (-4.34%)
-  * ETHUSD (long) | qty=0.019517307 | entry=1531.1366 | actual=1613.5930 | PnL=+1.61 USD (+5.38%)
-  * LINKUSD (long) | qty=3.8488181 | entry=7.7829 | actual=7.5146 | PnL=-1.03 USD (-3.45%)
+  * AVAXUSD (long) | qty=8.691896454 | entry=5.7185 | actual=5.6510 | PnL=-0.59 USD (-1.18%)
+  * BTCUSD (long) | qty=0.000646849 | entry=45364.5006 | actual=49078.7700 | PnL=+2.40 USD (+8.19%)
+  * DOGEUSD (long) | qty=824.6573557 | entry=0.0484 | actual=0.0462 | PnL=-1.82 USD (-4.55%)
+  * ETHUSD (long) | qty=0.019517307 | entry=1531.1366 | actual=1617.3200 | PnL=+1.68 USD (+5.63%)
+  * LINKUSD (long) | qty=3.8488181 | entry=7.7829 | actual=7.4810 | PnL=-1.16 USD (-3.88%)
   * NVDA (long) | qty=0.07 | entry=133.9480 | actual=134.8500 | PnL=+0.06 USD (+0.67%)
-  * SOLUSD (long) | qty=9.289400628 | entry=59.1673 | actual=60.5230 | PnL=+12.59 USD (+2.29%)
+  * SOLUSD (long) | qty=9.289400628 | entry=59.1673 | actual=60.9140 | PnL=+16.23 USD (+2.95%)
 
---- 3. ORDENES (7d, total=39) ---
-Por estado: canceled=1, expired=3, filled=35
-  * SOL/USD: total=25 | filled=25 | canceled=0 | expired=0 | rejected=0
+--- 3. ORDENES (7d, total=37) ---
+Por estado: canceled=1, expired=3, filled=33
+  * SOL/USD: total=24 | filled=24 | canceled=0 | expired=0 | rejected=0
   * DOGE/USD: total=3 | filled=3 | canceled=0 | expired=0 | rejected=0
-  * LINK/USD: total=3 | filled=3 | canceled=0 | expired=0 | rejected=0
   * AVAX/USD: total=3 | filled=3 | canceled=0 | expired=0 | rejected=0
   * NVDA: total=2 | filled=0 | canceled=0 | expired=2 | rejected=0
+  * LINK/USD: total=2 | filled=2 | canceled=0 | expired=0 | rejected=0
   * ETH/USD: total=2 | filled=1 | canceled=1 | expired=0 | rejected=0
   * AMD: total=1 | filled=0 | canceled=0 | expired=1 | rejected=0
 
