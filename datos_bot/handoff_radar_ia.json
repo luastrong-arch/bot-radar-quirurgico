@@ -1,33 +1,45 @@
 {
-  "fecha_hora": "2027-01-01 15:25:48",
+  "fecha_hora": "2027-01-01 23:28:55",
   "motivo": "PRUEBA_MANUAL",
   "vix_ref": 17.69,
   "umbrales_rsi": {
     "compra": 38.0,
     "venta": 62.0
   },
-  "resumen_radar": "4 candidato(s) de 6 evaluados | VIX 17.69",
+  "resumen_radar": "5 candidato(s) de 6 evaluados | VIX 17.69",
   "candidatos": [
+    {
+      "activo": "SOL-USD",
+      "lado": "COMPRA",
+      "fecha_hora": "2027-01-01 23:28:55",
+      "precio": 57.18,
+      "rsi": 21.96,
+      "macd_hist": -0.2844,
+      "macd_prev": -0.28257,
+      "tendencia_macd": "BAJANDO",
+      "factor_activo": 1.0,
+      "motivo_senal": "RSI_BAJO_38.0"
+    },
     {
       "activo": "BTC-USD",
       "lado": "COMPRA",
-      "fecha_hora": "2027-01-01 15:25:48",
-      "precio": 47772.75,
-      "rsi": 22.78,
-      "macd_hist": -93.85903,
-      "macd_prev": -23.44082,
-      "tendencia_macd": "BAJANDO",
+      "fecha_hora": "2027-01-01 23:28:55",
+      "precio": 46759.8398,
+      "rsi": 18.14,
+      "macd_hist": -142.01324,
+      "macd_prev": -152.29041,
+      "tendencia_macd": "SUBIENDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_BAJO_38.0"
     },
     {
       "activo": "ETH-USD",
       "lado": "COMPRA",
-      "fecha_hora": "2027-01-01 15:25:48",
-      "precio": 1564.85,
-      "rsi": 35.44,
-      "macd_hist": -2.98907,
-      "macd_prev": -0.00398,
+      "fecha_hora": "2027-01-01 23:28:55",
+      "precio": 1517.24,
+      "rsi": 13.2,
+      "macd_hist": -7.44379,
+      "macd_prev": -7.18811,
       "tendencia_macd": "BAJANDO",
       "factor_activo": 1.0,
       "motivo_senal": "RSI_BAJO_38.0"
@@ -35,7 +47,7 @@
     {
       "activo": "UNG",
       "lado": "COMPRA",
-      "fecha_hora": "2027-01-01 15:25:48",
+      "fecha_hora": "2027-01-01 23:28:55",
       "precio": 8.77,
       "rsi": 30.88,
       "macd_hist": 0.03063,
@@ -47,7 +59,7 @@
     {
       "activo": "SMH",
       "lado": "COMPRA",
-      "fecha_hora": "2027-01-01 15:25:48",
+      "fecha_hora": "2027-01-01 23:28:55",
       "precio": 431.2,
       "rsi": 22.8,
       "macd_hist": -0.52737,

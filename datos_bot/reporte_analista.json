@@ -1,17 +1,17 @@
 {
-  "fecha_hora": "2027-01-01 15:25:50",
+  "fecha_hora": "2027-01-01 23:28:58",
   "modo": "SIMULADO",
   "resumen_global": {
-    "trades_cerrados": 15,
-    "ganadores": 9,
-    "perdedores": 6,
-    "win_rate_pct": 60.0,
-    "pnl_total_mxn": 357.84,
-    "pnl_promedio_mxn": 23.86,
+    "trades_cerrados": 17,
+    "ganadores": 10,
+    "perdedores": 7,
+    "win_rate_pct": 58.8,
+    "pnl_total_mxn": 369.76,
+    "pnl_promedio_mxn": 21.75,
     "mejor_trade_mxn": 139.76,
     "peor_trade_mxn": -76.42,
     "posiciones_abiertas": 3,
-    "pnl_flotante_abiertas_mxn": 67.3
+    "pnl_flotante_abiertas_mxn": 43.04
   },
   "por_mes": {
     "2026-12": {
@@ -19,6 +19,12 @@
       "pnl_total_mxn": 357.84,
       "pnl_promedio_mxn": 23.86,
       "win_rate_pct": 60.0
+    },
+    "2027-01": {
+      "trades": 2,
+      "pnl_total_mxn": 11.92,
+      "pnl_promedio_mxn": 5.96,
+      "win_rate_pct": 50.0
     }
   },
   "por_semana": {
@@ -39,14 +45,20 @@
       "pnl_total_mxn": 28.03,
       "pnl_promedio_mxn": 9.34,
       "win_rate_pct": 33.3
+    },
+    "2027-01-S1": {
+      "trades": 2,
+      "pnl_total_mxn": 11.92,
+      "pnl_promedio_mxn": 5.96,
+      "win_rate_pct": 50.0
     }
   },
   "por_activo": {
     "BTC-USD": {
-      "trades": 2,
-      "pnl_total_mxn": 8.43,
-      "pnl_promedio_mxn": 4.21,
-      "win_rate_pct": 50.0
+      "trades": 3,
+      "pnl_total_mxn": 64.16,
+      "pnl_promedio_mxn": 21.39,
+      "win_rate_pct": 66.7
     },
     "ETH-USD": {
       "trades": 4,
@@ -61,10 +73,10 @@
       "win_rate_pct": 100.0
     },
     "SOL-USD": {
-      "trades": 5,
-      "pnl_total_mxn": 68.54,
-      "pnl_promedio_mxn": 13.71,
-      "win_rate_pct": 60.0
+      "trades": 6,
+      "pnl_total_mxn": 24.73,
+      "pnl_promedio_mxn": 4.12,
+      "win_rate_pct": 50.0
     },
     "UNG": {
       "trades": 2,
@@ -75,16 +87,16 @@
   },
   "por_carril": {
     "ESTRUCTURAL": {
-      "trades": 6,
-      "pnl_total_mxn": 383.52,
-      "pnl_promedio_mxn": 63.92,
-      "win_rate_pct": 83.3
+      "trades": 7,
+      "pnl_total_mxn": 339.71,
+      "pnl_promedio_mxn": 48.53,
+      "win_rate_pct": 71.4
     },
     "RAPIDO": {
-      "trades": 9,
-      "pnl_total_mxn": -25.68,
-      "pnl_promedio_mxn": -2.85,
-      "win_rate_pct": 44.4
+      "trades": 10,
+      "pnl_total_mxn": 30.05,
+      "pnl_promedio_mxn": 3.01,
+      "win_rate_pct": 50.0
     }
   },
   "por_hora": {
@@ -137,23 +149,23 @@
       "win_rate_pct": 0.0
     },
     "23:00": {
-      "trades": 1,
-      "pnl_total_mxn": -54.79,
-      "pnl_promedio_mxn": -54.79,
-      "win_rate_pct": 0.0
+      "trades": 3,
+      "pnl_total_mxn": -42.87,
+      "pnl_promedio_mxn": -14.29,
+      "win_rate_pct": 33.3
     }
   },
   "por_motivo_salida": {
     "STOP_LOSS_AUTO_PRUEBA_MANUAL": {
-      "trades": 6,
-      "pnl_total_mxn": -307.74,
-      "pnl_promedio_mxn": -51.29,
+      "trades": 7,
+      "pnl_total_mxn": -351.55,
+      "pnl_promedio_mxn": -50.22,
       "win_rate_pct": 0.0
     },
     "TAKE_PROFIT_AUTO_PRUEBA_MANUAL": {
-      "trades": 9,
-      "pnl_total_mxn": 665.58,
-      "pnl_promedio_mxn": 73.95,
+      "trades": 10,
+      "pnl_total_mxn": 721.31,
+      "pnl_promedio_mxn": 72.13,
       "win_rate_pct": 100.0
     }
   },
@@ -161,7 +173,7 @@
     {
       "area": "RIESGO_SL_TP",
       "accion": "MANTENER",
-      "motivo": "PnL acumulado de 357.84 MXN y win rate de 60.0%. Mantén los topes actuales y revisa cambios de uno en uno."
+      "motivo": "PnL acumulado de 369.76 MXN y win rate de 58.8%. Mantén los topes actuales y revisa cambios de uno en uno."
     },
     {
       "area": "SEGMENTO_FUERTE",
@@ -176,12 +188,12 @@
     {
       "area": "MOTIVO_SALIDA",
       "accion": "VIGILAR",
-      "motivo": "Salida con mayor impacto negativo: STOP_LOSS_AUTO_PRUEBA_MANUAL (-307.74 MXN en 6 cierre(s))."
+      "motivo": "Salida con mayor impacto negativo: STOP_LOSS_AUTO_PRUEBA_MANUAL (-351.55 MXN en 7 cierre(s))."
     },
     {
       "area": "POSICIONES_ABIERTAS",
       "accion": "MONITOREAR",
-      "motivo": "Hay 3 posición(es) abierta(s) con PnL flotante combinado de +67.30 MXN."
+      "motivo": "Hay 3 posición(es) abierta(s) con PnL flotante combinado de +43.04 MXN."
     }
   ]
 }

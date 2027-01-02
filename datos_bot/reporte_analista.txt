@@ -1,27 +1,29 @@
 === REPORTE ANALISTA DE RESULTADOS (SIMULADO) ===
-Fecha/Hora MX: 2027-01-01 15:25:50
-Trades cerrados: 15 | Win rate: 60.0%
-PnL neto total: +357.84 MXN | Promedio: +23.86 MXN
-Posiciones abiertas: 3 | Flotante total: +67.30 MXN
+Fecha/Hora MX: 2027-01-01 23:28:58
+Trades cerrados: 17 | Win rate: 58.8%
+PnL neto total: +369.76 MXN | Promedio: +21.75 MXN
+Posiciones abiertas: 3 | Flotante total: +43.04 MXN
 
 --- Por mes ---
 - 2026-12: 15 trades | Total +357.84 MXN | Prom +23.86 MXN | WR 60.0%
+- 2027-01: 2 trades | Total +11.92 MXN | Prom +5.96 MXN | WR 50.0%
 
 --- Por semana ---
 - 2026-12-S3: 6 trades | Total +110.56 MXN | Prom +18.43 MXN | WR 66.7%
 - 2026-12-S4: 6 trades | Total +219.25 MXN | Prom +36.54 MXN | WR 66.7%
 - 2026-12-S5: 3 trades | Total +28.03 MXN | Prom +9.34 MXN | WR 33.3%
+- 2027-01-S1: 2 trades | Total +11.92 MXN | Prom +5.96 MXN | WR 50.0%
 
 --- Por activo ---
-- BTC-USD: 2 trades | Total +8.43 MXN | Prom +4.21 MXN | WR 50.0%
+- BTC-USD: 3 trades | Total +64.16 MXN | Prom +21.39 MXN | WR 66.7%
 - ETH-USD: 4 trades | Total -1.56 MXN | Prom -0.39 MXN | WR 50.0%
 - IONQ: 2 trades | Total +178.78 MXN | Prom +89.39 MXN | WR 100.0%
-- SOL-USD: 5 trades | Total +68.54 MXN | Prom +13.71 MXN | WR 60.0%
+- SOL-USD: 6 trades | Total +24.73 MXN | Prom +4.12 MXN | WR 50.0%
 - UNG: 2 trades | Total +103.65 MXN | Prom +51.82 MXN | WR 50.0%
 
 --- Recomendaciones (ajuste manual guiado) ---
-[MANTENER] RIESGO_SL_TP: PnL acumulado de 357.84 MXN y win rate de 60.0%. Mantén los topes actuales y revisa cambios de uno en uno.
+[MANTENER] RIESGO_SL_TP: PnL acumulado de 369.76 MXN y win rate de 58.8%. Mantén los topes actuales y revisa cambios de uno en uno.
 [REFORZAR] SEGMENTO_FUERTE: Mejor rendimiento en IONQ (+178.78 MXN) y carril ESTRUCTURAL en horario 12:00. Úsalo como referencia en tu revisión semanal/mensual.
 [VIGILAR] OBSERVAR_ETH-USD: ETH-USD lleva -1.56 MXN en 4 cierre(s). Vigílalo antes de hacer cambios manuales.
-[VIGILAR] MOTIVO_SALIDA: Salida con mayor impacto negativo: STOP_LOSS_AUTO_PRUEBA_MANUAL (-307.74 MXN en 6 cierre(s)).
-[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de +67.30 MXN.
+[VIGILAR] MOTIVO_SALIDA: Salida con mayor impacto negativo: STOP_LOSS_AUTO_PRUEBA_MANUAL (-351.55 MXN en 7 cierre(s)).
+[MONITOREAR] POSICIONES_ABIERTAS: Hay 3 posición(es) abierta(s) con PnL flotante combinado de +43.04 MXN.
