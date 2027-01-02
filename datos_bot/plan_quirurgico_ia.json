@@ -1,5 +1,5 @@
 {
-  "fecha_hora": "2027-01-02 09:10:24",
+  "fecha_hora": "2027-01-02 11:52:34",
   "motivo": "PRUEBA_MANUAL",
   "kill_switch": {
     "activo": false,
@@ -10,29 +10,11 @@
   },
   "plan": [
     {
-      "activo": "SOL-USD",
-      "lado": "COMPRA",
-      "carril": "RAPIDO",
-      "tamano_norm": 1.0,
-      "precio_ref": 56.91,
-      "luz_verde": true,
-      "bloqueo": null
-    },
-    {
-      "activo": "BTC-USD",
+      "activo": "ETH-USD",
       "lado": "COMPRA",
       "carril": "ESTRUCTURAL",
       "tamano_norm": 1.0,
-      "precio_ref": 46679.1016,
-      "luz_verde": true,
-      "bloqueo": null
-    },
-    {
-      "activo": "ETH-USD",
-      "lado": "COMPRA",
-      "carril": "RAPIDO",
-      "tamano_norm": 1.0,
-      "precio_ref": 1501.78,
+      "precio_ref": 1510.95,
       "luz_verde": true,
       "bloqueo": null
     },

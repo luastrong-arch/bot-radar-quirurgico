@@ -1,13 +1,13 @@
 {
-  "generado_utc": "2027-01-02T15:10:25.962270+00:00",
+  "generado_utc": "2027-01-02T17:52:37.390226+00:00",
   "ventana_dias": 7,
   "cuenta": {
-    "equity_usd": 99968.11,
+    "equity_usd": 99971.73,
     "cash_usd": 99251.99,
     "buying_power_usd": 198523.31,
-    "diff_dia_usd": -37.55743488000007,
-    "diff_dia_pct": -0.03755530645746261,
-    "unrealized_pl_usd": -31.698078999999996
+    "diff_dia_usd": -33.93743488000473,
+    "diff_dia_pct": -0.03393551160698321,
+    "unrealized_pl_usd": -28.085407999999997
   },
   "posiciones_abiertas": [
     {
@@ -24,45 +24,45 @@
       "side": "long",
       "qty": 8.691896454,
       "avg_entry_price": 5.718456978,
-      "current_price": 5.2415,
-      "unrealized_pl_usd": -4.145661,
-      "unrealized_pl_pct": -8.341
+      "current_price": 5.225,
+      "unrealized_pl_usd": -4.289077,
+      "unrealized_pl_pct": -8.629000000000001
     },
     {
       "symbol": "BTCUSD",
       "side": "long",
       "qty": 0.000646849,
       "avg_entry_price": 45364.50061824,
-      "current_price": 46700.954,
-      "unrealized_pl_usd": 0.864483,
-      "unrealized_pl_pct": 2.946
+      "current_price": 47258.8,
+      "unrealized_pl_usd": 1.225326,
+      "unrealized_pl_pct": 4.176
     },
     {
       "symbol": "DOGEUSD",
       "side": "long",
       "qty": 824.6573557,
       "avg_entry_price": 0.048432942,
-      "current_price": 0.0438793,
-      "unrealized_pl_usd": -3.755194,
-      "unrealized_pl_pct": -9.402000000000001
+      "current_price": 0.0435526,
+      "unrealized_pl_usd": -4.02461,
+      "unrealized_pl_pct": -10.076
     },
     {
       "symbol": "ETHUSD",
       "side": "long",
       "qty": 0.019517307,
       "avg_entry_price": 1531.136570691,
-      "current_price": 1506.0,
-      "unrealized_pl_usd": -0.490599,
-      "unrealized_pl_pct": -1.6420000000000001
+      "current_price": 1501.84,
+      "unrealized_pl_usd": -0.571791,
+      "unrealized_pl_pct": -1.913
     },
     {
       "symbol": "LINKUSD",
       "side": "long",
       "qty": 3.8488181,
       "avg_entry_price": 7.782902646,
-      "current_price": 7.056,
-      "unrealized_pl_usd": -2.797716,
-      "unrealized_pl_pct": -9.34
+      "current_price": 7.01603,
+      "unrealized_pl_usd": -2.951554,
+      "unrealized_pl_pct": -9.853000000000002
     },
     {
       "symbol": "NVDA",
@@ -78,16 +78,16 @@
       "side": "long",
       "qty": 9.289400628,
       "avg_entry_price": 59.167301674,
-      "current_price": 56.87,
-      "unrealized_pl_usd": -21.340555,
-      "unrealized_pl_pct": -3.8830000000000005
+      "current_price": 57.2898,
+      "unrealized_pl_usd": -17.440865,
+      "unrealized_pl_pct": -3.173
     }
   ],
   "ordenes_resumen": {
-    "total": 25,
+    "total": 23,
     "por_estado": {
       "expired": 3,
-      "filled": 22
+      "filled": 20
     },
     "por_simbolo": {
       "NVDA": {
@@ -98,8 +98,8 @@
         "rejected": 0
       },
       "SOL/USD": {
-        "total": 17,
-        "filled": 17,
+        "total": 16,
+        "filled": 16,
         "canceled": 0,
         "expired": 0,
         "rejected": 0
@@ -126,13 +126,6 @@
         "rejected": 0
       },
       "ETH/USD": {
-        "total": 1,
-        "filled": 1,
-        "canceled": 0,
-        "expired": 0,
-        "rejected": 0
-      },
-      "AVAX/USD": {
         "total": 1,
         "filled": 1,
         "canceled": 0,
@@ -370,26 +363,6 @@
         "filled_avg_price": 60.243,
         "created_at": "2026-12-26T18:15:41.735222Z",
         "filled_at": "2026-12-26T18:15:41.737604Z"
-      },
-      {
-        "symbol": "AVAX/USD",
-        "side": "buy",
-        "type": "limit",
-        "status": "filled",
-        "filled_qty": 1.7595,
-        "filled_avg_price": 5.6835,
-        "created_at": "2026-12-26T17:17:15.227121Z",
-        "filled_at": "2026-12-26T19:41:14.249867Z"
-      },
-      {
-        "symbol": "SOL/USD",
-        "side": "buy",
-        "type": "market",
-        "status": "filled",
-        "filled_qty": 0.163132243,
-        "filled_avg_price": 60.08,
-        "created_at": "2026-12-26T17:17:15.15088Z",
-        "filled_at": "2026-12-26T17:17:15.153544Z"
       }
     ]
   },
